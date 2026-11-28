@@ -1,101 +1,89 @@
-@import '@fontsource-variable/archivo/standard.css';
+@import '@fontsource-variable/geist/index.css';
 @import '@fontsource-variable/geist-mono/index.css';
 
 /* =========================================================
-   Design tokens: Felt and red pen.
+   Design tokens: Knox.
 
-   Knox is a coach marking your game sheet. The grounds are a
-   tournament table's baize (dark) and a scoresheet's chalky
-   paper (light). Ink is the felt, darkened, not a neutral
-   black. One accent, the red pen, is Knox's alone: his face,
-   his marks, his verdicts. Brass is for what you earned:
-   streaks, bests, solid habits. Everything else is ink on
-   paper so the board, the one loud thing, can be loud.
+   Monochrome, with one loud colour. Ink and paper for
+   everything, and volt (an electric lime) for the one thing
+   on screen you should press, plus Knox himself. Move quality
+   keeps its own small palette, and the board keeps its
+   colours: the board is the only other colour on screen.
    ========================================================= */
 :root {
-  /* the named palette */
-  --felt: #142a20;
-  --felt-2: #1b3529;
-  --chalk: #edf0e9;
-  --ink: #16201a;
-  --baize: #5e7f55;
-  --pen: #e5432f;
-  --pen-ink: #ffffff;
-  --brass: #d2a33a;
-  --brass-ink: #2a1f05;
+  /* the one colour */
+  --volt: #d4ff3a;
+  --volt-hover: #c6f51f;
+  --volt-ink: #0b0b0c;
+  --volt-text: #4d6a00; /* volt as text on paper */
+  --volt-soft: color-mix(in srgb, var(--volt) 30%, transparent);
 
-  /* grounds and surfaces (light: chalk) */
-  --bg: #edf0e9;
-  --bg-2: #e4e8df;
-  --surface: #f8faf5;
-  --surface-2: #e5e9e0;
-  --surface-3: #d7ddd2;
-  --glass: rgb(237 240 233 / 0.88);
-  --line: #d3d9cd;
-  --line-strong: #b4bdaf;
-  --text: #16201a;
-  --text-2: #3a463e;
-  --muted: #5f6b62;
+  /* paper */
+  --bg: #f4f3ee;
+  --bg-2: #ecebe5;
+  --surface: #ffffff;
+  --surface-2: #f1f0eb;
+  --surface-3: #e6e5df;
+  --glass: rgb(244 243 238 / 0.86);
+  --line: #e4e3dd;
+  --line-strong: #cfcec7;
+  --text: #0e0e10;
+  --text-2: #3b3b3e;
+  --muted: #6c6c6b;
 
-  /* actions are ink; the pen is not an action colour */
-  --action: var(--ink);
-  --action-hover: #24322a;
-  --action-ink: var(--chalk);
-  --pen-text: #c2321f;
-  --pen-soft: color-mix(in srgb, var(--pen) 12%, transparent);
-  --brass-text: #8a6510;
-  --brass-soft: color-mix(in srgb, var(--brass) 20%, transparent);
+  /* tint = the action colour = volt */
+  --tint: var(--volt);
+  --tint-hover: var(--volt-hover);
+  --tint-ink: var(--volt-ink);
+  --tint-text: var(--volt-text);
+  --tint-soft: var(--volt-soft);
 
-  /* the old names, so every older component follows */
-  --tint: var(--action);
-  --tint-hover: var(--action-hover);
-  --tint-ink: var(--action-ink);
-  --tint-text: var(--text);
-  --tint-soft: color-mix(in srgb, var(--ink) 8%, transparent);
-  --accent: var(--ink);
-  --accent-hover: var(--action-hover);
-  --accent-ink: var(--chalk);
-  --accent-soft: var(--surface-2);
-  --brand: var(--pen);
-  --brand-ink: var(--pen-ink);
-  --brand-soft: var(--pen-soft);
-  --brand-text: var(--pen-text);
+  /* neutral selection */
+  --accent: #0e0e10;
+  --accent-hover: #2a2a2d;
+  --accent-ink: #ffffff;
+  --accent-soft: #e6e5df;
+  /* attention (due counts, the streak): volt too */
+  --brand: var(--volt);
+  --brand-ink: var(--volt-ink);
+  --brand-soft: color-mix(in srgb, var(--volt) 22%, var(--surface));
+  --brand-text: var(--volt-text);
 
   /* outcome */
-  --good: #2b6a34;
-  --good-soft: #dceedb;
-  --bad: #b8321f;
-  --bad-soft: #f7e0da;
+  --good: #2c6a2f;
+  --good-soft: #e5f1df;
+  --bad: #b4302b;
+  --bad-soft: #fbe7e5;
   --bad-ink: #ffffff;
-  --warn: #85600a;
-  --warn-soft: #f4ead0;
-  --info: #24618a;
-  --info-soft: #dde9f1;
+  --warn: #8a5d00;
+  --warn-soft: #faf1d8;
+  --info: #1f6694;
+  --info-soft: #e2f0f9;
 
-  /* move quality */
-  --q-best: #2b6a34;
+  /* move quality (text-safe on --surface) */
+  --q-best: #2c6a2f;
   --q-good: #4f6b4a;
-  --q-book: #5f6b62;
-  --q-inaccuracy: #85660a;
-  --q-mistake: #b0520c;
-  --q-blunder: #b8321f;
+  --q-book: #6c6c6b;
+  --q-inaccuracy: #8a6a00;
+  --q-mistake: #b3530a;
+  --q-blunder: #b4302b;
   --q-missed: #8b3a8f;
-  --q-best-fill: #4f9b57;
-  --q-inaccuracy-fill: #dcb12a;
-  --q-mistake-fill: #e6862f;
-  --q-blunder-fill: #e5432f;
+  --q-best-fill: #5aa65f;
+  --q-inaccuracy-fill: #e0b524;
+  --q-mistake-fill: #ec8a33;
+  --q-blunder-fill: #e14b43;
   --q-missed-fill: #a45aa8;
-  --q-great: #24618a;
+  --q-great: #1f6694;
   --q-great-fill: #3f8fc4;
   --q-brilliant: #0f766e;
   --q-brilliant-fill: #17a398;
 
-  /* shape: a hierarchy, not one radius for everything */
-  --radius-xs: 6px;
-  --radius-sm: 10px;
-  --radius: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
+  /* shape: soft, generous */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
 
   /* space (4px base) */
   --s-1: 0.25rem;
@@ -107,21 +95,21 @@
   --s-7: 3rem;
 
   /* layout */
-  --rail: 236px;
+  --rail: 248px;
   --header: 0px;
   --tabbar: 0px;
   --content: 1120px;
   --gutter: 36px;
 
-  /* the board: tiles in a felt tray (see knox.css, "the board") */
-  --board-light: #e4e8dc;
-  --board-dark: #7e9a6f;
-  --board-gap: #1a3326;
-  --board-radius: 14px;
+  /* board */
+  --board-light: #ebecd0;
+  --board-dark: #739552;
+  --board-radius: 6px;
 
-  --shadow-soft: 0 1px 2px rgb(20 42 32 / 0.06);
-  --shadow-pop: 0 2px 6px rgb(20 42 32 / 0.08), 0 24px 56px -24px rgb(20 42 32 / 0.35);
-  --shadow-board: 0 30px 60px -30px rgb(20 42 32 / 0.55);
+  /* elevation: barely there */
+  --shadow-soft: 0 1px 2px rgb(14 14 16 / 0.04);
+  --shadow-pop: 0 2px 6px rgb(14 14 16 / 0.06), 0 24px 56px -24px rgb(14 14 16 / 0.28);
+  --shadow-board: 0 0 0 1px rgb(14 14 16 / 0.06), 0 28px 56px -32px rgb(14 14 16 / 0.45);
 
   /* motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -131,133 +119,128 @@
   --t-med: 240ms;
   --t-slow: 420ms;
 
+  /* layers */
   --z-board-ui: 6;
   --z-sticky: 20;
   --z-sheet: 40;
   --z-toast: 50;
   --z-skip: 60;
 
-  /* type: one family, Archivo, with its width axis carrying the voice.
-     Scale: 12 / 14 / 16 / 20 / 25 / 31 / 39 / 49 / 61 / 76 (major third). */
-  --font: 'Archivo Variable', 'Archivo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --display: var(--font);
+  /* type */
+  --font: 'Geist Variable', 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'Geist Mono Variable', 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
-  --wd-display: 64%;
-  --wd-tight: 80%;
+  --display: var(--font);
   --fs-xs: 0.75rem;
-  --fs-sm: 0.875rem;
-  --fs-base: 1rem;
+  --fs-sm: 0.8125rem;
+  --fs-base: 0.9375rem;
   --fs-md: 1.0625rem;
   --fs-lg: 1.25rem;
-  --fs-xl: 1.5625rem;
-  --fs-2xl: clamp(2.4375rem, 1.6rem + 2.6vw, 3.8125rem);
-  --fs-hero: clamp(3.0625rem, 1.8rem + 4.4vw, 4.75rem);
+  --fs-xl: 1.75rem;
+  --fs-2xl: clamp(2.1rem, 1.3rem + 2.6vw, 3.25rem);
+  --fs-hero: clamp(2.5rem, 1.4rem + 4vw, 4.5rem);
 
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #142a20;
-    --bg-2: #112419;
-    --surface: #1b3529;
-    --surface-2: #224030;
-    --surface-3: #2c4c3a;
-    --glass: rgb(20 42 32 / 0.86);
-    --line: #2a4535;
-    --line-strong: #3b5a48;
-    --text: #edf0e9;
-    --text-2: #c6d0c5;
-    --muted: #93a596;
-    --action: var(--chalk);
-    --action-hover: #ffffff;
-    --action-ink: var(--felt);
-    --pen-text: #ff7a66;
-    --pen-soft: color-mix(in srgb, var(--pen) 20%, transparent);
-    --brass-text: #e6bf62;
-    --tint-soft: color-mix(in srgb, var(--chalk) 10%, transparent);
-    --accent: var(--chalk);
-    --accent-ink: var(--felt);
-    --good: #8fd08f;
-    --good-soft: #1c3b26;
-    --bad: #ff8a77;
-    --bad-soft: #43231c;
+    --bg: #0b0b0c;
+    --bg-2: #101012;
+    --surface: #151517;
+    --surface-2: #1c1c1f;
+    --surface-3: #27272b;
+    --glass: rgb(11 11 12 / 0.84);
+    --line: #222225;
+    --line-strong: #34343a;
+    --text: #f5f5f2;
+    --text-2: #cbcbc6;
+    --muted: #8d8d8a;
+    --volt-text: var(--volt);
+    --volt-soft: color-mix(in srgb, var(--volt) 16%, transparent);
+    --accent: #f5f5f2;
+    --accent-hover: #ffffff;
+    --accent-ink: #0b0b0c;
+    --accent-soft: #27272b;
+    --brand-soft: color-mix(in srgb, var(--volt) 12%, var(--surface));
+    --good: #93d08f;
+    --good-soft: #17251a;
+    --bad: #ff8d84;
+    --bad-soft: #2f1817;
     --bad-ink: #1c0f0e;
-    --warn: #e6bf62;
-    --warn-soft: #3a3418;
-    --info: #8cc0e6;
-    --info-soft: #1b3442;
-    --q-best: #8fd08f;
-    --q-good: #a9c2a5;
-    --q-book: #93a596;
+    --warn: #e6b65a;
+    --warn-soft: #2c2414;
+    --info: #85bbe0;
+    --info-soft: #152330;
+    --q-best: #93d08f;
+    --q-good: #a9bfa5;
+    --q-book: #8d8d8a;
     --q-inaccuracy: #e7c95c;
     --q-mistake: #f4a35d;
-    --q-blunder: #ff8a77;
+    --q-blunder: #ff8d84;
     --q-missed: #d49ad8;
-    --q-great: #8cc0e6;
+    --q-great: #85bbe0;
     --q-brilliant: #5fd3c6;
-    --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3);
-    --shadow-pop: 0 2px 6px rgb(0 0 0 / 0.3), 0 28px 60px -24px rgb(0 0 0 / 0.7);
-    --shadow-board: 0 30px 60px -28px rgb(0 0 0 / 0.75);
+    --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-pop: 0 2px 6px rgb(0 0 0 / 0.35), 0 28px 60px -24px rgb(0 0 0 / 0.85);
+    --shadow-board: 0 0 0 1px rgb(255 255 255 / 0.04), 0 28px 56px -30px rgb(0 0 0 / 0.9);
     color-scheme: dark;
   }
 }
 :root[data-theme='dark'] {
-  --bg: #142a20;
-  --bg-2: #112419;
-  --surface: #1b3529;
-  --surface-2: #224030;
-  --surface-3: #2c4c3a;
-  --glass: rgb(20 42 32 / 0.86);
-  --line: #2a4535;
-  --line-strong: #3b5a48;
-  --text: #edf0e9;
-  --text-2: #c6d0c5;
-  --muted: #93a596;
-  --action: var(--chalk);
-  --action-hover: #ffffff;
-  --action-ink: var(--felt);
-  --pen-text: #ff7a66;
-  --pen-soft: color-mix(in srgb, var(--pen) 20%, transparent);
-  --brass-text: #e6bf62;
-  --tint-soft: color-mix(in srgb, var(--chalk) 10%, transparent);
-  --accent: var(--chalk);
-  --accent-ink: var(--felt);
-  --good: #8fd08f;
-  --good-soft: #1c3b26;
-  --bad: #ff8a77;
-  --bad-soft: #43231c;
+  --bg: #0b0b0c;
+  --bg-2: #101012;
+  --surface: #151517;
+  --surface-2: #1c1c1f;
+  --surface-3: #27272b;
+  --glass: rgb(11 11 12 / 0.84);
+  --line: #222225;
+  --line-strong: #34343a;
+  --text: #f5f5f2;
+  --text-2: #cbcbc6;
+  --muted: #8d8d8a;
+  --volt-text: var(--volt);
+  --volt-soft: color-mix(in srgb, var(--volt) 16%, transparent);
+  --accent: #f5f5f2;
+  --accent-hover: #ffffff;
+  --accent-ink: #0b0b0c;
+  --accent-soft: #27272b;
+  --brand-soft: color-mix(in srgb, var(--volt) 12%, var(--surface));
+  --good: #93d08f;
+  --good-soft: #17251a;
+  --bad: #ff8d84;
+  --bad-soft: #2f1817;
   --bad-ink: #1c0f0e;
-  --warn: #e6bf62;
-  --warn-soft: #3a3418;
-  --info: #8cc0e6;
-  --info-soft: #1b3442;
-  --q-best: #8fd08f;
-  --q-good: #a9c2a5;
-  --q-book: #93a596;
+  --warn: #e6b65a;
+  --warn-soft: #2c2414;
+  --info: #85bbe0;
+  --info-soft: #152330;
+  --q-best: #93d08f;
+  --q-good: #a9bfa5;
+  --q-book: #8d8d8a;
   --q-inaccuracy: #e7c95c;
   --q-mistake: #f4a35d;
-  --q-blunder: #ff8a77;
+  --q-blunder: #ff8d84;
   --q-missed: #d49ad8;
-  --q-great: #8cc0e6;
+  --q-great: #85bbe0;
   --q-brilliant: #5fd3c6;
-  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3);
-  --shadow-pop: 0 2px 6px rgb(0 0 0 / 0.3), 0 28px 60px -24px rgb(0 0 0 / 0.7);
-  --shadow-board: 0 30px 60px -28px rgb(0 0 0 / 0.75);
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-pop: 0 2px 6px rgb(0 0 0 / 0.35), 0 28px 60px -24px rgb(0 0 0 / 0.85);
+  --shadow-board: 0 0 0 1px rgb(255 255 255 / 0.04), 0 28px 56px -30px rgb(0 0 0 / 0.9);
   color-scheme: dark;
 }
 
-/* Boards: light tile, dark tile, and the tray that shows between them. */
-:root[data-board='felt'] { --board-light: #e4e8dc; --board-dark: #7e9a6f; --board-gap: #1a3326; }
-:root[data-board='chalk'] { --board-light: #ebece7; --board-dark: #a6aaa1; --board-gap: #2c302b; }
-:root[data-board='walnut'] { --board-light: #ecd7b4; --board-dark: #b3875e; --board-gap: #3a2618; }
-:root[data-board='ocean'] { --board-light: #dfe6ea; --board-dark: #829fb2; --board-gap: #1d2d39; }
-:root[data-board='rose'] { --board-light: #f1e2dc; --board-dark: #b27f78; --board-gap: #3a2321; }
-:root[data-board='forest'] { --board-light: #ebecd0; --board-dark: #739552; --board-gap: #2e3d22; }
+/* Board colours. The action colour no longer follows the board: volt is the brand. */
+:root[data-board='walnut'] { --board-light: #f0d9b5; --board-dark: #b58863; --board-hl: rgb(205 210 106 / 0.75); --board-hl-dark: rgb(170 162 58 / 0.85); }
+:root[data-board='forest'] { --board-light: #ebecd0; --board-dark: #739552; --board-hl: rgb(245 246 130 / 0.78); --board-hl-dark: rgb(185 202 67 / 0.9); }
+:root[data-board='ocean'] { --board-light: #dee3e6; --board-dark: #8ca2ad; }
+:root[data-board='rose'] { --board-light: #f3e5e0; --board-dark: #b07a74; }
+:root[data-board='slate'] { --board-light: #ebe6db; --board-dark: #a0978a; }
 
+/* Narrow rail (icons only) on small laptops and tablets. */
 @media (max-width: 1180px) {
   :root { --rail: 84px; --gutter: 28px; }
 }
+/* Phones: top bar + floating tab bar replace the rail. */
 @media (max-width: 760px) {
   :root { --rail: 0px; --header: calc(56px + env(safe-area-inset-top)); --tabbar: calc(84px + env(safe-area-inset-bottom)); --gutter: 16px; }
 }

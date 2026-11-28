@@ -20,7 +20,6 @@ import 'chessground/assets/chessground.cburnett.css';
 import { copy } from '../copy';
 import { getPrefs, MIN_BOARD_SCALE, setPrefs, usePrefs } from '../prefs';
 import { play as playSound, playMove, unlockAudio } from '../sound';
-import { boardFx } from './fx';
 
 export interface BoardProps {
   fen: string;
@@ -428,29 +427,6 @@ export function Board({ fen, orientation, interactive, premovable, lastMove, sha
     const check = chess.inCheck();
     const mate = chess.isCheckmate();
     playMove({ capture, check, mate, castle, promote, opponent });
-    // The board reacts too, but only to a single move forward: replaying lastMove on the previous
-    // position must give this one. A jump through a game or a step back would be noise.
-    let stepped = false;
-    if (from && to) {
-      try {
-        const replay = new Chess(before);
-        replay.move({ from, to, promotion: promote ? moved?.type : undefined });
-        stepped = replay.fen().split(' ')[0] === fen.split(' ')[0];
-      } catch {
-        stepped = false;
-      }
-    }
-    if (stepped) {
-      if (capture) boardFx(wrap.current, to, 'capture', orientation);
-      if (promote) boardFx(wrap.current, to, 'promote', orientation);
-      if (check) {
-        const king = SQUARES.find((sq) => {
-          const p = chess.get(sq);
-          return p?.type === 'k' && p.color === chess.turn();
-        });
-        boardFx(wrap.current, king, mate ? 'mate' : 'check', orientation);
-      }
-    }
   }, [fen, lastMove, silent, orientation]);
 
   // While dragging, outline the square under the piece, like the big sites do.

@@ -10,7 +10,7 @@
     var theme = localStorage.getItem('theme');
     if (theme === 'light' || theme === 'dark') {
       root.setAttribute('data-theme', theme);
-      var color = theme === 'dark' ? '#142a20' : '#edf0e9';
+      var color = theme === 'dark' ? '#0b0b0c' : '#f4f3ee';
       var metas = document.querySelectorAll('meta[name="theme-color"]');
       for (var i = 0; i < metas.length; i++) metas[i].setAttribute('content', color);
     }
@@ -18,9 +18,9 @@
     /* storage blocked: follow the system */
   }
 
-  var BOARDS = ['felt', 'chalk', 'walnut', 'ocean', 'rose', 'forest'];
+  var BOARDS = ['forest', 'walnut', 'ocean', 'concrete', 'slate', 'rose'];
   var PIECES = ['california', 'staunty', 'maestro', 'cardinal', 'chessnut', 'cburnett', 'merida', 'pirouetti', 'kiwen-suwi', 'firi'];
-  var board = 'felt';
+  var board = 'forest';
   var pieces = 'staunty';
   var scale = 1;
   try {
