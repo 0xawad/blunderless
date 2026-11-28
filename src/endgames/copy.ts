@@ -19,7 +19,7 @@ export const endgameCopy = {
   play: 'Play',
   again: 'Play again',
   done: '✓',
-  back: '← All endgames',
+  back: 'All endgames',
   side: (side: 'white' | 'black') => (side === 'white' ? 'You play White' : 'You play Black'),
   moves: (n: number, max: number) => `Move ${n} / ${max}`,
   tipLabel: 'Technique',

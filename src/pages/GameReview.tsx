@@ -314,7 +314,8 @@ export function GameReview() {
           </p>
           <h2 className="opening-name">{a?.opening?.name ?? game.opening?.name ?? copy.review.untitled}</h2>
 
-          {!a && (
+          {!a && game.unanalysable && <div className="feedback info">{copy.games.tooShort}</div>}
+          {!a && !game.unanalysable && (
             <div className="row" style={{ marginBottom: '0.8rem' }}>
               <button className="btn primary" onClick={run} disabled={progress !== null}>
                 {progress === null ? copy.games.analyze : copy.games.analyzing(Math.round(progress * 100))}

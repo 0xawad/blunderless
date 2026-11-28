@@ -113,6 +113,7 @@ export function Home() {
 
   return (
     <div className="today">
+      <div className="today-main">
       <header className="today-head">
         <div className="today-hello">
           <p className="kicker">{copy.today.hello(username)}</p>
@@ -179,7 +180,9 @@ export function Home() {
           })}
         </ol>
       </section>
+      </div>
 
+      <div className="today-side">
       <section className="today-section">
         <div className="section-head">
           <h2>{copy.today.quick}</h2>
@@ -266,6 +269,7 @@ export function Home() {
           </div>
         </section>
       )}
+      </div>
     </div>
   );
 }

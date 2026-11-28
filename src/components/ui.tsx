@@ -6,6 +6,7 @@ import { copy } from '../copy';
 import { liveCards, statusOf, type CardRow, type LineStatus } from '../srs/db';
 import type { Repertoire } from '../repertoire';
 import { ArrowLeftIcon } from './icons';
+import { KnoxAvatar } from './Knox';
 
 export function useCards(): Map<string, CardRow> | undefined {
   return useLiveQuery(async () => new Map((await liveCards()).map((c) => [c.lineId, c])), []);
@@ -106,7 +107,11 @@ export function EmptyState({
 }) {
   return (
     <div className={`empty-state${center ? ' center' : ''}`}>
-      {icon && <div className="empty-art" aria-hidden>{icon}</div>}
+      {/* Knox fronts every empty screen; the page's icon becomes his badge. */}
+      <div className="empty-art" aria-hidden>
+        <KnoxAvatar mood="smug" size={64} />
+        {icon && <span className="empty-badge">{icon}</span>}
+      </div>
       <h2>{title}</h2>
       {children && <p>{children}</p>}
       {actions && <div className="actions">{actions}</div>}

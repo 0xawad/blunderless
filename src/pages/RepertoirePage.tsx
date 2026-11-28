@@ -5,7 +5,7 @@ import { copy } from '../copy';
 import { formatLine, formatPly, getRepertoire } from '../repertoire';
 import { statusOf, weakSpots } from '../srs/db';
 import { repReport, type Spot } from '../games/openingReport';
-import { StatusBadge, useCards } from '../components/ui';
+import { BackLink, StatusBadge, useCards } from '../components/ui';
 import { toggleFocus, useFocus } from '../focus';
 import { useGamesNewestFirst } from './Openings';
 
@@ -53,7 +53,7 @@ export function RepertoirePage() {
 
   return (
     <>
-      <Link to="/openings" className="back">← All openings</Link>
+      <BackLink to="/openings">All openings</BackLink>
       <div className="page-head">
         <div>
           <p className="tile-side">{rep.side === 'white' ? '♔ as White' : '♚ as Black'}</p>

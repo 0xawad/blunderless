@@ -234,7 +234,7 @@ function Brand() {
 
 function NotFound() {
   return (
-    <EmptyState center icon={<KnoxAvatar mood="disappointed" size={72} />} title={copy.notFoundTitle} actions={<Link to="/" className="btn primary">{copy.notFoundCta}</Link>}>
+    <EmptyState center title={copy.notFoundTitle} actions={<Link to="/" className="btn primary">{copy.notFoundCta}</Link>}>
       {copy.notFound}
     </EmptyState>
   );

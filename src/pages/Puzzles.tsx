@@ -3,6 +3,7 @@ import { BoardRow, Stage, StageBoard, StagePanel } from '../components/Stage';
 import { Segmented } from '../components/ui';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Callout, EmptyState } from '../components/ui';
+import { KnoxSays } from '../components/Knox';
 import { PuzzleIcon } from '../components/icons';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { Chess } from 'chess.js';
@@ -112,7 +113,7 @@ function ReviewQueue({ due }: { due?: PuzzleRow[] }) {
   if (pos >= queue.length) {
     return (
       <section className="card empty-state">
-        <p className="lead">{copy.puzzles.mineNone}</p>
+        <KnoxSays>{copy.puzzles.mineNone}</KnoxSays>
         {queue.length > 0 && <button className="btn ghost" onClick={() => { setQueue(null); setPos(0); }}>Refresh</button>}
       </section>
     );

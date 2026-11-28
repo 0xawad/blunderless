@@ -888,3 +888,22 @@ cg-board square.check {
   .rail-group.link { display: none; }
   .rail-compact { display: contents; }
 }
+
+/* Today on a wide screen: the briefing and plan on the left, the rest beside it. */
+@media (min-width: 1240px) {
+  .today { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 360px); gap: 0 36px; align-items: start; }
+  .today-side { position: sticky; top: 28px; }
+  .today-side .quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .today-side .open-grid { grid-template-columns: 1fr; }
+  .today-side .today-section:first-child { margin-top: 6px; }
+}
+
+/* Empty states: Knox, with the page's icon as a little badge on his shoulder */
+.empty-art { position: relative; display: inline-grid; width: auto; height: auto; background: none; margin-bottom: 4px; }
+.empty-art .knox-avatar { width: 64px; height: 64px; animation: knox-bob 3.4s var(--ease-in-out) infinite; }
+.empty-badge {
+  position: absolute; right: -6px; bottom: -4px; width: 28px; height: 28px; border-radius: 10px;
+  display: grid; place-items: center; background: var(--text); color: var(--bg); box-shadow: 0 0 0 3px var(--bg);
+}
+.empty-badge svg { width: 15px; height: 15px; }
+@media (prefers-reduced-motion: reduce) { .empty-art .knox-avatar { animation: none; } }

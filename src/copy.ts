@@ -318,6 +318,7 @@ function build(level: RoastLevel) {
       asColor: { white: 'White', black: 'Black' } as Record<string, string>,
       resultWord: { win: 'Win', loss: 'Loss', draw: 'Draw' } as Record<string, string>,
       notReviewable: 'Nothing to review',
+      tooShort: r('Too short to review: you need at least two moves of your own.', "Two moves? I can't review that. Play a real game and come back.", 'You resigned before the game existed. Nothing to review.'),
       noBlunders: 'no blunders',
       review: 'Review',
       accuracyOf: (n: number) => `${n}% accuracy`,
