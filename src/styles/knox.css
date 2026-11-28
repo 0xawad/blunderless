@@ -213,7 +213,7 @@ input[type='range'] { accent-color: var(--text); }
 }
 .card { padding: 22px; }
 .callout { border-radius: 16px; background: var(--surface-2); }
-.callout.brand { background: var(--brand-soft); box-shadow: inset 3px 0 0 var(--volt-fill); }
+.callout.callout-brand { background: var(--brand-soft); box-shadow: inset 3px 0 0 var(--volt-fill); }
 .section-head { border-bottom: 0; padding-bottom: 0; margin-bottom: 14px; align-items: center; }
 .page-header { margin-bottom: 22px; }
 .page-header .lead { margin-top: 10px; }
@@ -1085,3 +1085,22 @@ details.chapter[open] .chapter-chev { transform: rotate(180deg); }
 .rv-analyse { margin-bottom: 14px; }
 .gm-result { border-radius: 10px; }
 .pz-head h1 { font-size: 1.875rem; }
+
+/* ---- from reviewing the live site on real data ---- */
+/* Book badges sit on every game row: sentence case and quiet, never volt. */
+.badge.book-chip { font-family: var(--font); text-transform: none; letter-spacing: 0; font-size: 0.75rem; font-weight: 600; background: var(--surface-2); color: var(--text-2); }
+.badge.book-chip.warn { background: var(--warn-soft); color: var(--warn); }
+.badge.book-chip.good { background: var(--good-soft); color: var(--good); }
+/* Selected filter chips in ink: volt stays for the one thing to press. */
+.chip.on, .chip[aria-pressed='true'] { background: var(--text); color: var(--bg); border-color: var(--text); }
+/* Review on desktop: the panel scrolls, so the move list must not scroll inside it as well. */
+@media (min-width: 901px) {
+  .play.review .movelist { max-height: none; overflow: visible; }
+}
+/* Black figurines need an edge on dark surfaces, or they vanish in the move list. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .fig piece.black { filter: drop-shadow(0 0 0.6px #f5f5f2) drop-shadow(0 0 0.6px #f5f5f2); }
+}
+:root[data-theme='dark'] .fig piece.black { filter: drop-shadow(0 0 0.6px #f5f5f2) drop-shadow(0 0 0.6px #f5f5f2); }
+/* The Climb: on the volt "you are here" pill, the mark sits in ink. */
+.climb-rung.here .climb-status .glyph { background: var(--volt-ink); color: var(--volt); }

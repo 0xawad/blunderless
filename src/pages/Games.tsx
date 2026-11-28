@@ -35,8 +35,9 @@ type ResultFilter = (typeof RESULTS)[number];
 export function BookChip({ game }: { game: { book?: BookReport } }) {
   const b = game.book;
   if (!b) return null;
-  const tone = b.status === 'you-deviated' ? 'due' : b.status === 'they-deviated' ? 'learning' : 'known';
-  return <span className={`badge ${tone}`}>{copy.book.short[b.status](moveNo(b.ply))}</span>;
+  // Quiet by design: this sits on every row, so it must not compete with the one action on the page.
+  const tone = b.status === 'you-deviated' ? 'warn' : b.status === 'they-deviated' ? '' : 'good';
+  return <span className={`badge book-chip ${tone}`}>{copy.book.short[b.status](moveNo(b.ply))}</span>;
 }
 
 /** What a list row needs. The live query maps to this so the page never holds PGNs or evals. */

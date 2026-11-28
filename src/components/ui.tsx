@@ -175,7 +175,8 @@ export function Callout({
   role?: 'status' | 'alert' | 'note';
 }) {
   return (
-    <div className={`callout ${tone === 'neutral' ? '' : tone}`} role={role}>
+    // The tone is namespaced: a bare "brand" class would also pick up the sidebar logo's .brand styles.
+    <div className={`callout ${tone === 'neutral' ? '' : tone === 'brand' ? 'callout-brand' : tone}`} role={role}>
       {icon}
       <div className="callout-body">{children}</div>
       {actions && <div className="callout-actions">{actions}</div>}

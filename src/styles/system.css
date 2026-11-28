@@ -52,7 +52,7 @@ input[type='range'], label.check input { accent-color: var(--tint); }
 .mtabs a.active::before { display: none; }
 .rv-coach.start { box-shadow: inset 3px 0 0 var(--tint); }
 .comment { border-left-color: var(--tint); }
-.callout.brand { box-shadow: inset 3px 0 0 var(--tint); background: var(--tint-soft); }
+.callout.callout-brand { box-shadow: inset 3px 0 0 var(--tint); background: var(--tint-soft); }
 
 .panel, .stage-panel, .side { border-radius: 16px; }
 .card { border-radius: 14px; }

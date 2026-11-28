@@ -27,7 +27,8 @@ export function EvalGraph({ evals, moves, userColor, ply, onSelect }: Props) {
   const x = (i: number) => (i / (n - 1)) * W;
   const y = (cp: number) => H - (winPct(sign * cp) / 100) * H;
   const pts = evals.map((e, i) => `${x(i).toFixed(1)},${y(e).toFixed(1)}`);
-  const area = `M0,${H} L${pts.join(' L')} L${W},${H} Z`;
+  // Filled between the line and the middle (even chances): green above it, red below.
+  const area = `M0,${H / 2} L${pts.join(' L')} L${W},${H / 2} Z`;
   const line = `M${pts.join(' L')}`;
   const errors = moves.filter((m) => MARK[m.cls]).length;
   const label = `Your winning chances over the game, with ${errors} marked mistake${errors === 1 ? '' : 's'}. The move list jumps to any move.`;
