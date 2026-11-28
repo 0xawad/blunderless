@@ -121,8 +121,8 @@ describe('public/theme-init.js', () => {
   });
 
   it('applies an explicit theme and leaves the system one alone', () => {
-    expect(firstPaint({ theme: 'dark' })).toMatchObject({ theme: 'dark', chrome: ['#141415', '#141415'] });
-    expect(firstPaint({ theme: 'light' })).toMatchObject({ theme: 'light', chrome: ['#f5f5f4', '#f5f5f4'] });
+    expect(firstPaint({ theme: 'dark' })).toMatchObject({ theme: 'dark', chrome: ['#0b0b0c', '#0b0b0c'] });
+    expect(firstPaint({ theme: 'light' })).toMatchObject({ theme: 'light', chrome: ['#f4f3ee', '#f4f3ee'] });
     expect(firstPaint({})).toMatchObject({ theme: undefined, chrome: ['unset', 'unset'] });
     expect(firstPaint({ theme: 'sepia' }).theme).toBeUndefined();
   });

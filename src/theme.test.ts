@@ -46,8 +46,8 @@ function browser({ osDark = false, saved }: { osDark?: boolean; saved?: string }
   };
 }
 
-const LIGHT = '#f5f5f4';
-const DARK = '#141415';
+const LIGHT = '#f4f3ee';
+const DARK = '#0b0b0c';
 
 /** A fresh copy of the module, as a page load would get. */
 async function load() {
@@ -132,6 +132,7 @@ describe('page background colours', () => {
       expect(read(file), file).toContain(DARK);
     }
     const manifest = JSON.parse(read('public/manifest.webmanifest'));
-    expect([manifest.background_color, manifest.theme_color]).toEqual([LIGHT, LIGHT]);
+    // The installed app opens on Knox's dark splash, whatever the theme.
+    expect([manifest.background_color, manifest.theme_color]).toEqual([DARK, DARK]);
   });
 });

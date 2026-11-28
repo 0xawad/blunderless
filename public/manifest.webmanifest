@@ -1,12 +1,24 @@
 {
-  "name": "blunderless",
+  "name": "blunderless · Coach Knox",
   "short_name": "blunderless",
-  "description": "Fewer blunders. Better openings. Some light roasting.",
+  "description": "Coach Knox reads your games and drills out your blunders. Elo up. Ego down.",
   "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f5f5f4",
-  "theme_color": "#f5f5f4",
-  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+  "orientation": "any",
+  "background_color": "#0b0b0c",
+  "theme_color": "#0b0b0c",
+  "categories": ["games", "education", "sports"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Today's plan", "short_name": "Today", "url": "/" },
+    { "name": "Free Stuff drill", "short_name": "Free Stuff", "url": "/free" },
+    { "name": "Play Stockfish", "short_name": "Play", "url": "/play" }
+  ]
 }

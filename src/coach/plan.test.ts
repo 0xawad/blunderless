@@ -242,7 +242,7 @@ describe('buildPlan: newest game', () => {
       id: 'review',
       kind: 'review',
       title: 'Review your latest game',
-      reason: 'You lost to Magnus and have not looked at why yet.',
+      reason: "You lost to Magnus and haven't looked at why. I have.",
       to: '/games/g5',
       minutes: MINUTES.review,
       done: false,
@@ -252,7 +252,7 @@ describe('buildPlan: newest game', () => {
   it('words the reason by result and encodes the id', () => {
     const won = step(buildPlan(settled({ games: [game(1, { id: 'https://lichess.org/abc', result: 'win', opp: '' })] })), 'review');
     expect(won.to).toBe('/games/https%3A%2F%2Flichess.org%2Fabc');
-    expect(won.reason).toBe('You beat your opponent. Worth checking whether that was skill or their blunder.');
+    expect(won.reason).toBe("You beat your opponent. Let's check whether that was skill or their blunder.");
     expect(step(buildPlan(settled({ games: [game(1, { result: 'draw' })] })), 'review').reason).toBe('You drew with rival. One of you missed something.');
   });
 
@@ -406,19 +406,19 @@ describe('buildPlan: headline', () => {
     const slip = game(900, { at: now - DAY, book: { status: 'you-deviated', ply: 8, lineId: 'w1:a' } });
     const dueCard = card('w1:a', { due: now - 1 });
     expect(buildPlan(settled({ cards: [dueCard], games: [slip], profile: weak })).headline).toBe(c.headline.forgot(1));
-    expect(buildPlan(settled({ cards: [dueCard], profile: weak })).headline).toBe('Today is about keeping your pieces on the board: you hang 0.8 a game.');
+    expect(buildPlan(settled({ cards: [dueCard], profile: weak })).headline).toBe('You hang 0.8 pieces a game. Today we stop the charity.');
     expect(buildPlan(settled({ cards: [dueCard] })).headline).toBe(c.headline.due(1));
-    expect(buildPlan(settled({ puzzlesDue: 5 })).headline).toBe('5 of your own mistakes are due, so today is about not making them twice.');
+    expect(buildPlan(settled({ puzzlesDue: 5 })).headline).toBe("5 of your own mistakes are due. Today you don't make them twice.");
     expect(buildPlan(settled()).headline).toBe(c.headline.steady);
   });
 
   it('has a sentence for every signal', () => {
     const cases: [Signal, string][] = [
-      [signal('tactics', { value: 1.8 }), 'Today is about tactics: 1.8 a game are getting past you.'],
+      [signal('tactics', { value: 1.8 }), '1.8 tactics a game are sailing past you. Today we catch them.'],
       [signal('mates', { value: 0.4 }), 'Today is about checkmates: 0.4 a game are being allowed or missed.'],
       [signal('clock', { value: 45 }), 'Today is about the clock: it is behind 45% of your mistakes.'],
       [signal('prep', { value: 41 }), 'Today is about your openings: you leave your prep first in 41% of games.'],
-      [signal('conversion', { value: 38 }), 'Today is about finishing the job: 38% of your winning positions got away.'],
+      [signal('conversion', { value: 38 }), '38% of your winning positions got away. Today we learn to close.'],
       [signal('phase', { value: 12, subject: 'endgame' }), 'Today is about your endgame: it trails the rest of your game by 12 points.'],
       [signal('colour', { value: 20, subject: 'black' }), 'Today is about playing Black: you score 20 points less with it.'],
     ];

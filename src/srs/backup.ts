@@ -5,9 +5,9 @@ import type { MoveReview } from './types';
 // v2 adds puzzles and attempts. v3 adds games: the ones you played here can't
 // be re-imported, and every analysis is minutes of engine time.
 const VERSION = 3;
-const SETTING_KEYS = new Set(['username', 'lichessUsername', 'onboarded', 'puzzleRating', 'importMonths', 'focus', 'endgameWins', 'lastSpar', 'imported', 'importedLichess']);
+const SETTING_KEYS = new Set(['username', 'lichessUsername', 'onboarded', 'puzzleRating', 'importMonths', 'focus', 'endgameWins', 'lastSpar', 'imported', 'importedLichess', 'freeBest']);
 /** Settings that record progress. Reset removes these and keeps accounts and preferences. */
-export const PROGRESS_SETTINGS = ['puzzleRating', 'endgameWins', 'lastSpar', 'imported', 'importedLichess', 'gamesChecked', 'lastBackup', 'backupSnooze'];
+export const PROGRESS_SETTINGS = ['puzzleRating', 'freeBest', 'endgameWins', 'lastSpar', 'imported', 'importedLichess', 'gamesChecked', 'lastBackup', 'backupSnooze'];
 /** The import refuses anything larger, so the export warns before producing it. */
 export const MAX_BACKUP_CHARS = 200_000_000;
 const UCI_RE = /^[a-h][1-8][a-h][1-8][qrbn]?$/;
@@ -195,6 +195,7 @@ export async function importBackup(text: string): Promise<number> {
       if (s.key === 'onboarded' && typeof s.value !== 'boolean') throw new Error('bad onboarded');
       if (s.key === 'puzzleRating' && !isNum(s.value)) throw new Error('bad puzzleRating');
       if (s.key === 'importMonths' && !isNum(s.value)) throw new Error('bad importMonths');
+      if (s.key === 'freeBest' && !isNum(s.value)) throw new Error('bad freeBest');
       if (s.key === 'lastSpar' && !isStr(s.value, 16)) throw new Error('bad lastSpar');
       if (s.key === 'imported' && !(isObj(s.value) && isStr(s.value.user, 25) && isNum(s.value.months))) throw new Error('bad imported');
       if (s.key === 'endgameWins' && !(isObj(s.value) && Object.keys(s.value).length <= 100 &&

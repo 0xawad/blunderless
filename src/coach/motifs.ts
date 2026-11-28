@@ -1,10 +1,10 @@
 // Puzzle performance per theme, and which theme to practise next.
-import { copy } from '../copy';
+import { copy, live } from '../copy';
 import type { BlunderKind } from '../srs/types';
 import type { Profile } from './profile';
 import type { CoachAttempt } from './slim';
 
-const c = copy.coach;
+const c = live(() => copy.coach);
 
 /** The theme ids shipped in public/puzzles/index.json (a test keeps the two in step). */
 export const PUZZLE_THEMES = [

@@ -1,6 +1,7 @@
 // Reads what the coach needs from IndexedDB as slim rows, and turns it into
 // the profile, trends, motifs and plan. No React here, so it can be tested.
 import { State } from 'ts-fsrs';
+import { getPrefs, subscribePrefs } from '../prefs';
 import { ENDGAMES } from '../endgames/positions';
 import { DEFAULT_FOCUS } from '../focus';
 import { getLine, repertoires } from '../repertoire';
@@ -216,6 +217,14 @@ export function resetCoachCache(): void {
   profileCache = null;
   trendsCache = null;
 }
+
+// The profile and trends hold sentences in Knox's voice: a new roast level needs new ones.
+let roast = getPrefs().roast;
+subscribePrefs(() => {
+  if (getPrefs().roast === roast) return;
+  roast = getPrefs().roast;
+  resetCoachCache();
+});
 
 /**
  * The whole coach from slim data. The profile and trends only change when

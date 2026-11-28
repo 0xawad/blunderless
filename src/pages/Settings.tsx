@@ -5,6 +5,9 @@ import { getAccounts, setAccount, type GameSource } from '../games/store';
 import { AccountForm } from '../components/AccountForm';
 import { Callout, Switch } from '../components/ui';
 import '../styles/pages/settings.css';
+import { BackLink } from '../components/ui';
+import { RoastPicker } from '../components/RoastPicker';
+import { InstallCard } from '../components/InstallCard';
 import { currentCounts, exportBackup, importBackup, resetAll } from '../srs/backup';
 import { setTheme, useTheme, type Theme } from '../theme';
 import { useToast } from '../components/Toast';
@@ -109,7 +112,16 @@ export function Settings() {
 
   return (
     <div className="st">
+      <BackLink to="/you">{copy.nav.you}</BackLink>
       <h1>{copy.settings.title}</h1>
+
+      <InstallCard />
+
+      <section className="card">
+        <h2>{copy.roast.title}</h2>
+        <p className="muted small">{copy.roast.hint}</p>
+        <RoastPicker />
+      </section>
 
       <section className="card">
         <h2>{copy.settings.accounts}</h2>
@@ -178,10 +190,10 @@ export function Settings() {
       </section>
 
       <section className="card">
-        <h2>Appearance</h2>
+        <h2>{copy.settings.appearance}</h2>
         <div className="setting-row">
           <div>
-            <strong>Theme</strong>
+            <strong>{copy.settings.theme}</strong>
             <div className="muted">{copy.settings.themeHint}</div>
           </div>
           <div className="segmented" style={{ margin: 0 }} role="radiogroup" aria-label="Theme">
@@ -288,7 +300,7 @@ export function Settings() {
       </section>
 
       <section className="card">
-        <h2>Your data</h2>
+        <h2>{copy.settings.data}</h2>
         <p className="muted">{copy.settings.storageNote}</p>
         <p className={`small ${persisted ? 'good-text' : 'warn-text'}`}>
           {persisted === undefined ? copy.settings.persistUnknown : persisted ? copy.settings.persistOn : copy.settings.persistOff}

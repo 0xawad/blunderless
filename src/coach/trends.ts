@@ -1,10 +1,10 @@
 // Are your real games getting better? A per-game series, a rolling mean,
 // "your last ten against the ten before", and results split three ways.
-import { copy } from '../copy';
+import { copy, live } from '../copy';
 import { PROFILE_WINDOW } from './profile';
 import { newestFirst, type CoachGame } from './slim';
 
-const c = copy.coach.trends;
+const c = live(() => copy.coach.trends);
 
 /** The rolling mean covers this game and up to nine before it: enough to smooth one bad game, short enough to still move. */
 export const ROLLING_WINDOW = 10;

@@ -1,7 +1,7 @@
 // The weakness profile: a handful of plainly named signals, each with the
 // player's own numbers, a minimum sample before it says anything, and one
 // thing to do about it inside the app.
-import { copy } from '../copy';
+import { copy, live } from '../copy';
 import type { BlunderKind } from '../srs/types';
 import { KIND_THEMES, puzzlesUrl, themeLabel } from './motifs';
 import {
@@ -15,7 +15,7 @@ import {
   type PlanRepertoire,
 } from './slim';
 
-const c = copy.coach;
+const c = live(() => copy.coach);
 
 // ---------------------------------------------------------------------------
 // Thresholds. Rates are per analysed game; a "mistake" here is a move the

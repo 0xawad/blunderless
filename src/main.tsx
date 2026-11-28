@@ -4,6 +4,7 @@ import { App } from './App';
 import { readTheme, setTheme } from './theme';
 import { applyPrefsToDocument } from './prefs';
 import { warmAudioOnFirstInteraction } from './sound';
+import { initInstall } from './install';
 import './styles/tokens.css';
 import './styles/legacy.css';
 import './styles/base.css';
@@ -12,7 +13,7 @@ import './styles/components.css';
 import './styles/board.css';
 import './styles/polish.css';
 import './styles/system.css';
-import './styles/glass.css';
+import './styles/knox.css';
 import './pieces.css';
 
 // public/theme-init.js has already done both of these before first paint;
@@ -20,6 +21,7 @@ import './pieces.css';
 setTheme(readTheme());
 applyPrefsToDocument();
 warmAudioOnFirstInteraction();
+initInstall();
 // A repertoire edit changes line ids; carry existing drill progress over before anything reads it.
 void import('./srs/db').then((m) => m.migrateOrphanLines()).catch(() => {});
 

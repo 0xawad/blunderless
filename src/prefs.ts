@@ -1,6 +1,9 @@
 import { useSyncExternalStore } from 'react';
 
 export type BoardTheme = 'slate' | 'walnut' | 'forest' | 'ocean' | 'rose';
+/** How hard Knox roasts you. The insight stays the same; only the delivery changes. */
+export type RoastLevel = 'gentle' | 'cheeky' | 'savage';
+export const ROAST_LEVELS: readonly RoastLevel[] = ['gentle', 'cheeky', 'savage'];
 export type PieceSet = 'california' | 'staunty' | 'maestro' | 'cardinal' | 'chessnut' | 'cburnett' | 'merida' | 'pirouetti' | 'kiwen-suwi' | 'firi';
 export interface Prefs {
   boardTheme: BoardTheme;
@@ -23,6 +26,7 @@ export interface Prefs {
   figurines: boolean;
   /** 0.6 - 1, set by the board's corner grip */
   boardScale: number;
+  roast: RoastLevel;
 }
 
 export const BOARD_THEMES: { id: BoardTheme; label: string; light: string; dark: string }[] = [
@@ -63,6 +67,7 @@ const DEFAULTS: Prefs = {
   autoQueen: false,
   figurines: true,
   boardScale: 1,
+  roast: 'cheeky',
 };
 const ANIMATIONS: readonly Prefs['animation'][] = ['off', 'normal', 'slow'];
 const SWITCHES = ['sound', 'haptics', 'coach', 'coordinates', 'showDests', 'highlightLast', 'autoQueen', 'figurines'] as const;
@@ -93,6 +98,8 @@ function clean(blob: Record<string, unknown>): Partial<Prefs> {
   if (pieces) out.pieces = pieces.id;
   const animation = ANIMATIONS.find((a) => a === blob.animation);
   if (animation) out.animation = animation;
+  const roast = ROAST_LEVELS.find((r) => r === blob.roast);
+  if (roast) out.roast = roast;
   for (const k of SWITCHES) {
     const value = blob[k];
     if (typeof value === 'boolean') out[k] = value;
@@ -166,6 +173,14 @@ export function setPrefs(patch: Partial<Prefs>) {
   persist();
   applyPrefsToDocument();
   listeners.forEach((l) => l());
+}
+
+/** Called after any change, from this tab or another. */
+export function subscribePrefs(l: () => void): () => void {
+  listeners.add(l);
+  return () => {
+    listeners.delete(l);
+  };
 }
 
 export function usePrefs(): Prefs {

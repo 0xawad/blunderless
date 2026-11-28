@@ -25,3 +25,4 @@ export * from './motifs';
 export * from './plan';
 export * from './data';
 export * from './useCoach';
+export * from './climb';

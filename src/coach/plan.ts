@@ -1,11 +1,11 @@
 // Today's plan: at most five steps, in order of value, each with a reason
 // taken from the player's own data and a done-condition the app can check.
-import { copy } from '../copy';
+import { copy, live } from '../copy';
 import { themeLabel, type MotifRecommendation } from './motifs';
 import { fmtRate, type Profile, type Signal } from './profile';
 import type { CoachCard, CoachGame, PlanRepertoire } from './slim';
 
-const c = copy.coach.plan;
+const c = live(() => copy.coach.plan);
 
 /** A plan is about fifteen minutes. Five steps is what fits. */
 export const MAX_STEPS = 5;
