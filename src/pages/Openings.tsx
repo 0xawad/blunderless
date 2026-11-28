@@ -5,72 +5,15 @@ import { copy } from '../copy';
 import { repertoires, type Repertoire } from '../repertoire';
 import { EmptyState, LineMeter, PageHeader, Section, lineCounts, useCards } from '../components/ui';
 import { ScoreBar } from '../components/charts';
-import { ArrowRightIcon, BookIcon, CompassIcon, GamesIcon, SwordsIcon } from '../components/icons';
+import { BookIcon, CompassIcon, GamesIcon, SwordsIcon } from '../components/icons';
 import '../styles/pages/openings.css';
-import { db, statusOf, type CardRow } from '../srs/db';
+import { db } from '../srs/db';
 import { openingFamilies, repReport, type RepReport } from '../games/openingReport';
 import { toggleFocus, useFocus } from '../focus';
 import type { GameRow } from '../srs/types';
 
 export function useGamesNewestFirst() {
   return useLiveQuery(() => db.games.orderBy('endTime').reverse().toArray(), []);
-}
-
-/** Big card for a focus opening: progress, real-game numbers, and the three ways to practise. */
-export function FocusCard({ rep, cards, report, onUnfocus }: { rep: Repertoire; cards?: Map<string, CardRow>; report?: RepReport; onUnfocus?: () => void }) {
-  const counts = { new: 0, learning: 0, due: 0, known: 0 };
-  for (const l of rep.lines) counts[statusOf(cards?.get(l.id))]++;
-  const total = rep.lines.length;
-  const started = total - counts.new;
-  const nextNew = rep.lines.findIndex((l) => !cards?.get(l.id));
-  const score = report?.adopted ? Math.round(((report.wins + report.draws / 2) / report.adopted) * 100) : null;
-
-  return (
-    <section className={`card focus-card ${rep.side}`}>
-      <div className="focus-head">
-        <div>
-          <p className="tile-side">{rep.side === 'white' ? '♔ as White' : '♚ as Black'}</p>
-          <h2><Link to={`/openings/${rep.id}`}>{rep.title}</Link></h2>
-          <p className="muted small">{rep.tagline}</p>
-        </div>
-        <div className="row">
-          {counts.due > 0 && (
-            <Link to={`/drill?rep=${rep.id}`} className="btn primary small">{copy.rep.drill(counts.due)}</Link>
-          )}
-          {onUnfocus && (
-            <button className="iconbtn star on" onClick={onUnfocus} aria-label={copy.map.removeFocus} title={copy.map.removeFocus}>★</button>
-          )}
-        </div>
-      </div>
-
-      <div className="meter" aria-label={copy.rep.progress(counts.known, started, total)}>
-        <span className="known" style={{ width: `${(counts.known / total) * 100}%` }} />
-        <span className="learning" style={{ width: `${((counts.learning + counts.due) / total) * 100}%` }} />
-      </div>
-      <p className="muted small focus-stats">
-        <span>{copy.rep.progress(counts.known, started, total)}</span>
-        <span>
-          {report?.reached ? copy.rep.adoption(report.adopted, report.reached) : copy.rep.adoptionNone}
-          {score !== null && ` · ${copy.rep.score(score)}`}
-        </span>
-      </p>
-
-      <div className="practice">
-        <Link to={nextNew >= 0 ? `/learn/${rep.id}/${nextNew}` : `/openings/${rep.id}`} className="practice-btn">
-          <span className="action-icon brand" aria-hidden>♗</span>
-          <span><strong>{copy.rep.learn}</strong><span className="muted small">{copy.rep.learnSub}</span></span>
-        </Link>
-        <Link to={`/openings/${rep.id}/map?mode=spar`} className="practice-btn">
-          <span className="action-icon good" aria-hidden>⚔</span>
-          <span><strong>{copy.rep.spar}</strong><span className="muted small">{copy.rep.sparSub}</span></span>
-        </Link>
-        <Link to={`/openings/${rep.id}/map`} className="practice-btn">
-          <span className="action-icon accent" aria-hidden>⌖</span>
-          <span><strong>{copy.rep.explore}</strong><span className="muted small">{copy.rep.exploreSub}</span></span>
-        </Link>
-      </div>
-    </section>
-  );
 }
 
 /**
@@ -107,7 +50,15 @@ export function Openings() {
   const games = useGamesNewestFirst();
   const reports = useRepReports(games);
   const families = useMemo(() => (games ? openingFamilies(games) : []), [games]);
-  if (!focus) return null;
+  if (!focus) {
+    return (
+      <div className="skeleton" aria-busy="true" aria-label={copy.nav.loading}>
+        <span className="sk-title" />
+        <span className="sk-line" />
+        <span className="sk-block" />
+      </div>
+    );
+  }
 
   const focused = repertoires.filter((r) => focus.includes(r.id));
   const others = repertoires.filter((r) => !focus.includes(r.id));
@@ -158,15 +109,15 @@ export function Openings() {
         lead={copy.rep.focusLead}
         actions={
           due > 0 ? (
-            <Link to="/drill" className="btn primary">{copy.rep.drill(due)}<ArrowRightIcon /></Link>
+            <Link to="/drill" className="btn primary">{copy.rep.drill(due)}</Link>
           ) : nextNew ? (
-            <Link to={`/learn/${nextNew.r.id}/${nextNew.i}`} className="btn primary">{copy.rep.learnNext}<ArrowRightIcon /></Link>
+            <Link to={`/learn/${nextNew.r.id}/${nextNew.i}`} className="btn primary">{copy.rep.learnNext}</Link>
           ) : null
         }
       />
 
       <Section title={copy.rep.focusTitle}>
-        {focused.length ? <ul className="op-list">{focused.map((r) => row(r, true))}</ul> : <p className="muted">{copy.rep.othersLead}</p>}
+        {focused.length ? <ul className="op-list">{focused.map((r) => row(r, true))}</ul> : <p className="muted">{copy.rep.focusNone}</p>}
       </Section>
 
       {others.length > 0 && (
@@ -197,7 +148,7 @@ export function Openings() {
             ))}
           </div>
         ) : (
-          <EmptyState icon={<GamesIcon />} title={copy.rep.familiesNoneTitle} actions={<Link to="/games" className="btn ghost">{copy.nav.games}<ArrowRightIcon /></Link>}>
+          <EmptyState icon={<GamesIcon />} title={copy.rep.familiesNoneTitle} actions={<Link to="/games" className="btn ghost">{copy.nav.games}</Link>}>
             {copy.rep.familiesNone}
           </EmptyState>
         )}

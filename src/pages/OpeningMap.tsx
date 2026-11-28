@@ -1,6 +1,6 @@
 // Two ways to get an opening into your hands without memorising a list of lines:
 import { BoardRow, MoveStepper, Stage, StageBoard, StageControls, StagePanel } from '../components/Stage';
-import { BackLink, Segmented } from '../components/ui';
+import { BackLink, EmptyState, Segmented } from '../components/ui';
 //  - Explore: walk the whole repertoire as one tree. Every position shows your
 //    move, the replies you need to know, and why.
 //  - Spar: play it like a game. The app picks the opponent's replies (leaning
@@ -52,7 +52,7 @@ export function OpeningMap() {
   const rep = getRepertoire(repId);
   const mode: Mode = params.get('mode') === 'spar' ? 'spar' : 'explore';
   const cards = useCards();
-  if (!rep) return <p className="empty">{copy.notFound}</p>;
+  if (!rep) return <EmptyState center title={copy.notFoundTitle} actions={<Link to="/openings" className="btn primary">{copy.rep.allOpenings}</Link>}>{copy.notFound}</EmptyState>;
   const tree = repertoireTree(rep);
 
   const setMode = (m: Mode) => {

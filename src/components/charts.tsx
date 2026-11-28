@@ -1,5 +1,5 @@
 // Small dependency-free SVG charts, themed with tokens. Styles: src/styles/pages/progress.css.
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export interface TrendDatum {
   /** Bar value (e.g. blunders in the game). */
@@ -17,7 +17,16 @@ export interface TrendDatum {
  */
 export function TrendChart({ data, lo, hi, alt, onOpen }: { data: TrendDatum[]; lo: number; hi: number; alt: string; onOpen?: (href: string) => void }) {
   const [active, setActive] = useState<number | null>(null);
-  const W = 720;
+  // Draw at the chart's real width, so text and dots keep their shape on a phone instead of being squashed.
+  const fig = useRef<HTMLElement>(null);
+  const [W, setW] = useState(720);
+  useEffect(() => {
+    const el = fig.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(([e]) => setW(Math.max(280, Math.round(e.contentRect.width))));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   const H = 180;
   const padL = 34;
   const padR = 8;
@@ -33,8 +42,8 @@ export function TrendChart({ data, lo, hi, alt, onOpen }: { data: TrendDatum[]; 
   const ticks = [lo, (lo + hi) / 2, hi];
   const cur = active === null ? null : data[active];
   return (
-    <figure className="chart">
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={alt} preserveAspectRatio="none">
+    <figure className="chart" ref={fig}>
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={alt}>
         {ticks.map((t) => (
           <g key={t}>
             <line x1={padL} x2={W - padR} y1={y(t)} y2={y(t)} className="chart-grid" />

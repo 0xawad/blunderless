@@ -18,13 +18,8 @@
 
 /* ---- opening page ---- */
 .practice.wide { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--s-2); margin-bottom: var(--s-5); }
-.practice.wide .practice-btn { background: transparent; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: var(--s-3) var(--s-4); box-shadow: none; }
-.practice.wide .practice-btn:hover { background: var(--surface-2); border-color: var(--line-strong); box-shadow: none; }
-.practice.wide .practice-btn.hot { border-color: var(--brand); background: var(--brand-soft); }
-.practice.wide .practice-btn .action-icon { background: transparent; width: auto; height: auto; color: var(--muted); }
 .rep-panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0 var(--s-6); margin-bottom: var(--s-5); border-top: 1px solid var(--line); }
 .card.rep-panel { background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; padding: var(--s-5) 0; margin: 0; }
-.rep-panel > .eyebrow { font-size: var(--fs-base); font-weight: 600; color: var(--text); margin-bottom: var(--s-2); }
 .rep-nums strong { font-size: 1.5rem; letter-spacing: -0.03em; }
 .spots a { background: transparent; border-radius: var(--radius-sm); padding: 6px 8px; margin: 0 -8px; }
 .spots a:hover { background: var(--surface-2); }
@@ -56,10 +51,8 @@ details.chapter > summary h2 { font-size: var(--fs-md); }
   .play.review .side { order: 2; }
   .play.review .evalgraph { order: 3; width: 100%; }
   .play.review .stepper .hint { display: none; }
-  .play.review .side > .eyebrow, .play.review .side > .opening-name { display: none; }
+  .play.review .side > .opening-name { display: none; }
 }
-
-.pl-draw { flex: 1 1 100%; margin: 4px 0 0; }
 
 /* ---- play: aids beside the stepper, status spinner ---- */
 .pl-aids { display: flex; gap: 6px; margin-left: auto; }

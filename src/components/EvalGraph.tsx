@@ -11,7 +11,13 @@ interface Props {
 
 const W = 600;
 const H = 120;
-const MARK: Record<string, string> = { blunder: 'var(--bad)', 'missed-win': 'var(--bad)', mistake: 'var(--warn)', inaccuracy: 'var(--brand)' };
+// Move-quality fills, the same as everywhere else (move list, board badges).
+const MARK: Record<string, string> = {
+  blunder: 'var(--q-blunder-fill)',
+  'missed-win': 'var(--q-missed-fill)',
+  mistake: 'var(--q-mistake-fill)',
+  inaccuracy: 'var(--q-inaccuracy-fill)',
+};
 
 /** Win% over the game from your point of view. Click to jump. */
 export function EvalGraph({ evals, moves, userColor, ply, onSelect }: Props) {
@@ -23,10 +29,12 @@ export function EvalGraph({ evals, moves, userColor, ply, onSelect }: Props) {
   const pts = evals.map((e, i) => `${x(i).toFixed(1)},${y(e).toFixed(1)}`);
   const area = `M0,${H} L${pts.join(' L')} L${W},${H} Z`;
   const line = `M${pts.join(' L')}`;
+  const errors = moves.filter((m) => MARK[m.cls]).length;
+  const label = `Your winning chances over the game, with ${errors} marked mistake${errors === 1 ? '' : 's'}. The move list jumps to any move.`;
 
   return (
     <div className="evalgraph">
-      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label="Evaluation over the game">
+      <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label={label}>
         <defs>
           <clipPath id="eg-top"><rect x="0" y="0" width={W} height={H / 2} /></clipPath>
           <clipPath id="eg-bottom"><rect x="0" y={H / 2} width={W} height={H / 2} /></clipPath>
@@ -38,12 +46,13 @@ export function EvalGraph({ evals, moves, userColor, ply, onSelect }: Props) {
         <path d={line} className="eg-line" />
         {moves.map((m, i) =>
           MARK[m.cls] ? (
-            <circle key={i} cx={x(i + 1)} cy={y(evals[i + 1])} r="4" fill={MARK[m.cls]} className="eg-mark" />
+            // A zero-length line with a round cap and a non-scaling stroke: a dot that stays round when the graph stretches.
+            <line key={i} x1={x(i + 1)} y1={y(evals[i + 1])} x2={x(i + 1)} y2={y(evals[i + 1])} stroke={MARK[m.cls]} className="eg-dot" />
           ) : null,
         )}
         <line x1={x(ply)} y1="0" x2={x(ply)} y2={H} className="eg-cursor" />
         <rect
-          x="0" y="0" width={W} height={H} fill="transparent" style={{ cursor: 'pointer' }}
+          x="0" y="0" width={W} height={H} fill="transparent" className="eg-hit" aria-hidden
           onClick={(e) => {
             const r = (e.target as SVGRectElement).getBoundingClientRect();
             const f = (e.clientX - r.left) / r.width;

@@ -7,6 +7,7 @@ import { Chess } from 'chess.js';
 import type { DrawShape } from 'chessground/draw';
 import type { Key } from 'chessground/types';
 import { copy, pick } from '../copy';
+import { PageHeader } from '../components/ui';
 import { confetti } from '../components/confetti';
 import { Board, BoardOverlay } from '../chess/Board';
 import { playUci, uciToSan } from '../chess/game';
@@ -120,8 +121,7 @@ export function Play() {
 
   return (
     <>
-      <h1>{copy.play.title}</h1>
-      <p className="lead">{startFen && valid ? copy.play.fromLine : copy.play.lead}</p>
+      <PageHeader title={copy.play.title} lead={startFen && valid ? copy.play.fromLine : copy.play.lead} />
       {saved && !startFen && (
         <section className="card resume">
           <div>
@@ -135,7 +135,7 @@ export function Play() {
         </section>
       )}
       <section className="card setup">
-        <p className="label" id="lbl-level">{copy.play.level}</p>
+        <p className="kicker setup-label" id="lbl-level">{copy.play.level}</p>
         <div className="segmented level-grid" role="group" aria-labelledby="lbl-level">
           {copy.play.levels.map((name, i) => (
             <button key={name} className={`level ${setup.level === i ? 'on' : ''}`} aria-pressed={setup.level === i} onClick={() => setSetup({ ...setup, level: i })}>
@@ -145,7 +145,7 @@ export function Play() {
           ))}
         </div>
 
-        <p className="label" id="lbl-time">{copy.play.time}</p>
+        <p className="kicker setup-label" id="lbl-time">{copy.play.time}</p>
         <div className="segmented" role="group" aria-labelledby="lbl-time">
           {TIMES.map((t, i) => (
             <button key={t.label} className={setup.time === i ? 'on' : ''} aria-pressed={setup.time === i} onClick={() => setSetup({ ...setup, time: i })}>
@@ -154,11 +154,12 @@ export function Play() {
           ))}
         </div>
 
-        <p className="label" id="lbl-color">{copy.play.color}</p>
+        <p className="kicker setup-label" id="lbl-color">{copy.play.color}</p>
         <div className="segmented" role="group" aria-labelledby="lbl-color">
           {(['white', 'black', 'random'] as const).map((c) => (
             <button key={c} className={setup.color === c ? 'on' : ''} onClick={() => setSetup({ ...setup, color: c })}>
-              {c === 'white' ? '♔ White' : c === 'black' ? '♚ Black' : 'Random'}
+              {c !== 'random' && <span className={`player-dot ${c}`} aria-hidden />}
+              {copy.play.colors[c]}
             </button>
           ))}
         </div>
@@ -864,7 +865,7 @@ function PlayGame({
             <div>
               {overText}
               {tally && (
-                <div className="muted small" style={{ marginTop: '0.3rem' }}>
+                <div className="muted small">
                   {tally}
                   {hints ? ` · ${copy.play.hintsUsed(hints)}` : ''}
                 </div>

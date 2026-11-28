@@ -10,6 +10,9 @@ import { getLine, getRepertoire, type Line } from '../repertoire';
 import { Drill } from '../srs/drill';
 import { db, dueLines, recordReview } from '../srs/db';
 import { play as sfx } from '../sound';
+import { EmptyState } from '../components/ui';
+import { KnoxSays } from '../components/Knox';
+import { BookIcon } from '../components/icons';
 
 type Feedback = { tone: 'good' | 'bad' | 'info'; text: string };
 const OPPONENT_DELAY = 450;
@@ -53,29 +56,40 @@ export function DrillPage() {
 
   if (queue.length === 0) {
     return (
-      <section className="card empty-state">
-        <h1>{copy.drill.emptyTitle}</h1>
-        <p className="lead">{copy.drill.emptyBody}</p>
-        <div className="row">
-          <button className="btn primary" onClick={startPractice}>{copy.drill.practice}</button>
-          <Link to="/openings" className="btn ghost">{copy.home.learnCta}</Link>
-        </div>
-      </section>
+      <EmptyState
+        center
+        icon={<BookIcon />}
+        title={copy.drill.emptyTitle}
+        actions={
+          <>
+            <button className="btn primary" onClick={startPractice}>{copy.drill.practice}</button>
+            <Link to="/openings" className="btn ghost">{copy.home.learnCta}</Link>
+          </>
+        }
+      >
+        {copy.drill.emptyBody}
+      </EmptyState>
     );
   }
 
   if (pos >= queue.length) {
     const perfect = results.filter((r) => r === Rating.Good).length;
     return (
-      <section className="card empty-state">
-        <div className="big-emoji" aria-hidden>{perfect === results.length ? '♔' : '♟'}</div>
-        <h1>Session done</h1>
-        <p className="lead">{copy.drill.sessionDone(results.length, perfect)}</p>
-        <div className="row">
-          <Link to="/" className="btn primary">Home</Link>
-          <button className="btn ghost" onClick={startPractice}>{copy.drill.practice}</button>
-        </div>
-      </section>
+      <div className="drill-done">
+        <h1>{copy.drill.sessionTitle}</h1>
+        <KnoxSays
+          size="lg"
+          mood={perfect === results.length ? 'impressed' : perfect === 0 ? 'disappointed' : 'smug'}
+          action={
+            <>
+              <Link to="/" className="btn primary">{copy.nav.today}</Link>
+              <button className="btn ghost" onClick={startPractice}>{copy.drill.practice}</button>
+            </>
+          }
+        >
+          {copy.drill.sessionDone(results.length, perfect)}
+        </KnoxSays>
+      </div>
     );
   }
 
@@ -203,8 +217,8 @@ function DrillRun({
           <>
             <p className="kicker">{copy.drill.counter(counter)} · {rep.title}</p>
             <h2>{line.label}</h2>
-            <p className="muted small" style={{ margin: '2px 0 0' }}>{line.chapterTitle}</p>
-            <div className="progress" style={{ marginTop: 12 }} role="img" aria-label={copy.drill.progress(Math.min(drill.index + 1, total), total)}>
+            <p className="muted small">{line.chapterTitle}</p>
+            <div className="progress" role="img" aria-label={copy.drill.progress(Math.min(drill.index + 1, total), total)}>
               <span style={{ width: `${(at / total) * 100}%` }} />
             </div>
           </>

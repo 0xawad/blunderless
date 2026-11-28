@@ -50,17 +50,11 @@ input[type='range'], label.check input { accent-color: var(--tint); }
 .rail-item.active svg { color: var(--tint-text); }
 .mtabs a.active { color: var(--tint-text); }
 .mtabs a.active::before { display: none; }
-
-/* Today: the current step is tinted; amber stays for "due" counts only */
-.td-steps li.current .td-num { background: var(--tint); color: var(--tint-ink); }
-.td-steps li.current .td-step { background: var(--tint-soft); }
-.td-steps li.current .td-step:hover { background: color-mix(in srgb, var(--tint) 18%, transparent); }
 .rv-coach.start { box-shadow: inset 3px 0 0 var(--tint); }
 .comment { border-left-color: var(--tint); }
 .callout.brand { box-shadow: inset 3px 0 0 var(--tint); background: var(--tint-soft); }
 
-/* ---- surfaces: grouped content on a grey page ---- */
-.panel, .td-plan, .stage-panel, .side { border-radius: 16px; }
+.panel, .stage-panel, .side { border-radius: 16px; }
 .card { border-radius: 14px; }
 
 /* ---- touch targets: 44px on phones (minimum 28) ---- */

@@ -669,9 +669,9 @@ input[type='range'] { accent-color: var(--text); }
    data: image cannot read CSS variables.
    --------------------------------------------------------- */
 :root {
-  --knox-smug: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Ccircle%20cx%3D'32'%20cy%3D'32'%20r%3D'32'%20fill%3D'%23d4ff3a'%2F%3E%3Cg%20transform%3D'translate(3%203)%20scale(0.9)'%3E%3Cpath%20d%3D'M17%2057%20L47%2057%20C50%2045%2052%2031%2045%2020%20C41%2014%2035%2011.5%2031.5%2011.5%20L28.5%205%20L24%2011.5%20C19%2013.5%2014%2019%2011%2025.5%20C9.5%2028.5%209.5%2031.5%2011.5%2033.5%20L13.5%2035.5%20C15.5%2036.5%2018.5%2035.5%2021.5%2033.5%20C23.5%2032.5%2025.5%2033.5%2025.5%2035.5%20C23.5%2041%2018.5%2046%2017%2057%20Z'%20fill%3D'%230b0b0c'%2F%3E%3Cpath%20d%3D'M40%2018%20L44.5%2016.5%20M44.5%2024%20L49%2023%20M47%2031%20L51%2031'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.6'%20stroke-linecap%3D'round'%20fill%3D'none'%2F%3E%3Cg%20transform%3D'translate(0%200)%20rotate(0%2022%2021)'%3E%3Cpath%20d%3D'M13%2019.6%20L37%2018.2'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.4'%20stroke-linecap%3D'round'%20fill%3D'none'%2F%3E%3Cpath%20d%3D'M13.5%2019.6%20L29%2018.7%20C29.4%2021.6%2028.4%2024.4%2024.6%2024.6%20L18.4%2024.9%20C15%2025%2013.6%2022.6%2013.5%2019.6%20Z'%20fill%3D'%230b0b0c'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.2'%2F%3E%3Cpath%20d%3D'M16.6%2021%20L19.4%2020.8'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.2'%20stroke-linecap%3D'round'%20fill%3D'none'%2F%3E%3C%2Fg%3E%3Cpath%20d%3D'M13.2%2031.2%20C15%2032.6%2017.4%2032.4%2019.2%2030.6'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.3'%20stroke-linecap%3D'round'%20fill%3D'none'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
-  --knox-impressed: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Ccircle%20cx%3D'32'%20cy%3D'32'%20r%3D'32'%20fill%3D'%23d4ff3a'%2F%3E%3Cg%20transform%3D'translate(3%203)%20scale(0.9)'%3E%3Cpath%20d%3D'M17%2057%20L47%2057%20C50%2045%2052%2031%2045%2020%20C41%2014%2035%2011.5%2031.5%2011.5%20L28.5%205%20L24%2011.5%20C19%2013.5%2014%2019%2011%2025.5%20C9.5%2028.5%209.5%2031.5%2011.5%2033.5%20L13.5%2035.5%20C15.5%2036.5%2018.5%2035.5%2021.5%2033.5%20C23.5%2032.5%2025.5%2033.5%2025.5%2035.5%20C23.5%2041%2018.5%2046%2017%2057%20Z'%20fill%3D'%230b0b0c'%2F%3E%3Cpath%20d%3D'M40%2018%20L44.5%2016.5%20M44.5%2024%20L49%2023%20M47%2031%20L51%2031'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.6'%20stroke-linecap%3D'round'%20fill%3D'none'%2F%3E%3Cg%20transform%3D'translate(0%20-7)%20rotate(-4%2022%2021)'%3E%3Cpath%20d%3D'M13%2019.6%20L37%2018.2'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.4'%20stroke-linecap%3D'round'%20fill%3D'none'%2F%3E%3Cpath%20d%3D'M13.5%2019.6%20L29%2018.7%20C29.4%2021.6%2028.4%2024.4%2024.6%2024.6%20L18.4%2024.9%20C15%2025%2013.6%2022.6%2013.5%2019.6%20Z'%20fill%3D'%230b0b0c'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.2'%2F%3E%3Cpath%20d%3D'M16.6%2021%20L19.4%2020.8'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.2'%20stroke-linecap%3D'round'%20fill%3D'none'%2F%3E%3C%2Fg%3E%3Ccircle%20cx%3D'21'%20cy%3D'21.5'%20r%3D'2.4'%20fill%3D'%23f5f5f2'%2F%3E%3Ccircle%20cx%3D'21.6'%20cy%3D'20.9'%20r%3D'0.8'%20fill%3D'%230b0b0c'%2F%3E%3Cpath%20d%3D'M13%2031.5%20C15.5%2033.5%2018.5%2033%2020.5%2030.6'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.3'%20stroke-linecap%3D'round'%20fill%3D'none'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
-  --knox-disappointed: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Ccircle%20cx%3D'32'%20cy%3D'32'%20r%3D'32'%20fill%3D'%23d4ff3a'%2F%3E%3Cg%20transform%3D'translate(3%203)%20scale(0.9)'%3E%3Cpath%20d%3D'M17%2057%20L47%2057%20C50%2045%2052%2031%2045%2020%20C41%2014%2035%2011.5%2031.5%2011.5%20L28.5%205%20L24%2011.5%20C19%2013.5%2014%2019%2011%2025.5%20C9.5%2028.5%209.5%2031.5%2011.5%2033.5%20L13.5%2035.5%20C15.5%2036.5%2018.5%2035.5%2021.5%2033.5%20C23.5%2032.5%2025.5%2033.5%2025.5%2035.5%20C23.5%2041%2018.5%2046%2017%2057%20Z'%20fill%3D'%230b0b0c'%2F%3E%3Cpath%20d%3D'M40%2018%20L44.5%2016.5%20M44.5%2024%20L49%2023%20M47%2031%20L51%2031'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.6'%20stroke-linecap%3D'round'%20fill%3D'none'%2F%3E%3Cg%20transform%3D'translate(0%204.5)%20rotate(0%2022%2021)'%3E%3Cpath%20d%3D'M13%2019.6%20L37%2018.2'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.4'%20stroke-linecap%3D'round'%20fill%3D'none'%2F%3E%3Cpath%20d%3D'M13.5%2019.6%20L29%2018.7%20C29.4%2021.6%2028.4%2024.4%2024.6%2024.6%20L18.4%2024.9%20C15%2025%2013.6%2022.6%2013.5%2019.6%20Z'%20fill%3D'%230b0b0c'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.2'%2F%3E%3Cpath%20d%3D'M16.6%2021%20L19.4%2020.8'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.2'%20stroke-linecap%3D'round'%20fill%3D'none'%2F%3E%3C%2Fg%3E%3Cpath%20d%3D'M17.6%2019.8%20L24.2%2019.4'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.3'%20stroke-linecap%3D'round'%20fill%3D'none'%2F%3E%3Cpath%20d%3D'M13.4%2032.6%20L19%2032'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.3'%20stroke-linecap%3D'round'%20fill%3D'none'%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --knox-smug: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Ccircle%20cx%3D'32'%20cy%3D'32'%20r%3D'32'%20fill%3D'%23d4ff3a'%2F%3E%3Cg%20transform%3D'translate(3%203)%20scale(0.9)'%3E%3Cg%20transform%3D'rotate(-2%2032%2056)'%3E%3Cpath%20d%3D'M17%2057%20L47%2057%20C50%2045%2052%2031%2045%2020%20C41%2014%2035%2011.5%2031.5%2011.5%20L28.5%205%20L24%2011.5%20C19%2013.5%2014%2019%2011%2025.5%20C9.5%2028.5%209.5%2031.5%2011.5%2033.5%20L13.5%2035.5%20C15.5%2036.5%2018.5%2035.5%2021.5%2033.5%20C23.5%2032.5%2025.5%2033.5%2025.5%2035.5%20C23.5%2041%2018.5%2046%2017%2057%20Z'%20fill%3D'%230b0b0c'%2F%3E%3Cpath%20d%3D'M40%2018%20L44.5%2016.5%20M44.5%2024%20L49%2023%20M47%2031%20L51%2031'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.6'%20stroke-linecap%3D'round'%20fill%3D'none'%2F%3E%3Cpath%20d%3D'M16.4%2016.4%20L24.6%2014.4'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.9'%20stroke-linecap%3D'round'%20fill%3D'none'%2F%3E%3Cpath%20d%3D'M13.2%2031.2%20C15%2032.6%2017.4%2032.4%2019.4%2030.4'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.7'%20stroke-linecap%3D'round'%20fill%3D'none'%2F%3E%3Cg%20transform%3D'translate(0%200)%20rotate(0%2022%2021)'%3E%3Cpath%20d%3D'M13%2019.6%20L37%2018.2'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.4'%20stroke-linecap%3D'round'%20fill%3D'none'%2F%3E%3Cpath%20d%3D'M13.5%2019.6%20L29%2018.7%20C29.4%2021.6%2028.4%2024.4%2024.6%2024.6%20L18.4%2024.9%20C15%2025%2013.6%2022.6%2013.5%2019.6%20Z'%20fill%3D'%230b0b0c'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.2'%2F%3E%3Cpath%20d%3D'M16.6%2021%20L19.4%2020.8'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.2'%20stroke-linecap%3D'round'%20fill%3D'none'%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --knox-impressed: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Ccircle%20cx%3D'32'%20cy%3D'32'%20r%3D'32'%20fill%3D'%23d4ff3a'%2F%3E%3Cg%20transform%3D'translate(3%203)%20scale(0.9)'%3E%3Cg%20transform%3D'rotate(-7%2032%2056)'%3E%3Cpath%20d%3D'M17%2057%20L47%2057%20C50%2045%2052%2031%2045%2020%20C41%2014%2035%2011.5%2031.5%2011.5%20L28.5%205%20L24%2011.5%20C19%2013.5%2014%2019%2011%2025.5%20C9.5%2028.5%209.5%2031.5%2011.5%2033.5%20L13.5%2035.5%20C15.5%2036.5%2018.5%2035.5%2021.5%2033.5%20C23.5%2032.5%2025.5%2033.5%2025.5%2035.5%20C23.5%2041%2018.5%2046%2017%2057%20Z'%20fill%3D'%230b0b0c'%2F%3E%3Cpath%20d%3D'M40%2018%20L44.5%2016.5%20M44.5%2024%20L49%2023%20M47%2031%20L51%2031'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.6'%20stroke-linecap%3D'round'%20fill%3D'none'%2F%3E%3Cg%20transform%3D'translate(21%2021.5)%20scale(1.1)%20translate(-21%20-21.5)'%3E%3Ccircle%20cx%3D'21'%20cy%3D'21.5'%20r%3D'2.9'%20fill%3D'%23f5f5f2'%2F%3E%3Ccircle%20cx%3D'21.7'%20cy%3D'21'%20r%3D'1.15'%20fill%3D'%230b0b0c'%2F%3E%3C%2Fg%3E%3Cpath%20d%3D'M12.8%2030.2%20C14.6%2034.8%2019.2%2034.8%2021.2%2029.8%20C18.4%2031%2015.4%2031.2%2012.8%2030.2%20Z'%20fill%3D'%23f5f5f2'%2F%3E%3Cpath%20d%3D'M8.6%207.6%20L9.6%2010.6%20L12.6%2011.6%20L9.6%2012.6%20L8.6%2015.6%20L7.6%2012.6%20L4.6%2011.6%20L7.6%2010.6%20Z'%20fill%3D'%230b0b0c'%2F%3E%3Cg%20transform%3D'translate(1%20-12)%20rotate(-10%2022%2021)'%3E%3Cpath%20d%3D'M13%2019.6%20L37%2018.2'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.4'%20stroke-linecap%3D'round'%20fill%3D'none'%2F%3E%3Cpath%20d%3D'M13.5%2019.6%20L29%2018.7%20C29.4%2021.6%2028.4%2024.4%2024.6%2024.6%20L18.4%2024.9%20C15%2025%2013.6%2022.6%2013.5%2019.6%20Z'%20fill%3D'%230b0b0c'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.2'%2F%3E%3Cpath%20d%3D'M16.6%2021%20L19.4%2020.8'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.2'%20stroke-linecap%3D'round'%20fill%3D'none'%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --knox-disappointed: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Ccircle%20cx%3D'32'%20cy%3D'32'%20r%3D'32'%20fill%3D'%23d4ff3a'%2F%3E%3Cg%20transform%3D'translate(3%203)%20scale(0.9)'%3E%3Cg%20transform%3D'rotate(7%2032%2056)'%3E%3Cpath%20d%3D'M17%2057%20L47%2057%20C50%2045%2052%2031%2045%2020%20C41%2014%2035%2011.5%2031.5%2011.5%20L28.5%205%20L24%2011.5%20C19%2013.5%2014%2019%2011%2025.5%20C9.5%2028.5%209.5%2031.5%2011.5%2033.5%20L13.5%2035.5%20C15.5%2036.5%2018.5%2035.5%2021.5%2033.5%20C23.5%2032.5%2025.5%2033.5%2025.5%2035.5%20C23.5%2041%2018.5%2046%2017%2057%20Z'%20fill%3D'%230b0b0c'%2F%3E%3Cpath%20d%3D'M40%2018%20L44.5%2016.5%20M44.5%2024%20L49%2023%20M47%2031%20L51%2031'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.6'%20stroke-linecap%3D'round'%20fill%3D'none'%2F%3E%3Cpath%20d%3D'M16.4%2015.4%20L24.4%2017.6'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.9'%20stroke-linecap%3D'round'%20fill%3D'none'%2F%3E%3Cg%20transform%3D'translate(21%2021.5)%20scale(1)%20translate(-21%20-21.5)'%3E%3Ccircle%20cx%3D'21'%20cy%3D'21.5'%20r%3D'2.9'%20fill%3D'%23f5f5f2'%2F%3E%3Ccircle%20cx%3D'21.7'%20cy%3D'21'%20r%3D'1.15'%20fill%3D'%230b0b0c'%2F%3E%3C%2Fg%3E%3Cpath%20d%3D'M17.9%2021.6%20A3.1%203.1%200%200%201%2024.1%2021.6%20Z'%20fill%3D'%230b0b0c'%2F%3E%3Cpath%20d%3D'M13%2033.4%20C15%2031.2%2017.8%2031.2%2019.8%2033.2'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.7'%20stroke-linecap%3D'round'%20fill%3D'none'%2F%3E%3Cpath%20d%3D'M10.6%2010.2%20C12.4%2013%2013.2%2014.4%2013.2%2015.6%20A2.6%202.6%200%200%201%208%2015.6%20C8%2014.4%208.8%2013%2010.6%2010.2%20Z'%20fill%3D'%235fb4ff'%20stroke%3D'%230b0b0c'%20stroke-width%3D'0.8'%2F%3E%3Cg%20transform%3D'translate(-1%207)%20rotate(5%2022%2021)'%3E%3Cpath%20d%3D'M13%2019.6%20L37%2018.2'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.4'%20stroke-linecap%3D'round'%20fill%3D'none'%2F%3E%3Cpath%20d%3D'M13.5%2019.6%20L29%2018.7%20C29.4%2021.6%2028.4%2024.4%2024.6%2024.6%20L18.4%2024.9%20C15%2025%2013.6%2022.6%2013.5%2019.6%20Z'%20fill%3D'%230b0b0c'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.2'%2F%3E%3Cpath%20d%3D'M16.6%2021%20L19.4%2020.8'%20stroke%3D'%23d4ff3a'%20stroke-width%3D'1.2'%20stroke-linecap%3D'round'%20fill%3D'none'%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E");
 }
 .feedback {
   align-items: center; gap: 12px; padding: 10px 14px 10px 10px; border-radius: 6px 18px 18px 18px;
@@ -797,35 +797,70 @@ cg-board piece { filter: none; }
 .board-theme.on .swatch, .piece-set.on .swatch { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text); }
 
 /* ---------------------------------------------------------
-   Knox's moods animate: every feature is always drawn, and
-   the mood class moves it. Eyes blink when you can see them.
+   Knox's moods. Each has its own brow, eye, mouth and one
+   extra (components/Knox.tsx), big enough to read at 32px.
+   Features fade and pop in; the shades travel to a clearly
+   different place; a mood change triggers a double-take.
    --------------------------------------------------------- */
-.knox-face { transform-box: view-box; transform-origin: 32px 56px; transition: transform 420ms var(--ease-spring); }
-.knox-shades { transform-box: view-box; transform-origin: 22px 21px; transition: transform 460ms var(--ease-spring), opacity 260ms var(--ease-out); }
-.knox-eye-wrap { transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform 300ms var(--ease-spring); }
-.knox-lid { opacity: 0; transition: opacity 200ms var(--ease-out); }
-.knox-mouth, .knox-mouth-o { opacity: 0; transition: opacity 180ms var(--ease-out); }
-.mood-smug .m-smug, .mood-impressed .m-impressed, .mood-disappointed .m-disappointed, .mood-shocked .m-shocked { opacity: 1; }
+.knox-brow, .knox-jolt { fill: none; stroke: var(--volt); stroke-width: 1.9; stroke-linecap: round; }
+.knox-jolt { stroke: var(--volt-ink); stroke-width: 1.7; }
+.knox-avatar.bare .knox-brow { stroke: var(--bg); }
+.knox-mouth { stroke-width: 1.7; }
+.knox-mouth-fill { fill: #f5f5f2; }
+.knox-eye { fill: #f5f5f2; }
+.knox-eye-dot { fill: var(--volt-ink); }
+.knox-lidfill { fill: var(--volt-ink); }
+.knox-extra { fill: var(--volt-ink); }
+.knox-sweat { fill: #5fb4ff; stroke: var(--volt-ink); stroke-width: 0.8; }
 
-.mood-impressed .knox-shades { transform: translate(0, -7px) rotate(-4deg); }
-.mood-impressed .knox-eye-wrap { transform: scale(1); animation: knox-blink 4.2s 1.2s infinite; }
-.mood-impressed .knox-face { transform: rotate(-3deg); }
-.mood-disappointed .knox-shades { transform: translate(0, 4.5px); }
-.mood-disappointed .knox-lid { opacity: 1; }
-.mood-disappointed .knox-face { transform: rotate(4deg) translateY(1px); }
-.mood-shocked .knox-shades { transform: translate(2px, -9px) rotate(16deg); }
-.mood-shocked .knox-eye-wrap { transform: scale(1.35); }
-.mood-shocked .knox-face { transform: rotate(-6deg) translateY(-1px); }
-@keyframes knox-blink { 0%, 94%, 100% { transform: scale(1); } 97% { transform: scale(1, 0.1); } }
+.knox-face { transform-box: view-box; transform-origin: 32px 56px; transition: transform 460ms var(--ease-spring); }
+.knox-shades { transform-box: view-box; transform-origin: 22px 21px; transition: transform 520ms var(--ease-spring), opacity 260ms var(--ease-out); }
+.knox-eye-wrap { transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform 320ms var(--ease-spring); }
+/* Mood features: hidden unless their mood is on. */
+.knox-avatar [class*='f-'] { opacity: 0; transform-box: fill-box; transform-origin: center; transform: scale(0.4); transition: opacity 200ms var(--ease-out), transform 360ms var(--ease-spring); }
+.mood-smug .f-smug, .mood-impressed .f-impressed, .mood-disappointed .f-disappointed, .mood-shocked .f-shocked { opacity: 1; transform: none; }
+
+/* smug: shades on, one brow up, smirk (the default drawing) */
+.mood-smug .knox-face { transform: rotate(-2deg); }
+
+/* impressed: shades pushed up onto his head, bright eye, grin, sparkle */
+.mood-impressed .knox-shades { transform: translate(1px, -12px) rotate(-10deg); }
+.mood-impressed .knox-eye-wrap { transform: scale(1.1); animation: knox-blink 4.2s 1.4s infinite; }
+.mood-impressed .knox-face { transform: rotate(-7deg) translateY(-1px); }
+.mood-impressed .knox-extra { animation: knox-twinkle 1.6s ease-in-out infinite; }
+
+/* disappointed: shades down his nose, half-shut eye, sad brow, frown, sweat */
+.mood-disappointed .knox-shades { transform: translate(-1px, 7px) rotate(5deg); }
+.mood-disappointed .knox-eye-wrap { transform: scale(1); }
+.mood-disappointed .knox-face { transform: rotate(7deg) translateY(2px); }
+.mood-disappointed .knox-sweat { animation: knox-drip 2.4s ease-in 0.4s infinite; }
+
+/* shocked: shades knocked off, wide eye with a small pupil, brow shot up, mouth open */
+.mood-shocked .knox-shades { transform: translate(9px, -15px) rotate(34deg); }
+.mood-shocked .knox-eye-wrap { transform: scale(1.45); }
+.mood-shocked .knox-eye-dot { transform-box: fill-box; transform-origin: center; transform: scale(0.6); }
+.mood-shocked .knox-face { transform: rotate(-9deg) translateX(1px); }
+
+/* the double-take when his mood changes */
+.knox-avatar.react { animation: knox-react 480ms var(--ease-spring); }
+@keyframes knox-react {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.16) rotate(-6deg); }
+  60% { transform: scale(0.96) rotate(3deg); }
+  100% { transform: none; }
+}
+@keyframes knox-blink { 0%, 94%, 100% { transform: scale(1.1); } 97% { transform: scale(1.1, 0.1); } }
+@keyframes knox-twinkle { 0%, 100% { transform: scale(1) rotate(0); } 50% { transform: scale(0.7) rotate(45deg); } }
+@keyframes knox-drip { 0% { transform: translateY(0); opacity: 1; } 80% { transform: translateY(3px); opacity: 1; } 100% { transform: translateY(5px); opacity: 0; } }
 
 /* He leans in when you hover anything he is part of. */
-.knox-says:hover .knox-avatar .knox-face, .brand:hover .knox-face, .roast-card:hover .knox-face { transform: rotate(-8deg); }
+.knox-says:hover .knox-avatar.mood-smug .knox-face, .brand:hover .knox-face, .roast-card:hover .knox-face { transform: rotate(-9deg); }
 .knox-avatar.mood-smug .knox-glint { animation: knox-glint 5s 2s infinite; }
 @keyframes knox-glint { 0%, 88%, 100% { opacity: 1; } 92% { opacity: 0.1; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .knox-face, .knox-shades, .knox-eye-wrap { transition: none; }
-  .knox-eye-wrap, .knox-glint { animation: none !important; }
+  .knox-face, .knox-shades, .knox-eye-wrap, .knox-avatar [class*='f-'] { transition: none; }
+  .knox-eye-wrap, .knox-glint, .knox-avatar.react, .knox-extra, .knox-sweat { animation: none !important; }
 }
 
 /* phone tab bar: one volt pill that slides to the active tab */
@@ -923,3 +958,130 @@ cg-board piece { filter: none; }
 /* Row chevrons need a size: an unsized SVG renders at the browser default of 300px. */
 .you-link .chev, .you-climb .chev { width: 18px; height: 18px; flex: none; color: var(--muted); }
 .you-climb .chev { color: inherit; }
+
+/* ---------------------------------------------------------
+   scrollbars: thin, quiet, rounded, and only as visible as
+   they need to be. Standard properties for Chrome, Edge and
+   Firefox; the WebKit pseudo-elements for Safari.
+   --------------------------------------------------------- */
+:root {
+  --scroll-thumb: color-mix(in srgb, var(--text) 22%, transparent);
+  --scroll-thumb-hover: color-mix(in srgb, var(--text) 40%, transparent);
+  scrollbar-color: var(--scroll-thumb) transparent;
+}
+* { scrollbar-width: thin; scrollbar-color: var(--scroll-thumb) transparent; }
+*:hover { scrollbar-color: var(--scroll-thumb-hover) transparent; }
+::-webkit-scrollbar { width: 12px; height: 12px; background: transparent; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border: 3px solid transparent; border-radius: 999px; background-clip: padding-box; min-height: 40px; }
+::-webkit-scrollbar-thumb:hover { background-color: var(--scroll-thumb-hover); }
+::-webkit-scrollbar-corner { background: transparent; }
+/* Rails, chip rows and segmented controls scroll sideways without a bar. */
+.rail, .seg, .chips, .mtabs, .gm-filters { scrollbar-width: none; }
+.rail::-webkit-scrollbar, .seg::-webkit-scrollbar, .chips::-webkit-scrollbar, .gm-filters::-webkit-scrollbar { display: none; }
+/* A panel that reaches its end does not drag the page along with it. */
+.panel-body, .side, .moves-grid { overscroll-behavior: contain; }
+html { scroll-behavior: smooth; scrollbar-gutter: stable; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* =========================================================
+   Old-page cleanup: one set of rules that brings every older
+   screen in line with the design layer.
+   ========================================================= */
+
+/* Controls share one height: inputs sit level with the pill buttons beside them. */
+input[type='text'], input:not([type]), input[type='search'], input[type='number'], select { height: 40px; }
+.badge { font-size: 0.6875rem; height: 22px; padding: 0 9px; }
+/* One segmented control everywhere: a pill track with the choice in ink (Settings used a third style). */
+.segmented { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 4px; margin: 0; border-radius: 999px; background: var(--surface-2); }
+.segmented button { height: 34px; padding: 0 14px; border: 0; border-radius: 999px; background: transparent; color: var(--text-2); font: inherit; font-size: var(--fs-sm); font-weight: 550; cursor: pointer; transition: background var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out); }
+.segmented button:hover { color: var(--text); background: transparent; }
+.segmented button.on, .segmented button[aria-checked='true'] { background: var(--text); color: var(--bg); font-weight: 650; }
+.segmented button:disabled { opacity: 0.4; cursor: not-allowed; }
+/* Play's setup keeps cards for the opponent levels, styled like the roast cards. */
+.setup .segmented { background: none; padding: 0; gap: 8px; border-radius: 0; }
+.setup .segmented button { height: 42px; border-radius: 999px; background: var(--surface-2); }
+.setup .segmented button.on { background: var(--text); color: var(--bg); }
+.setup .segmented.level-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.setup .segmented .level { height: auto; min-height: 58px; padding: 10px 14px; border-radius: 18px; border: 1.5px solid var(--line); background: var(--surface); color: var(--text); align-items: flex-start; text-align: left; }
+.setup .segmented .level small { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.04em; color: var(--muted); opacity: 1; }
+.setup .segmented .level.on { background: var(--surface-2); color: var(--text); border-color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+.setup .segmented .level.on small { color: var(--text-2); }
+@media (max-width: 420px) { .setup .segmented.level-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Switches: a visible off state. */
+.switch { background: var(--muted); }
+.switch::after { background: var(--surface); }
+.switch[aria-checked='true']::after { background: var(--volt-ink); }
+
+/* Settings swatches: one selection ring, not two. */
+.board-theme.on, .piece-set.on { border-color: transparent; }
+.st .st-reset-input { height: 34px; border-radius: 999px; }
+.st input[type='range'] { flex: 1 1 140px; width: auto; }
+
+/* Board panels: no inline margins needed. */
+.panel-head .progress { margin-top: 12px; }
+.panel-head .muted.small { margin: 2px 0 0; }
+.feedback .muted { margin-top: 4px; }
+.callout .progress { margin-top: 8px; }
+.comment { border-left: 2px solid var(--text); }
+.comment.empty { border-left-color: var(--line-strong); }
+.evalbar::after { background: rgb(128 128 128 / 0.5); }
+/* Keyboard hints mean nothing on a touch screen. */
+@media (hover: none), (max-width: 760px) { .stage-controls .hint { display: none; } }
+/* In Play's sticky bar on phones, Resign keeps its red. */
+.panel-foot .btn.danger-solid { background: var(--bad); color: var(--bad-ink); }
+.panel-foot .btn.danger { color: var(--bad); }
+/* The black player dot needs an edge on dark surfaces. */
+.player-dot.black { box-shadow: 0 0 0 1px var(--line-strong); }
+
+/* Older pages get the same reading width as the new ones. */
+.op, .gm, .eg { max-width: 980px; }
+
+/* Phones: 44px targets (the design layer had quietly undone them). */
+@media (max-width: 760px) {
+  .btn, input[type='text'], input:not([type]), input[type='search'], input[type='number'], select { height: 44px; }
+  .btn.icon { width: 44px; }
+  .btn.small, .chip, .seg button, .segmented button { height: 40px; }
+  .back { min-height: 44px; display: inline-flex; align-items: center; }
+  .toast-close { width: 40px; height: 40px; margin: -9px -10px -9px 0; }
+  .switch { position: relative; }
+  .switch::before { content: ''; position: absolute; inset: -11px -4px; }
+  .mv { padding: 7px 8px; }
+}
+.pz-empty { max-width: 640px; padding: 12px 0; }
+.drill-done { max-width: 720px; display: grid; gap: 18px; padding-top: 12px; }
+.drill-done h1 { margin: 0; }
+.crash-detail { display: block; margin-top: 8px; font-family: var(--mono); font-size: var(--fs-xs); }
+
+/* Repertoire page: four practice actions, then the panels and chapters */
+.rep-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-bottom: 28px; }
+.rep-action {
+  display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 18px;
+  background: var(--surface); border: 1px solid var(--line); color: var(--text); text-decoration: none;
+  transition: border-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-spring);
+}
+.rep-action:hover { border-color: var(--line-strong); transform: translateY(-1px); }
+.rep-action > span:last-child { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.rep-action strong { font-weight: 650; letter-spacing: -0.01em; }
+.rep-action-icon { width: 40px; height: 40px; flex: none; border-radius: 12px; display: grid; place-items: center; background: var(--surface-2); color: var(--text-2); }
+.rep-action-icon svg { width: 20px; height: 20px; }
+.rep-action.hot { background: var(--volt); border-color: var(--volt); color: var(--volt-ink); }
+.rep-action.hot .muted { color: color-mix(in srgb, var(--volt-ink) 70%, transparent); }
+.rep-action.hot .rep-action-icon { background: var(--volt-ink); color: var(--volt); }
+.rep-panel > .kicker { margin-bottom: 10px; }
+details.chapter > summary::after { content: none; }
+.chapter-chev { width: 18px; height: 18px; color: var(--muted); transition: transform var(--t-med) var(--ease-out); }
+details.chapter[open] .chapter-chev { transform: rotate(180deg); }
+.line-label { white-space: normal; min-width: 0; }
+@media (max-width: 560px) {
+  details.chapter > summary { flex-wrap: wrap; }
+  .chapter-meta { white-space: normal; }
+}
+.setup .setup-label { margin: 22px 0 10px; }
+.setup .setup-label:first-child { margin-top: 0; }
+.setup .segmented button .player-dot { margin-right: 6px; }
+.eg-moves { margin: 6px 0 0; }
+.rv-analyse { margin-bottom: 14px; }
+.gm-result { border-radius: 10px; }
+.pz-head h1 { font-size: 1.875rem; }

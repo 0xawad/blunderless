@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { BoardRow, MoveStepper, Stage, StageBoard, StageControls, StagePanel } from '../components/Stage';
-import { BackLink } from '../components/ui';
+import { BackLink, EmptyState } from '../components/ui';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import type { DrawShape } from 'chessground/draw';
@@ -83,7 +83,7 @@ export function Learn() {
     return () => window.removeEventListener('keydown', onKey);
   }, [line]);
 
-  if (!rep || !line) return <p className="empty">{copy.notFound}</p>;
+  if (!rep || !line) return <EmptyState center title={copy.notFoundTitle} actions={<Link to="/openings" className="btn primary">{copy.rep.allOpenings}</Link>}>{copy.notFound}</EmptyState>;
   if (ply < 0) return null;
 
   const last = line.plies[ply - 1];
@@ -172,7 +172,7 @@ export function Learn() {
                 <button className="chip" aria-pressed={think} onClick={toggleThink} title={copy.learn.thinkHint}>{copy.learn.think}</button>
               </div>
               <h2>{line.label}</h2>
-              <div className="progress" style={{ marginTop: 12 }} role="img" aria-label={copy.learn.progress(Math.ceil(ply / 2), Math.ceil(total / 2))}>
+              <div className="progress" role="img" aria-label={copy.learn.progress(Math.ceil(ply / 2), Math.ceil(total / 2))}>
                 <span style={{ width: `${(ply / total) * 100}%` }} />
               </div>
             </>

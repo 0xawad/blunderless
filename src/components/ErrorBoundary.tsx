@@ -1,5 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { copy } from '../copy';
+import { EmptyState } from './ui';
 
 interface State { error?: Error }
 
@@ -33,20 +34,24 @@ export class ErrorBoundary extends Component<{ children: ReactNode; resetKey: st
     const chunk = isChunkLoadError(error);
     const reload = () => window.location.reload();
     return (
-      <div className="empty-state center" role="alert">
-        <h2>{copy.crash.title}</h2>
-        <p>{chunk ? copy.crash.chunk : copy.crash.body}</p>
-        {!chunk && error.message && <p className="hint">{error.message}</p>}
-        <div className="actions">
-          {chunk ? (
-            <button type="button" className="btn primary" onClick={reload}>{copy.crash.reload}</button>
-          ) : (
-            <>
-              <button type="button" className="btn primary" onClick={() => this.setState({ error: undefined })}>{copy.crash.retry}</button>
-              <button type="button" className="btn ghost" onClick={reload}>{copy.crash.reload}</button>
-            </>
-          )}
-        </div>
+      <div role="alert">
+        <EmptyState
+          center
+          title={copy.crash.title}
+          actions={
+            chunk ? (
+              <button type="button" className="btn primary" onClick={reload}>{copy.crash.reload}</button>
+            ) : (
+              <>
+                <button type="button" className="btn primary" onClick={() => this.setState({ error: undefined })}>{copy.crash.retry}</button>
+                <button type="button" className="btn ghost" onClick={reload}>{copy.crash.reload}</button>
+              </>
+            )
+          }
+        >
+          {chunk ? copy.crash.chunk : copy.crash.body}
+          {!chunk && error.message && <span className="hint crash-detail">{error.message}</span>}
+        </EmptyState>
       </div>
     );
   }

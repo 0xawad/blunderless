@@ -193,19 +193,3 @@ export function LineMeter({ known, inProgress, total, label }: { known: number; 
     </div>
   );
 }
-
-export function RepertoireTile({ rep, cards }: { rep: Repertoire; cards?: Map<string, CardRow> }) {
-  const c = lineCounts(rep, cards);
-  return (
-    <Link to={`/openings/${rep.id}`} className={`card tile ${rep.side}`}>
-      <div className="tile-side">{rep.side === 'white' ? '♔ as White' : '♚ as Black'}</div>
-      <h3>{rep.title}</h3>
-      <p className="muted">{rep.tagline}</p>
-      <LineMeter known={c.known} inProgress={c.learning + c.due} total={c.total} label={`${c.started} of ${c.total} lines started`} />
-      <div className="tile-foot">
-        <span>{c.started}/{c.total} lines</span>
-        {c.due > 0 && <StatusBadge status="due" />}
-      </div>
-    </Link>
-  );
-}

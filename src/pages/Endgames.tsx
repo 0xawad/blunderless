@@ -203,10 +203,10 @@ function EndgameGame({
             <>
               <p className="kicker">{copy.side(eg.side)} · {copy.goal[eg.goal](eg.maxMoves)}</p>
               <h2>{eg.title}</h2>
-              <div className="progress" style={{ marginTop: 12 }} role="img" aria-label={copy.moves(Math.min(moves, eg.maxMoves), eg.maxMoves)}>
+              <div className="progress" role="img" aria-label={copy.moves(Math.min(moves, eg.maxMoves), eg.maxMoves)}>
                 <span style={{ width: `${Math.min(100, (moves / eg.maxMoves) * 100)}%` }} />
               </div>
-              <p className="muted small" style={{ margin: '6px 0 0' }}>{copy.moves(Math.min(moves, eg.maxMoves), eg.maxMoves)}</p>
+              <p className="muted small eg-moves">{copy.moves(Math.min(moves, eg.maxMoves), eg.maxMoves)}</p>
             </>
           }
           foot={

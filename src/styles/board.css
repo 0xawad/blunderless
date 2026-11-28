@@ -188,8 +188,6 @@ button.mvcell.on.best, button.mvcell.on.inaccuracy, button.mvcell.on.mistake, bu
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 18px 20px;
 }
 .side h2 { font-size: 1.125rem; }
-.side .eyebrow { margin-bottom: 4px; }
-.evalbar-v { width: 14px; border-radius: 4px; }
 @media (max-width: 900px) {
   .play {
     --chrome: calc(34px + var(--bars) + var(--controls) + 96px);
@@ -204,8 +202,6 @@ button.mvcell.on.best, button.mvcell.on.inaccuracy, button.mvcell.on.mistake, bu
 }
 .board-holder { position: relative; flex: 1 1 auto; min-width: 0; }
 .board-holder .board-wrap, .play .board-col .board-holder .board-wrap { width: 100%; }
-/* pages with a heading and tabs above the board give that height back */
-.page:has(.tall-head) .play { --controls: 128px; }
 .page:has(.map-head) .play { --controls: 100px; }
 
 .sq-badge.great { background: var(--q-great-fill); }

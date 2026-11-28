@@ -5,7 +5,7 @@ import { getAccounts, setAccount, type GameSource } from '../games/store';
 import { AccountForm } from '../components/AccountForm';
 import { Callout, Switch } from '../components/ui';
 import '../styles/pages/settings.css';
-import { BackLink } from '../components/ui';
+import { PageHeader } from '../components/ui';
 import { RoastPicker } from '../components/RoastPicker';
 import { InstallCard } from '../components/InstallCard';
 import { currentCounts, exportBackup, importBackup, resetAll } from '../srs/backup';
@@ -44,9 +44,9 @@ function Toggle({ k, prefs }: { k: BoolPref; prefs: Prefs }) {
         <strong>{copy.settings.toggles[k][0]}</strong>
         <div className="muted">{copy.settings.toggles[k][1]}</div>
       </div>
-      <div className="segmented" style={{ margin: 0 }} role="radiogroup" aria-label={copy.settings.toggles[k][0]}>
-        <button role="radio" aria-checked={prefs[k]} className={prefs[k] ? 'on' : ''} onClick={() => setPrefs({ [k]: true })}>On</button>
-        <button role="radio" aria-checked={!prefs[k]} className={!prefs[k] ? 'on' : ''} onClick={() => setPrefs({ [k]: false })}>Off</button>
+      <div className="segmented" role="radiogroup" aria-label={copy.settings.toggles[k][0]}>
+        <button role="radio" aria-checked={prefs[k]} className={prefs[k] ? 'on' : ''} onClick={() => setPrefs({ [k]: true })}>{copy.settings.on}</button>
+        <button role="radio" aria-checked={!prefs[k]} className={!prefs[k] ? 'on' : ''} onClick={() => setPrefs({ [k]: false })}>{copy.settings.off}</button>
       </div>
     </div>
   );
@@ -113,8 +113,7 @@ export function Settings() {
 
   return (
     <div className="st">
-      <BackLink to="/you">{copy.nav.you}</BackLink>
-      <h1>{copy.settings.title}</h1>
+      <PageHeader back={{ to: '/you', label: copy.nav.you }} title={copy.settings.title} />
 
       <InstallCard />
 
@@ -197,7 +196,7 @@ export function Settings() {
             <strong>{copy.settings.theme}</strong>
             <div className="muted">{copy.settings.themeHint}</div>
           </div>
-          <div className="segmented" style={{ margin: 0 }} role="radiogroup" aria-label="Theme">
+          <div className="segmented" role="radiogroup" aria-label={copy.settings.theme}>
             {THEMES.map((t) => (
               <button key={t.value} role="radio" aria-checked={theme === t.value} className={theme === t.value ? 'on' : ''} onClick={(e) => pickTheme(t.value, e)}>
                 {t.label}
@@ -210,7 +209,7 @@ export function Settings() {
             <strong>{copy.settings.board}</strong>
             <div className="muted">{copy.settings.boardHint}</div>
           </div>
-          <div className="board-themes" role="radiogroup" aria-label="Board colours">
+          <div className="board-themes" role="radiogroup" aria-label={copy.settings.board}>
             {BOARD_THEMES.map((b) => (
               <button
                 key={b.id}
@@ -233,7 +232,7 @@ export function Settings() {
             <strong>{copy.settings.pieces}</strong>
             <div className="muted">{copy.settings.piecesHint}</div>
           </div>
-          <div className="piece-sets" role="radiogroup" aria-label="Piece set">
+          <div className="piece-sets" role="radiogroup" aria-label={copy.settings.pieces}>
             {PIECE_SETS.map((p) => (
               <button
                 key={p.id}
@@ -255,7 +254,7 @@ export function Settings() {
             <strong>{copy.settings.animation}</strong>
             <div className="muted">{copy.settings.animationHint}</div>
           </div>
-          <div className="segmented" style={{ margin: 0 }} role="radiogroup" aria-label="Piece animation">
+          <div className="segmented" role="radiogroup" aria-label={copy.settings.animation}>
             {(['off', 'normal', 'slow'] as const).map((a) => (
               <button key={a} role="radio" aria-checked={prefs.animation === a} className={prefs.animation === a ? 'on' : ''} onClick={() => setPrefs({ animation: a })}>
                 {copy.settings.animations[a]}
@@ -268,9 +267,9 @@ export function Settings() {
             <strong>{copy.settings.sound}</strong>
             <div className="muted">{copy.settings.soundHint}</div>
           </div>
-          <div className="segmented" style={{ margin: 0 }} role="radiogroup" aria-label="Sound">
-            <button role="radio" aria-checked={prefs.sound} className={prefs.sound ? 'on' : ''} onClick={() => { setPrefs({ sound: true }); unlockAudio(); play('move'); }}>On</button>
-            <button role="radio" aria-checked={!prefs.sound} className={!prefs.sound ? 'on' : ''} onClick={() => setPrefs({ sound: false })}>Off</button>
+          <div className="segmented" role="radiogroup" aria-label={copy.settings.sound}>
+            <button role="radio" aria-checked={prefs.sound} className={prefs.sound ? 'on' : ''} onClick={() => { setPrefs({ sound: true }); unlockAudio(); play('move'); }}>{copy.settings.on}</button>
+            <button role="radio" aria-checked={!prefs.sound} className={!prefs.sound ? 'on' : ''} onClick={() => setPrefs({ sound: false })}>{copy.settings.off}</button>
           </div>
         </div>
         <div className="setting-row">
@@ -278,7 +277,7 @@ export function Settings() {
             <strong>{copy.settings.soundSet}</strong>
             <div className="muted">{copy.settings.soundSetHint}</div>
           </div>
-          <div className="segmented" style={{ margin: 0 }} role="radiogroup" aria-label={copy.settings.soundSet}>
+          <div className="segmented" role="radiogroup" aria-label={copy.settings.soundSet}>
             {SOUND_SETS.map((set) => (
               <button
                 key={set}
@@ -378,7 +377,7 @@ export function Settings() {
       )}
 
       <section className="card">
-        <h2>About</h2>
+        <h2>{copy.settings.aboutTitle}</h2>
         <p className="muted small">{copy.settings.about}</p>
       </section>
     </div>

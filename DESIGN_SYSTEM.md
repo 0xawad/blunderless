@@ -28,7 +28,8 @@ Source of truth: `src/styles/tokens.css` (tokens) and `src/styles/knox.css` (the
 
 ## Knox
 
-- **Avatar** (`KnoxAvatar`): one knight-head path in a 64×64 box on a volt disc, with shades. Four moods: `smug` (shades on, smirk), `impressed` (shades pushed up, eye showing), `disappointed` (shades down the nose, flat mouth), `shocked` (shades knocked sideways, wide eye). The favicon and app icons are the smug face.
+- **Avatar** (`KnoxAvatar`): one knight-head path in a 64×64 box on a volt disc, with shades. Each mood has its own brow, eye, mouth and one extra, readable at 32px: `smug` (shades on, one brow up, smirk), `impressed` (shades pushed up onto his head, bright blinking eye, open grin, a sparkle), `disappointed` (shades down his nose, half-shut eye, sad brow, frown, a dripping sweat drop), `shocked` (shades knocked off, wide eye, brow shot up, mouth open, jolt marks). A mood change plays a short double-take.
+- **Scrollbars**: thin, rounded and theme-coloured (`--scroll-thumb`), darker on hover; sideways rows (chips, segmented controls, the rail) scroll without a bar.
 - **Speech** (`KnoxSays`): `sm` for drill feedback, `md` for page intros and recommendations, `lg` (inverted, hero type) for the daily headline. The bubble's top-left corner is tight, pointing at Knox.
 - **Feedback lines** (`.feedback`, `.verdict`, `.rv-coach`) get Knox's face from CSS: three data-URI images in `knox.css`, picked by tone (good: impressed, bad: disappointed, otherwise smug). Data URIs cannot read CSS variables, so their colours are fixed.
 

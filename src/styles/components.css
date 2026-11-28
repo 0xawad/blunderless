@@ -34,15 +34,14 @@
 
 /* ---- surfaces ---- */
 .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s-5); }
-.panel.tight { padding: var(--s-4); }
 .panel.flush { padding: 0; overflow: hidden; }
 .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: var(--s-5); margin-bottom: var(--s-4); box-shadow: none; }
 
 /* ---- divided rows ---- */
 .rows { list-style: none; margin: 0; padding: 0; }
-.rows > li, .rows > .row-item { border-top: 1px solid var(--line); }
-.rows > li:first-child, .rows > .row-item:first-child { border-top: 0; }
-.row-item, .rows > li > a.row-link, .rows > li > button.row-link {
+.rows > li { border-top: 1px solid var(--line); }
+.rows > li:first-child { border-top: 0; }
+.rows > li > a.row-link, .rows > li > button.row-link {
   display: flex; align-items: center; gap: var(--s-3); width: 100%; padding: var(--s-3) var(--s-2); margin: 0;
   border: 0; background: transparent; color: inherit; font: inherit; text-align: left; text-decoration: none;
 }
@@ -102,7 +101,6 @@ select {
 }
 input[aria-invalid='true'] { border-color: var(--bad); }
 label, p.label { display: block; font-weight: 600; font-size: var(--fs-sm); margin: 0 0 var(--s-2); }
-.field-hint { color: var(--muted); font-size: var(--fs-sm); margin: var(--s-2) 0 0; }
 .field-error { color: var(--bad); font-size: var(--fs-sm); margin: var(--s-2) 0 0; }
 
 /* segmented control: one choice of a few */
@@ -202,9 +200,7 @@ label, p.label { display: block; font-weight: 600; font-size: var(--fs-sm); marg
 kbd { font: 500 0.75rem var(--mono); padding: 1px 5px; border-radius: 5px; border: 1px solid var(--line-strong); border-bottom-width: 2px; background: var(--surface); color: var(--text-2); }
 
 /* staggered entry for lists: set --i on each child */
-@media (prefers-reduced-motion: no-preference) {
-  .stagger > * { animation: rise var(--t-slow) var(--ease-out) both; animation-delay: calc(min(var(--i, 0), 8) * 30ms); }
-}
+
 .toast-action:focus-visible, .toast-close:focus-visible { outline-color: currentColor; }
 
 /* account form (Welcome, Games, Settings) */

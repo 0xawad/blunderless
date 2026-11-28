@@ -93,7 +93,7 @@ export function Puzzles() {
         </div>
       </div>
       {tab === 'mine' ? (
-        <ReviewQueue due={due} />
+        <ReviewQueue due={due} onThemes={() => setTab('mixed')} />
       ) : rating !== undefined ? (
         <ThemeTrainer key={tab} theme={tab} rating={rating} />
       ) : null}
@@ -101,7 +101,7 @@ export function Puzzles() {
   );
 }
 
-function ReviewQueue({ due }: { due?: PuzzleRow[] }) {
+function ReviewQueue({ due, onThemes }: { due?: PuzzleRow[]; onThemes: () => void }) {
   // Freeze the queue at the start so solved puzzles don't reshuffle under you.
   const [queue, setQueue] = useState<PuzzleRow[] | null>(null);
   const [pos, setPos] = useState(0);
@@ -112,10 +112,18 @@ function ReviewQueue({ due }: { due?: PuzzleRow[] }) {
   if (!queue) return null;
   if (pos >= queue.length) {
     return (
-      <section className="card empty-state">
-        <KnoxSays>{copy.puzzles.mineNone}</KnoxSays>
-        {queue.length > 0 && <button className="btn ghost" onClick={() => { setQueue(null); setPos(0); }}>Refresh</button>}
-      </section>
+      <div className="pz-empty">
+        <KnoxSays
+          action={
+            <>
+              <button className="btn primary" onClick={onThemes}>{copy.puzzles.mixed}</button>
+              {queue.length > 0 && <button className="btn ghost" onClick={() => { setQueue(null); setPos(0); }}>{copy.puzzles.refresh}</button>}
+            </>
+          }
+        >
+          {copy.puzzles.mineNone}
+        </KnoxSays>
+      </div>
     );
   }
   const p = queue[pos];
@@ -181,8 +189,8 @@ function ThemeTrainer({ theme, rating }: { theme: string; rating: number }) {
   if (list && list.length === 0) return <EmptyState icon={<PuzzleIcon />} title={copy.puzzles.emptyPackTitle}>{copy.puzzles.emptyPack}</EmptyState>;
   if (!list || !current) {
     return (
-      <div className="skeleton" aria-busy="true" aria-label="Loading">
-        <span style={{ height: 320 }} />
+      <div className="skeleton" aria-busy="true" aria-label={copy.nav.loading}>
+        <span className="sk-block" />
       </div>
     );
   }

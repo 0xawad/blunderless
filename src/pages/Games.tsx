@@ -210,11 +210,10 @@ export function Games() {
 
   if (!rows || !accounts) {
     return (
-      <div className="skeleton" aria-busy="true" aria-label="Loading">
-        <span style={{ height: 44, width: '34%' }} />
-        <span style={{ height: 52, marginTop: 16 }} />
-        <span style={{ height: 52 }} />
-        <span style={{ height: 52 }} />
+      <div className="skeleton" aria-busy="true" aria-label={copy.nav.loading}>
+        <span className="sk-title" />
+        <span className="sk-line" />
+        <span className="sk-block" />
       </div>
     );
   }
@@ -251,7 +250,7 @@ export function Games() {
         {active.map((p) => (
           <Callout key={p.source} actions={<button className="btn quiet small" onClick={() => cancelImport(p.source)}>{copy.games.cancel}</button>}>
             <strong>{copy.importer.sites[p.source]}.</strong> {p.label ?? copy.games.importing}
-            {p.total ? <div className="progress" style={{ marginTop: 8 }}><span style={{ width: `${Math.min(100, (p.done / p.total) * 100)}%` }} /></div> : null}
+            {p.total ? <div className="progress"><span style={{ width: `${Math.min(100, (p.done / p.total) * 100)}%` }} /></div> : null}
           </Callout>
         ))}
         {problems.map((m) => (
@@ -271,7 +270,8 @@ export function Games() {
       )}
 
       {rows.length === 0 ? (
-        <EmptyState icon={<GamesIcon />} title={copy.games.emptyTitle} actions={<Link to="/play" className="btn ghost">{copy.nav.play}<ArrowRightIcon /></Link>}>
+        // With no account yet, the connect panel above is the whole page: no second empty state under it.
+        connected.length > 0 && <EmptyState icon={<GamesIcon />} title={copy.games.emptyTitle} actions={<Link to="/play" className="btn ghost">{copy.nav.play}<ArrowRightIcon /></Link>}>
           {copy.games.empty}
         </EmptyState>
       ) : (

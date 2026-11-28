@@ -107,17 +107,6 @@
   .mtabs a.active { color: var(--text); font-weight: 600; }
   .mtabs a.active::before { content: ''; position: absolute; top: 0; left: 50%; width: 24px; height: 2px; margin-left: -12px; border-radius: 0 0 2px 2px; background: var(--brand); }
   .mtabs .count { position: absolute; top: 5px; left: calc(50% + 5px); min-width: 16px; height: 16px; padding: 0 4px; font-size: 0.625rem; }
-
-  /* the "more" menu */
-  .sheet-scrim { position: fixed; inset: 0; z-index: var(--z-sheet); background: rgb(10 10 8 / 0.32); animation: fade var(--t-med) ease both; }
-  .sheet {
-    position: fixed; z-index: var(--z-sheet); top: calc(var(--header) + 6px); right: 8px; width: min(260px, calc(100vw - 16px));
-    padding: 6px; border-radius: var(--radius); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line), var(--shadow-pop);
-    animation: sheet-in var(--t-med) var(--ease-out) both; transform-origin: top right;
-  }
-  .sheet .rail-item { height: 46px; font-size: 0.95rem; }
-  .sheet .rail-item .label { display: inline; }
-  .sheet hr { margin: 6px 4px; }
 }
 @keyframes sheet-in { from { opacity: 0; transform: scale(0.96) translateY(-4px); } to { opacity: 1; transform: none; } }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }

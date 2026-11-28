@@ -24,7 +24,7 @@ import { useToast } from '../components/Toast';
 import { PlayerBar } from '../components/PlayerBar';
 import { EvalBar, MoveStepper, SquareBadge } from '../components/Stage';
 import { BackLink, EmptyState, Segmented } from '../components/ui';
-import { ArrowLeftIcon, ArrowRightIcon, GamesIcon } from '../components/icons';
+import { ArrowLeftIcon, GamesIcon } from '../components/icons';
 
 // In chess notation "!" means a strong move, not "the engine agrees", so best moves carry colour and no mark.
 const MARK: Record<string, string> = { blunder: '??', 'missed-win': '??', mistake: '?', inaccuracy: '?!', best: '', book: '' };
@@ -135,7 +135,20 @@ export function GameReview() {
     };
   }, [fen, wantEngine]);
 
-  if (game === undefined) return null;
+  // Keep the current move in view in the move list as you step through the game.
+  const moveList = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    moveList.current?.querySelector<HTMLElement>('.mv.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  }, [ply, tab]);
+
+  if (game === undefined) {
+    return (
+      <div className="skeleton" aria-busy="true" aria-label={copy.nav.loading}>
+        <span className="sk-title" />
+        <span className="sk-block" />
+      </div>
+    );
+  }
   if (!game) {
     return (
       <EmptyState center icon={<GamesIcon />} title={copy.review.missingTitle} actions={<Link to="/games" className="btn primary">{copy.review.missingCta}</Link>}>
@@ -147,7 +160,7 @@ export function GameReview() {
     return (
       <>
         <BackLink to="/games">{copy.nav.games}</BackLink>
-        <p className="muted">{copy.games.badPgn}</p>
+        <EmptyState title={copy.review.badPgnTitle}>{copy.games.badPgn}</EmptyState>
       </>
     );
   }
@@ -282,7 +295,7 @@ export function GameReview() {
             </div>
             {bar(orientation)}
           </div>
-          <div className="row stepper under-board">
+          <div className="row under-board">
             <MoveStepper
               onFirst={() => go(0)}
               onPrev={() => (exploring ? setVariation((v) => v.slice(0, -1)) : go(Math.max(0, ply - 1)))}
@@ -300,7 +313,6 @@ export function GameReview() {
                 {copy.review.playFromHere}
               </Link>
             )}
-            <span className="hint" style={{ margin: 0 }}>{exploring ? '' : copy.review.exploreHint}</span>
           </div>
           </div>
           {a && <EvalGraph evals={a.evals} moves={a.moves} userColor={game.userColor} ply={ply} onSelect={retry ? () => undefined : go} />}
@@ -316,7 +328,7 @@ export function GameReview() {
 
           {!a && game.unanalysable && <div className="feedback info">{copy.games.tooShort}</div>}
           {!a && !game.unanalysable && (
-            <div className="row" style={{ marginBottom: '0.8rem' }}>
+            <div className="row rv-analyse">
               <button className="btn primary" onClick={run} disabled={progress !== null}>
                 {progress === null ? copy.games.analyze : copy.games.analyzing(Math.round(progress * 100))}
               </button>
@@ -324,18 +336,22 @@ export function GameReview() {
           )}
           {stale && (
             <div className="feedback info">
-              {copy.review.oldAnalysis}
-              <div className="row">
-                <button className="btn small" onClick={run} disabled={progress !== null}>
-                  {progress === null ? copy.review.reanalyze : copy.games.analyzing(Math.round(progress * 100))}
-                </button>
+              <div>
+                {copy.review.oldAnalysis}
+                <div className="row">
+                  <button className="btn small" onClick={run} disabled={progress !== null}>
+                    {progress === null ? copy.review.reanalyze : copy.games.analyzing(Math.round(progress * 100))}
+                  </button>
+                </div>
               </div>
             </div>
           )}
 
           {exploring && (
             <div className="feedback info">
-              <strong>{copy.review.variation}:</strong> {variation.map((v, i) => (v.color === 'w' || i === 0 ? formatPly(ply + i, v.san) : v.san)).join(' ')}
+              <div>
+                <strong>{copy.review.variation}:</strong> {variation.map((v, i) => (v.color === 'w' || i === 0 ? formatPly(ply + i, v.san) : v.san)).join(' ')}
+              </div>
             </div>
           )}
 
@@ -344,7 +360,7 @@ export function GameReview() {
               <div>
                 {retry.text ?? (hintOn ? copy.review.hinted : copy.review.retrying)}
                 {retry.result && retry.pv?.length ? (
-                  <div className="muted small" style={{ marginTop: '0.3rem' }}>{playLine(plies[ply]?.fenBefore ?? fen, retry.pv).sans.join(' ')}</div>
+                  <div className="muted small rv-pv">{playLine(plies[ply]?.fenBefore ?? fen, retry.pv).sans.join(' ')}</div>
                 ) : null}
                 <div className="row">
                   {!retry.result && !retryMove && !hintOn && (
@@ -360,16 +376,19 @@ export function GameReview() {
           )}
 
           {retryable && !retry && (
-            <button className="btn primary" style={{ marginBottom: '0.7rem' }} onClick={() => { setRetry({}); setRetryMove(null); }}>
-              {copy.review.retry}
-            </button>
-          )}
-
-          {retryable && !retry && !showBest && <p className="muted small">{copy.review.retryFirst}</p>}
-          {retryable && !retry && !showBest && (
-            <button className="btn ghost small" style={{ marginBottom: '0.7rem' }} onClick={() => setShowBest(true)}>
-              {copy.review.showBest}
-            </button>
+            <div className="rv-retry">
+              {!showBest && <p className="muted small">{copy.review.retryFirst}</p>}
+              <div className="row">
+                <button className="btn primary small" onClick={() => { setRetry({}); setRetryMove(null); }}>
+                  {copy.review.retry}
+                </button>
+                {!showBest && (
+                  <button className="btn ghost small" onClick={() => setShowBest(true)}>
+                    {copy.review.showBest}
+                  </button>
+                )}
+              </div>
+            </div>
           )}
 
           {a && !retry && !exploring && myMistakes.length > 0 && (
@@ -380,8 +399,8 @@ export function GameReview() {
               <span className="muted small mistake-count">
                 {copy.review.mistakeCount(myMistakes.filter((i) => i < ply).length, myMistakes.length)}
               </span>
-              <button className="btn small" disabled={nextMistake === undefined} onClick={() => nextMistake !== undefined && go(nextMistake)}>
-                {copy.review.nextMistake}<ArrowRightIcon />
+              <button className="btn ghost small" disabled={nextMistake === undefined} onClick={() => nextMistake !== undefined && go(nextMistake)}>
+                {copy.review.nextMistake}
               </button>
             </div>
           )}
@@ -447,20 +466,20 @@ export function GameReview() {
                   {bookLine && bookRep && (
                     <>
                       {' '}
-                      <Link to={`/learn/${bookRep.id}/${bookRep.lines.indexOf(bookLine)}`}>Review the line →</Link>
+                      <Link to={`/learn/${bookRep.id}/${bookRep.lines.indexOf(bookLine)}`}>{copy.review.reviewLine}</Link>
                     </>
                   )}
                 </div>
               )}
 
               {!exploring && (
-                <ol className="movelist">
+                <ol className="movelist" ref={moveList}>
                   {plies.map((p, i) => {
                     const cls = a?.moves[i]?.cls;
                     const merit = a?.moves[i]?.merit;
                     return (
                       <li key={i}>
-                        <button className={`mv ${i === ply - 1 ? 'on' : ''} ${merit ?? cls ?? ''}`} onClick={() => go(i + 1)} disabled={!!retry}>
+                        <button className={`mv ${i === ply - 1 ? 'on' : ''} ${merit ?? cls ?? ''}`} onClick={() => go(i + 1)} disabled={!!retry} aria-current={i === ply - 1 ? 'step' : undefined}>
                           {i % 2 === 0 && <span className="mvnum">{Math.floor(i / 2) + 1}.</span>}<San san={p.san} color={p.color} />
                           {merit ? MERIT_MARK[merit] : cls && MARK[cls]}
                         </button>
@@ -521,12 +540,19 @@ function Summary({
         <div className="acc-track"><span style={{ width: `${a.accuracy}%` }} /></div>
         <div>
           <span className="muted small">{copy.review.opp}</span>
-          <strong>{a.oppAccuracy ?? '–'}%</strong>
+          <strong>{a.oppAccuracy === undefined ? '–' : `${a.oppAccuracy}%`}</strong>
         </div>
         <div className="acc-track opp"><span style={{ width: `${a.oppAccuracy ?? 0}%` }} /></div>
       </div>
 
       <table className="cls-table">
+        <thead>
+          <tr>
+            <th scope="col">{copy.review.you}</th>
+            <th scope="col"><span className="sr-only">{copy.review.moveKinds}</span></th>
+            <th scope="col">{copy.review.opp}</th>
+          </tr>
+        </thead>
         <tbody>
           {rows.map((cls) => (
             <tr key={cls}>
@@ -601,7 +627,15 @@ function Summary({
 function EngineLines({ fen, lines, onPlay }: { fen: string; lines: PvLine[]; onPlay: (uci: string) => void }) {
   const turn = new Chess(fen).turn();
   const ref = useRef<HTMLDivElement>(null);
-  if (!lines.length) return <p className="muted small">{copy.review.engineWaiting}</p>;
+  if (!lines.length) {
+    return (
+      <div className="skeleton engine-wait" aria-busy="true" aria-label={copy.review.engineWaiting}>
+        <span />
+        <span />
+        <span />
+      </div>
+    );
+  }
   return (
     <div className="engine-lines" ref={ref}>
       {lines.map((l) => {

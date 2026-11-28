@@ -1,42 +1,93 @@
-/* Game review: the coach's note for the move on the board, visible on every tab. */
-.rv-coach { padding: 12px 14px; margin: 0 0 14px; border-radius: var(--radius-sm); background: var(--surface-2); box-shadow: inset 3px 0 0 var(--line-strong); }
+/* Game review. This sheet loads with the lazy page, after knox.css, so it
+   only adds layout and leaves the coach note's look (Knox's face, padding,
+   shape) to the design layer. */
+
+/* ---- the coach's note for the move on the board ---- */
+.rv-coach { margin: 0 0 14px; }
+.rv-coach.blunder, .rv-coach.missed-win { background: var(--bad-soft); }
 .rv-coach p { margin: 6px 0 0; font-size: 0.9375rem; line-height: 1.5; }
 .rv-coach p.small { font-size: var(--fs-sm); }
 .rv-coach > p:first-child { margin-top: 0; }
 .rv-coach .btn { margin-top: 10px; }
-.rv-coach-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.9375rem; }
+.rv-coach-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 0.9375rem; min-height: 34px; }
 .rv-coach-head strong { font-family: var(--mono); font-weight: 600; }
 .rv-coach-head > span:not(.dot):not(.muted) { font-weight: 600; }
 .rv-coach-head .muted { margin-left: auto; }
-.rv-coach.best { box-shadow: inset 3px 0 0 var(--q-best-fill); }
-.rv-coach.inaccuracy { box-shadow: inset 3px 0 0 var(--q-inaccuracy-fill); }
-.rv-coach.mistake { box-shadow: inset 3px 0 0 var(--q-mistake-fill); }
-.rv-coach.blunder { box-shadow: inset 3px 0 0 var(--q-blunder-fill); background: var(--bad-soft); }
-.rv-coach.missed-win { box-shadow: inset 3px 0 0 var(--q-missed-fill); }
-.rv-coach.start { box-shadow: inset 3px 0 0 var(--brand); }
 
-.rv-moment { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; padding: 6px 8px; font-family: var(--font); font-size: var(--fs-sm); }
-.rv-moment strong { font-family: var(--mono); }
-.rv-moment .rv-swing { margin-left: auto; font-weight: 600; }
-
-.rv-coach.great { box-shadow: inset 3px 0 0 var(--q-great-fill); }
-.rv-coach.brilliant { box-shadow: inset 3px 0 0 var(--q-brilliant-fill); }
-
-.rv-tabs { margin: 0 0 14px; }
-.play.review .side .kicker { flex-wrap: wrap; }
-.play.review .opening-name { font-size: 1.125rem; margin-bottom: 12px; }
-.mistake-nav { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+/* ---- retry, and stepping through your mistakes ---- */
+.rv-retry { margin: 0 0 14px; display: grid; gap: 8px; }
+.rv-retry p { margin: 0; }
+.rv-pv { margin-top: 4px; font-family: var(--mono); }
+.mistake-nav { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
 .mistake-nav .mistake-count { flex: 1; text-align: center; }
 .mistake-nav .btn { flex: none; }
-.play.review .under-board { gap: 8px; flex-wrap: wrap; }
-.play.review .under-board .hint { margin: 0 0 0 auto; }
+.rv-tabs { margin: 0 0 14px; }
 
-/* Desktop: the eval graph sits above the panel, not under the board, so the board keeps the height. */
+/* ---- header of the panel ---- */
+.play.review .side .kicker { flex-wrap: wrap; }
+.play.review .side .kicker .badge { font-size: 0.6875rem; }
+.play.review .opening-name { font-size: 1.25rem; margin-bottom: 14px; letter-spacing: -0.02em; }
+
+/* ---- under the board: stepper and actions; the buttons keep their labels ---- */
+.play.review .under-board { gap: 8px; flex-wrap: wrap; align-items: center; }
+.play.review .under-board > .btn { width: auto; padding: 0 0.9rem; }
+.play.review .under-board .hint { display: none; }
+
+/* ---- move list: two columns, white and black, like a scoresheet ---- */
+.play.review .movelist { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 6px; max-height: 40vh; overflow-y: auto; padding-right: 2px; }
+.play.review .movelist .mv { width: 100%; text-align: left; padding: 5px 8px; border-radius: 8px; }
+.play.review .movelist .mvnum { display: inline-block; min-width: 2.4em; color: var(--muted); font-weight: 400; }
+.play.review .movelist .mv.on .mvnum { color: inherit; opacity: 0.7; }
+
+/* ---- summary ---- */
+.cls-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: var(--fs-sm); }
+.cls-table th { font-family: var(--mono); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding: 0 0 6px; }
+.cls-table th:first-child, .cls-table td:first-child { text-align: left; width: 22%; }
+.cls-table th:last-child, .cls-table td:last-child { text-align: right; width: 22%; }
+.cls-table td { padding: 6px 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.cls-table td:nth-child(2) { text-align: center; font-weight: 600; }
+.cls-best { color: var(--q-best); }
+.cls-good { color: var(--text-2); }
+.cls-inaccuracy { color: var(--q-inaccuracy); }
+.cls-mistake { color: var(--q-mistake); }
+.cls-blunder { color: var(--q-blunder); }
+.cls-missed-win { color: var(--q-missed); }
+.acc-compare strong, .phase strong { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.summary h3 { margin: 20px 0 8px; font-size: 1rem; }
+
+/* ---- engine lines: score chips that work in both themes ---- */
+.engine-line { border-radius: 12px; }
+.engine-line b { border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-strong); font-family: var(--mono); }
+.engine-line b.w { background: #ffffff; color: #0e0e10; }
+.engine-line b.b { background: #0e0e10; color: #f5f5f2; }
+.engine-wait { gap: 6px; }
+.engine-wait span { height: 34px; border-radius: 12px; }
+
+/* ---- the eval graph ---- */
+.eg-area.good { fill: var(--good); opacity: 0.22; }
+.eg-area.bad { fill: var(--bad); opacity: 0.18; }
+.eg-cursor { stroke: var(--text); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.eg-dot { stroke-width: 9; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.eg-hit { cursor: pointer; }
+.evalbar::after { background: var(--line-strong); }
+.sq-badge.book { background: var(--q-book); }
+.review .clock::before { content: none; }
+
+/* ---- desktop: the graph above the panel, the panel exactly as tall as the board column ---- */
 @media (min-width: 901px) {
   .play.review { --controls: 54px; grid-template-rows: auto 1fr; row-gap: 12px; }
   .play.review .board-col-wrap { display: contents; }
   .play.review .board-col-wrap > .pinned { display: block; grid-column: 1; grid-row: 1 / span 2; width: var(--board-size); min-width: 0; }
   .play.review .evalgraph { grid-column: 2; grid-row: 1; border-radius: 14px; }
   .play.review .evalgraph svg { height: 64px; }
-  .play.review .side { grid-column: 2; grid-row: 2; max-height: calc(100dvh - var(--header) - var(--tabbar) - 150px); }
+  .play.review .side { grid-column: 2; grid-row: 2; max-height: calc(var(--board-size) + var(--bars) + var(--controls) - 78px); }
+}
+
+/* ---- phones: board pinned, the graph right under it, then the panel ---- */
+@media (max-width: 900px) {
+  .play.review .board-col-wrap > .pinned { justify-self: stretch; }
+  .play.review .board-stack, .play.review .under-board { margin-inline: auto; }
+  .play.review .evalgraph { order: 1; width: 100%; }
+  .play.review .side { order: 2; }
+  .play.review .movelist { max-height: none; }
 }

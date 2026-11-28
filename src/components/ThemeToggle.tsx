@@ -8,7 +8,7 @@ import { copy } from '../copy';
 import { setTheme, useTheme, type Theme } from '../theme';
 import { play } from '../sound';
 
-type StartViewTransition = (update: () => void) => { finished: Promise<void> };
+type StartViewTransition = (update: () => void) => { finished: Promise<void>; ready: Promise<void> };
 
 /** Bumped per switch, so an older transition finishing never strips the class from a newer one. */
 let generation = 0;
@@ -25,7 +25,8 @@ export function switchTheme(next: Theme, origin?: { x: number; y: number }) {
 
   const start = (document as Document & { startViewTransition?: StartViewTransition }).startViewTransition?.bind(document);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!start || reduced || willBeDark === wasDark) {
+  // A hidden tab (another tab or the OS switched the theme) cannot run a transition: just switch.
+  if (!start || reduced || willBeDark === wasDark || document.hidden) {
     setTheme(next);
     return;
   }
@@ -38,9 +39,13 @@ export function switchTheme(next: Theme, origin?: { x: number; y: number }) {
   root.classList.add('theme-switching');
   const mine = ++generation;
   const t = start(() => flushSync(() => setTheme(next)));
-  t.finished.finally(() => {
-    if (mine === generation) root.classList.remove('theme-switching');
-  });
+  // An aborted transition rejects these; the theme has still switched, so there is nothing to report.
+  t.ready.catch(() => {});
+  t.finished
+    .catch(() => {})
+    .finally(() => {
+      if (mine === generation) root.classList.remove('theme-switching');
+    });
 }
 
 /** Where a click happened, or the centre of the element for a keyboard press. */

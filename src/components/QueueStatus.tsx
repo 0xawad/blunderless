@@ -31,7 +31,7 @@ export function QueueStatus() {
       <div className="callout-body">
         <strong>{copy.games.queue(q.done, q.total, pct)}</strong>
         <div className="muted small">{copy.games.queueHint}</div>
-        <div className="progress" style={{ marginTop: 8 }}><span style={{ width: `${pct}%` }} /></div>
+        <div className="progress"><span style={{ width: `${pct}%` }} /></div>
       </div>
       <div className="callout-actions">
         <button className="btn quiet small" onClick={stopQueue}>{copy.games.stop}</button>

@@ -35,7 +35,7 @@ function Breakdown({ caption, rows, withSide }: { caption: string; rows: Breakdo
           <tr key={r.key}>
             <td>
               {r.label}
-              {withSide && r.side && <span className="side">{copy.coach.trends.colours[r.side]}</span>}
+              {withSide && r.side && <span className="pg-side">{copy.coach.trends.colours[r.side]}</span>}
             </td>
             <td>{r.games}</td>
             <td>{Math.round(r.score)}%</td>
@@ -54,10 +54,10 @@ export function Stats() {
 
   if (loading || !profile || !trends || !motifs) {
     return (
-      <div className="skeleton" aria-busy="true" aria-label="Loading">
-        <span style={{ height: 44, width: '32%' }} />
-        <span style={{ height: 70, marginTop: 12 }} />
-        <span style={{ height: 220 }} />
+      <div className="skeleton" aria-busy="true" aria-label={copy.nav.loading}>
+        <span className="sk-title" />
+        <span className="sk-line" />
+        <span className="sk-block" />
       </div>
     );
   }
@@ -79,7 +79,7 @@ export function Stats() {
       <PageHeader title={copy.progress.title} lead={copy.progress.lead} />
 
       {counts.toAnalyse > 0 && (
-        <div style={{ marginBottom: 'var(--s-5)' }}>
+        <div className="pg-notice">
           <Callout actions={<Link to="/games" className="btn small ghost">{copy.progress.reviewCta}</Link>}>
             {copy.progress.needReview(counts.toAnalyse)} {profile.staleText}
           </Callout>
