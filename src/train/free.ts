@@ -10,6 +10,25 @@ export type FreeMode = 'loot' | 'guard' | 'mix';
 export const FREE_MODES: readonly FreeMode[] = ['loot', 'guard', 'mix'];
 export const RUN_SECONDS = 60;
 
+/** Best run per mode, stored under the 'freeBest' setting. */
+export type FreeBests = Partial<Record<FreeMode, number>>;
+
+/** Reads the stored bests. A plain number, from before modes were kept apart, counts as a mixed run. */
+export function readBests(v: unknown): FreeBests {
+  if (typeof v === 'number' && Number.isFinite(v)) return { mix: v };
+  const out: FreeBests = {};
+  if (v && typeof v === 'object') {
+    for (const m of FREE_MODES) {
+      const n = (v as Record<string, unknown>)[m];
+      if (typeof n === 'number' && Number.isFinite(n) && n > 0) out[m] = n;
+    }
+  }
+  return out;
+}
+
+/** The best of any mode, for a single headline number. */
+export const topBest = (b: FreeBests): number => Math.max(0, ...Object.values(b).map((n) => n ?? 0));
+
 const VALUE: Record<PieceSymbol, number> = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
 
 /** Same position, the other side to move. En passant is dropped: it belonged to the real side to move. */

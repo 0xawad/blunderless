@@ -1,6 +1,9 @@
 import { useSyncExternalStore } from 'react';
 
-export type BoardTheme = 'slate' | 'walnut' | 'forest' | 'ocean' | 'rose';
+export type BoardTheme = 'knox' | 'concrete' | 'slate' | 'walnut' | 'forest' | 'ocean' | 'rose';
+/** Studio: Knox's own soft, punchy set. Wood: the classic knock of a piece on a board. */
+export type SoundSet = 'studio' | 'wood';
+export const SOUND_SETS: readonly SoundSet[] = ['studio', 'wood'];
 /** How hard Knox roasts you. The insight stays the same; only the delivery changes. */
 export type RoastLevel = 'gentle' | 'cheeky' | 'savage';
 export const ROAST_LEVELS: readonly RoastLevel[] = ['gentle', 'cheeky', 'savage'];
@@ -27,9 +30,12 @@ export interface Prefs {
   /** 0.6 - 1, set by the board's corner grip */
   boardScale: number;
   roast: RoastLevel;
+  soundSet: SoundSet;
 }
 
 export const BOARD_THEMES: { id: BoardTheme; label: string; light: string; dark: string }[] = [
+  { id: 'knox', label: 'Knox', light: '#e8e7dc', dark: '#7d8a67' },
+  { id: 'concrete', label: 'Concrete', light: '#e4e3de', dark: '#9d9c95' },
   { id: 'forest', label: 'Green', light: '#ebecd0', dark: '#739552' },
   { id: 'walnut', label: 'Brown', light: '#f0d9b5', dark: '#b58863' },
   { id: 'slate', label: 'Stone', light: '#ebe6db', dark: '#a0978a' },
@@ -54,7 +60,7 @@ const KEY = 'prefs';
 // public/theme-init.js repeats the board, piece-set and scale rules to apply
 // them before first paint: change them together (src/prefs.test.ts checks).
 const DEFAULTS: Prefs = {
-  boardTheme: 'forest',
+  boardTheme: 'knox',
   pieces: 'staunty',
   sound: true,
   volume: 0.7,
@@ -68,6 +74,7 @@ const DEFAULTS: Prefs = {
   figurines: true,
   boardScale: 1,
   roast: 'cheeky',
+  soundSet: 'studio',
 };
 const ANIMATIONS: readonly Prefs['animation'][] = ['off', 'normal', 'slow'];
 const SWITCHES = ['sound', 'haptics', 'coach', 'coordinates', 'showDests', 'highlightLast', 'autoQueen', 'figurines'] as const;
@@ -100,6 +107,8 @@ function clean(blob: Record<string, unknown>): Partial<Prefs> {
   if (animation) out.animation = animation;
   const roast = ROAST_LEVELS.find((r) => r === blob.roast);
   if (roast) out.roast = roast;
+  const soundSet = SOUND_SETS.find((x) => x === blob.soundSet);
+  if (soundSet) out.soundSet = soundSet;
   for (const k of SWITCHES) {
     const value = blob[k];
     if (typeof value === 'boolean') out[k] = value;
@@ -181,6 +190,11 @@ export function subscribePrefs(l: () => void): () => void {
   return () => {
     listeners.delete(l);
   };
+}
+
+/** Just the roast level: re-renders only when it changes, not on every setting. */
+export function useRoast(): RoastLevel {
+  return useSyncExternalStore(subscribePrefs, () => current.roast, () => current.roast);
 }
 
 export function usePrefs(): Prefs {

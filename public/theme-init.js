@@ -18,9 +18,9 @@
     /* storage blocked: follow the system */
   }
 
-  var BOARDS = ['forest', 'walnut', 'slate', 'ocean', 'rose'];
+  var BOARDS = ['knox', 'concrete', 'forest', 'walnut', 'slate', 'ocean', 'rose'];
   var PIECES = ['california', 'staunty', 'maestro', 'cardinal', 'chessnut', 'cburnett', 'merida', 'pirouetti', 'kiwen-suwi', 'firi'];
-  var board = 'forest';
+  var board = 'knox';
   var pieces = 'staunty';
   var scale = 1;
   try {

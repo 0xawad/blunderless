@@ -7,6 +7,7 @@ import { Chess } from 'chess.js';
 import type { DrawShape } from 'chessground/draw';
 import type { Key } from 'chessground/types';
 import { copy, pick } from '../copy';
+import { confetti } from '../components/confetti';
 import { Board, BoardOverlay } from '../chess/Board';
 import { playUci, uciToSan } from '../chess/game';
 import { guardCheck, type GuardWarning } from '../chess/guard';
@@ -342,6 +343,7 @@ function PlayGame({
     setReason(why);
     setView(null);
     sfx(r === 'loss' ? 'lose' : r);
+    if (r === 'win') window.setTimeout(() => confetti(), 250);
   }, []);
 
   useEffect(() => {

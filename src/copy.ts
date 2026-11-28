@@ -248,6 +248,9 @@ function build(level: RoastLevel) {
       animationHint: 'How pieces glide between squares.',
       animations: { off: 'Off', normal: 'Normal', slow: 'Slow' } as Record<string, string>,
       sound: 'Sounds',
+      soundSet: 'Sound style',
+      soundSetHint: 'Studio is soft and punchy. Wood is the classic knock of a piece on a board.',
+      soundSets: { studio: 'Studio', wood: 'Wood' } as Record<string, string>,
       soundHint: 'Clicks, captures, checks and little fanfares. Synthesized, nothing to download.',
       appearance: 'Appearance',
       theme: 'Theme',
@@ -1108,6 +1111,7 @@ function build(level: RoastLevel) {
       wrongNothing: r('There was something there. It is marked now.', 'Oh, there was something. Look. Right there.', 'Nothing? Look again. I marked it so you can feel bad.'),
       rightNothing: r('Right, nothing free.', 'Correct. Nothing free. Move on.', 'Correct. Nothing.'),
       over: 'Time.',
+      combo: (n: number) => r(`${n} in a row. Lovely.`, `${n} in a row. Who taught you this? Oh right. Me.`, `${n} in a row. Finally, some competence.`),
       result: (n: number) =>
         r(`${n} position${s(n)} cleared. Every one of those is a game you will not throw.`, `${n} position${s(n)} cleared. ${n >= 15 ? 'Okay, I see you.' : n >= 8 ? 'Decent. Again.' : 'We have work to do.'}`, `${n}. ${n >= 15 ? 'Acceptable.' : 'Again. Now.'}`),
       newBest: 'New best.',

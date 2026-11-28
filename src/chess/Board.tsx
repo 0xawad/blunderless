@@ -20,6 +20,7 @@ import 'chessground/assets/chessground.cburnett.css';
 import { copy } from '../copy';
 import { getPrefs, MIN_BOARD_SCALE, setPrefs, usePrefs } from '../prefs';
 import { play as playSound, playMove, unlockAudio } from '../sound';
+import { boardFx } from './fx';
 
 export interface BoardProps {
   fen: string;
@@ -423,7 +424,22 @@ export function Board({ fen, orientation, interactive, premovable, lastMove, sha
     const promote = !!moved && moved.type !== 'p' && moved.type !== 'k' && /[18]$/.test(to ?? '') && pawns(before) > pawns(fen);
     // The side at the top of the board is "the opponent" for the ear.
     const opponent = !!moved && moved.color !== orientation[0];
-    playMove({ capture: pieceCount(before) > pieceCount(fen), check: chess.inCheck(), mate: chess.isCheckmate(), castle, promote, opponent });
+    const capture = pieceCount(before) > pieceCount(fen);
+    const check = chess.inCheck();
+    const mate = chess.isCheckmate();
+    playMove({ capture, check, mate, castle, promote, opponent });
+    // The board reacts too: only to a single move forward (a jump through the game would be noise).
+    if (lastMove) {
+      if (capture) boardFx(wrap.current, to, 'capture', orientation);
+      if (promote) boardFx(wrap.current, to, 'promote', orientation);
+      if (check) {
+        const king = SQUARES.find((sq) => {
+          const p = chess.get(sq);
+          return p?.type === 'k' && p.color === chess.turn();
+        });
+        boardFx(wrap.current, king, mate ? 'mate' : 'check', orientation);
+      }
+    }
   }, [fen, lastMove, silent, orientation]);
 
   // While dragging, outline the square under the piece, like the big sites do.

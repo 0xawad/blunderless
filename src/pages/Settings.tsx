@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { copy } from '../copy';
 import { getSetting } from '../srs/db';
 import { getAccounts, setAccount, type GameSource } from '../games/store';
@@ -9,9 +9,10 @@ import { BackLink } from '../components/ui';
 import { RoastPicker } from '../components/RoastPicker';
 import { InstallCard } from '../components/InstallCard';
 import { currentCounts, exportBackup, importBackup, resetAll } from '../srs/backup';
-import { setTheme, useTheme, type Theme } from '../theme';
+import { useTheme, type Theme } from '../theme';
+import { originOf, switchTheme } from '../components/ThemeToggle';
 import { useToast } from '../components/Toast';
-import { BOARD_THEMES, PIECE_SETS, setPrefs, usePrefs, type Prefs } from '../prefs';
+import { BOARD_THEMES, PIECE_SETS, SOUND_SETS, setPrefs, usePrefs, type Prefs } from '../prefs';
 import { Chess } from 'chess.js';
 import { Board } from '../chess/Board';
 import { playUci } from '../chess/game';
@@ -68,7 +69,7 @@ export function Settings() {
   const prefs = usePrefs();
   const file = useRef<HTMLInputElement>(null);
 
-  const pickTheme = (t: Theme) => setTheme(t);
+  const pickTheme = (t: Theme, e: MouseEvent<HTMLButtonElement>) => switchTheme(t, originOf(e));
 
   const [persisted, setPersisted] = useState<boolean | undefined>();
   useEffect(() => {
@@ -198,7 +199,7 @@ export function Settings() {
           </div>
           <div className="segmented" style={{ margin: 0 }} role="radiogroup" aria-label="Theme">
             {THEMES.map((t) => (
-              <button key={t.value} role="radio" aria-checked={theme === t.value} className={theme === t.value ? 'on' : ''} onClick={() => pickTheme(t.value)}>
+              <button key={t.value} role="radio" aria-checked={theme === t.value} className={theme === t.value ? 'on' : ''} onClick={(e) => pickTheme(t.value, e)}>
                 {t.label}
               </button>
             ))}
@@ -270,6 +271,31 @@ export function Settings() {
           <div className="segmented" style={{ margin: 0 }} role="radiogroup" aria-label="Sound">
             <button role="radio" aria-checked={prefs.sound} className={prefs.sound ? 'on' : ''} onClick={() => { setPrefs({ sound: true }); unlockAudio(); play('move'); }}>On</button>
             <button role="radio" aria-checked={!prefs.sound} className={!prefs.sound ? 'on' : ''} onClick={() => setPrefs({ sound: false })}>Off</button>
+          </div>
+        </div>
+        <div className="setting-row">
+          <div>
+            <strong>{copy.settings.soundSet}</strong>
+            <div className="muted">{copy.settings.soundSetHint}</div>
+          </div>
+          <div className="segmented" style={{ margin: 0 }} role="radiogroup" aria-label={copy.settings.soundSet}>
+            {SOUND_SETS.map((set) => (
+              <button
+                key={set}
+                role="radio"
+                aria-checked={prefs.soundSet === set}
+                className={prefs.soundSet === set ? 'on' : ''}
+                disabled={!prefs.sound}
+                onClick={() => {
+                  setPrefs({ soundSet: set });
+                  unlockAudio();
+                  play('move');
+                  window.setTimeout(() => play('capture'), 260);
+                }}
+              >
+                {copy.settings.soundSets[set]}
+              </button>
+            ))}
           </div>
         </div>
         <div className="setting-row">

@@ -4,7 +4,7 @@ import { buildClimb, FREE_FULL, RUNGS, type ClimbInput } from './climb';
 import type { Motifs, ThemeStat } from './motifs';
 import type { Profile, Signal, SignalId, SignalStatus } from './profile';
 
-const base: ClimbInput = { profile: null, motifs: null, counts: { linesKnown: 0, linesTotal: 130 }, freeBest: 0, endgamesWon: 0, endgamesTotal: 13 };
+const base: ClimbInput = { profile: null, motifs: null, counts: { linesKnown: 0, linesTotal: 130 }, freeGuard: 0, freeLoot: 0, endgamesWon: 0, endgamesTotal: 13 };
 
 function profile(statuses: Partial<Record<SignalId, SignalStatus>>): Profile {
   const signals = Object.entries(statuses).map(
@@ -28,11 +28,11 @@ describe('buildClimb', () => {
   });
 
   it('scores a rung from the profile and the drills together', () => {
-    const c = buildClimb({ ...base, profile: profile({ hung: 'strong' }), freeBest: FREE_FULL });
+    const c = buildClimb({ ...base, profile: profile({ hung: 'strong' }), freeGuard: FREE_FULL, freeLoot: FREE_FULL });
     const hang = c.rungs[0];
     expect(hang).toMatchObject({ status: 'solid', score: 100 });
     expect(hang.evidence).toEqual(['hung is strong', copy.climb.freeBest(FREE_FULL)]);
-    // The Free Stuff run also counts toward taking free stuff.
+    // The loot drill scores the next rung.
     expect(c.rungs[1].status).toBe('solid');
     expect(c.current).toBe('tactics');
   });

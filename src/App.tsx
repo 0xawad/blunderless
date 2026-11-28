@@ -3,7 +3,6 @@ import { BrowserRouter, Link, Navigate, NavLink, Route, Routes, useLocation } fr
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, liveCards, statusOf } from './srs/db';
 import { copy } from './copy';
-import { setTheme, useTheme } from './theme';
 import { ToastProvider } from './components/Toast';
 import { ErrorBoundary } from './components/ErrorBoundary';
 import {
@@ -13,21 +12,20 @@ import {
   DumbbellIcon,
   GamesIcon,
   GearIcon,
-  MoonIcon,
   MountainIcon,
   PlayIcon,
   PuzzleIcon,
   SoundOffIcon,
   SoundOnIcon,
-  SunIcon,
   TodayIcon,
   TrendIcon,
   UserIcon,
 } from './components/icons';
 import { EmptyState } from './components/ui';
 import { KnoxAvatar } from './components/Knox';
-import { setPrefs, usePrefs } from './prefs';
-import { play, unlockAudio } from './sound';
+import { ThemeToggle } from './components/ThemeToggle';
+import { setPrefs, usePrefs, useRoast } from './prefs';
+import { haptic, play, unlockAudio } from './sound';
 import { protectStorage } from './storage';
 import { QueueNotifier } from './components/QueueStatus';
 import { useQueue } from './games/queue';
@@ -180,16 +178,6 @@ function SoundButton({ className = 'iconbtn' }: { className?: string }) {
   );
 }
 
-function ThemeButton({ className = 'iconbtn' }: { className?: string }) {
-  const { dark } = useTheme();
-  const label = dark ? copy.nav.themeLight : copy.nav.themeDark;
-  return (
-    <button type="button" className={className} onClick={() => setTheme(dark ? 'light' : 'dark')} aria-label={label} title={label}>
-      {dark ? <SunIcon /> : <MoonIcon />}
-    </button>
-  );
-}
-
 /** Background analysis progress, visible from every page while it runs. */
 function RailQueue() {
   const q = useQueue();
@@ -202,6 +190,34 @@ function RailQueue() {
       <div className="progress" aria-hidden><span style={{ width: `${pct}%` }} /></div>
     </Link>
   );
+}
+
+/** The volt pill behind the active phone tab. It slides from tab to tab instead of jumping. */
+function TabPill({ pathname }: { pathname: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  useLayoutEffect(() => {
+    const pill = ref.current;
+    const place = () => {
+      const active = pill?.parentElement?.querySelector<HTMLElement>('a.active');
+      if (!pill) return;
+      if (!active) {
+        pill.style.opacity = '0';
+        return;
+      }
+      pill.style.opacity = '1';
+      pill.style.width = `${active.offsetWidth}px`;
+      pill.style.transform = `translateX(${active.offsetLeft}px)`;
+    };
+    place();
+    // Only animate moves after the first placement, so it doesn't fly in on load.
+    const id = requestAnimationFrame(() => pill?.classList.add('ready'));
+    window.addEventListener('resize', place);
+    return () => {
+      cancelAnimationFrame(id);
+      window.removeEventListener('resize', place);
+    };
+  }, [pathname]);
+  return <span ref={ref} className="mtab-pill" aria-hidden />;
 }
 
 function Brand() {
@@ -224,7 +240,8 @@ function NotFound() {
   );
 }
 
-function Shell() {
+/** `roast` is unused here: it is in the props so a new roast level re-renders the shell. */
+function Shell(_props: { roast: string }) {
   const onboarded = useLiveQuery(async () => (await db.settings.get('onboarded'))?.value === true, [], null);
   const { pathname } = useLocation();
   const due = useDueCounts();
@@ -272,6 +289,7 @@ function Shell() {
               <nav aria-label={copy.nav.main} className="rail-nav">
                 <Item entry={today} pathname={pathname} />
                 <NavLink to="/train" end className={({ isActive }) => `rail-group link${isActive ? ' active' : ''}`}>{copy.nav.groupTrain}</NavLink>
+                <span className="rail-compact"><Item entry={{ ...train, count: undefined, match: undefined, end: true }} pathname={pathname} /></span>
                 <Item entry={free} pathname={pathname} />
                 <Item entry={puzzles} pathname={pathname} />
                 <Item entry={openings} pathname={pathname} />
@@ -280,6 +298,7 @@ function Shell() {
                 <Item entry={playE} pathname={pathname} />
                 <Item entry={games} pathname={pathname} />
                 <NavLink to="/you" end className={({ isActive }) => `rail-group link${isActive ? ' active' : ''}`}>{copy.nav.you}</NavLink>
+                <span className="rail-compact"><Item entry={{ ...you, match: undefined, end: true }} pathname={pathname} /></span>
                 <Item entry={climb} pathname={pathname} />
                 <Item entry={report} pathname={pathname} />
                 <Item entry={settings} pathname={pathname} />
@@ -288,7 +307,7 @@ function Shell() {
               <RailQueue />
               <div className="rail-foot">
                 <SoundButton />
-                <ThemeButton />
+                <ThemeToggle />
               </div>
             </aside>
 
@@ -296,7 +315,7 @@ function Shell() {
               <Brand />
               <div className="mbar-actions">
                 <SoundButton />
-                <ThemeButton />
+                <ThemeToggle />
               </div>
             </header>
           </>
@@ -337,12 +356,14 @@ function Shell() {
 
         {onboarded && (
           <nav className="mtabs" aria-label={copy.nav.main}>
+            <TabPill pathname={pathname} />
             {[today, train, playE, games, you].map((l) => (
               <NavLink
                 key={l.to}
                 to={l.to}
                 end={l.end}
                 aria-label={navName(l)}
+                onClick={() => haptic('tap')}
                 className={({ isActive }) => (isActive || l.match?.test(pathname) ? 'active' : '')}
               >
                 <span className="mtab-icon">
@@ -359,10 +380,14 @@ function Shell() {
   );
 }
 
-/** Re-renders everything from the root when the roast level changes, so every screen speaks in the new voice. */
+/**
+ * Re-renders everything from the root when the roast level changes, so every
+ * screen reads the new voice. A re-render, not a remount: the page keeps its
+ * state, scroll position and focus.
+ */
 function Voice() {
-  const { roast } = usePrefs();
-  return <Shell key={roast} />;
+  const roast = useRoast();
+  return <Shell roast={roast} />;
 }
 
 export function App() {

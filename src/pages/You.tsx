@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { copy } from '../copy';
 import { getSetting } from '../srs/db';
+import { readBests, topBest } from '../train/free';
 import { useCoach } from '../coach';
 import { KnoxAvatar, KnoxSays } from '../components/Knox';
 import { RoastPicker } from '../components/RoastPicker';
@@ -16,7 +17,7 @@ export function You() {
   const names = useLiveQuery(async () => ({
     chesscom: await getSetting<string>('username'),
     lichess: await getSetting<string>('lichessUsername'),
-    freeBest: (await getSetting<number>('freeBest')) ?? 0,
+    freeBest: topBest(readBests(await getSetting('freeBest'))),
   }), []);
   const { counts, streak } = coach;
   const name = names?.chesscom ?? names?.lichess;

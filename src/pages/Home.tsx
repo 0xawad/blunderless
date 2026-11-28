@@ -15,6 +15,8 @@ import { QueueStatus } from '../components/QueueStatus';
 import { useSavedGame } from '../play/saved';
 import { exampleUrl, useCoach, type PlanKind } from '../coach';
 import { KnoxSays, type KnoxMood } from '../components/Knox';
+import { confetti } from '../components/confetti';
+import { play } from '../sound';
 import { ClimbMeter, useClimb } from '../components/ClimbMeter';
 
 const STEP_ICON: Record<PlanKind, ReactNode> = {
@@ -78,6 +80,23 @@ export function Home() {
   const username = useLiveQuery(async () => (await getSetting<string>('username')) ?? (await getSetting<string>('lichessUsername')) ?? null, []);
   const savedGame = useSavedGame();
   const [greeting] = useState(() => pick(copy.home.greetings));
+  const allDoneNow = !!coach.plan && coach.plan.steps.length > 0 && coach.plan.doneCount === coach.plan.steps.length;
+  // The day's plan done: confetti, once a day.
+  useEffect(() => {
+    if (!allDoneNow) return;
+    const today = new Date().toDateString();
+    try {
+      if (localStorage.getItem('confettiDay') === today) return;
+      localStorage.setItem('confettiDay', today);
+    } catch {
+      return;
+    }
+    const id = window.setTimeout(() => {
+      confetti();
+      play('best');
+    }, 500);
+    return () => window.clearTimeout(id);
+  }, [allDoneNow]);
 
   const plan = coach.plan;
   if (coach.loading || !plan || !focus || username === undefined) return <PlanSkeleton />;

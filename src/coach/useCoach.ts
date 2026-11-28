@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { dayKey } from '../streak';
+import { getPrefs, subscribePrefs } from '../prefs';
 import { computeCoach, readGames, readLight, type CoachCounts, type CoachResult } from './data';
 import type { Motifs } from './motifs';
 import type { Plan } from './plan';
@@ -47,6 +48,14 @@ const EMPTY: CoachState = {
 
 /** The last result, shared by every mount. Tagged with its day: "done today" must not survive midnight. */
 let last: { day: string; state: CoachState } | null = null;
+
+// The remembered result holds sentences in the old voice: drop it when the roast level changes.
+let roast = getPrefs().roast;
+subscribePrefs(() => {
+  if (getPrefs().roast === roast) return;
+  roast = getPrefs().roast;
+  last = null;
+});
 
 /** Today's local day key. Re-checked every minute and when the tab comes back, so an app left open rolls over. */
 function useDay(): string {

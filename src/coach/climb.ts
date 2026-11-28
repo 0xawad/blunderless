@@ -47,8 +47,9 @@ export interface ClimbInput {
   profile: Profile | null;
   motifs: Motifs | null;
   counts: Pick<CoachCounts, 'linesKnown' | 'linesTotal'>;
-  /** Best Free Stuff run (positions cleared), 0 if never played. */
-  freeBest: number;
+  /** Best Free Stuff runs (positions cleared), 0 if never played: guarding your own pieces, and taking theirs. A mixed run counts for both. */
+  freeGuard: number;
+  freeLoot: number;
   endgamesWon: number;
   endgamesTotal: number;
 }
@@ -98,12 +99,12 @@ function rung(id: RungId, metrics: Metric[]): Rung {
 }
 
 export function buildClimb(input: ClimbInput): Climb {
-  const { profile, motifs, counts, freeBest, endgamesWon, endgamesTotal } = input;
-  const free = freeBest > 0 ? ratio(freeBest, FREE_FULL, copy.climb.freeBest(freeBest)) : null;
+  const { profile, motifs, counts, freeGuard, freeLoot, endgamesWon, endgamesTotal } = input;
+  const drill = (n: number) => (n > 0 ? ratio(n, FREE_FULL, copy.climb.freeBest(n)) : null);
 
   const rungs: Rung[] = [
-    rung('hang', [signal(profile, 'hung'), free]),
-    rung('loot', [themes(motifs, ['hangingPiece']), free]),
+    rung('hang', [signal(profile, 'hung'), drill(freeGuard)]),
+    rung('loot', [themes(motifs, ['hangingPiece']), drill(freeLoot)]),
     rung('tactics', [signal(profile, 'tactics'), themes(motifs, ['fork', 'pin', 'skewer', 'discoveredAttack'])]),
     rung('mates', [signal(profile, 'mates'), themes(motifs, ['mateIn1', 'mateIn2', 'backRankMate'])]),
     rung('openings', [

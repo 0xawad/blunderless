@@ -109,9 +109,9 @@ kbd {
 }
 
 @media (max-width: 760px) {
-  .main { padding: 18px var(--gutter) 32px; }
+  .main { padding: 18px max(var(--gutter), env(safe-area-inset-right)) 32px max(var(--gutter), env(safe-area-inset-left)); }
   .mbar {
-    height: calc(var(--header) + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 6px 0 14px;
+    height: var(--header); padding: env(safe-area-inset-top) max(6px, env(safe-area-inset-right)) 0 max(14px, env(safe-area-inset-left));
     background: var(--glass); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
     border-bottom: 1px solid var(--line); box-shadow: none; margin: 0;
     -webkit-mask-image: none; mask-image: none;
@@ -690,9 +690,6 @@ input[type='range'] { accent-color: var(--text); }
 .rail-group.link { display: block; text-decoration: none; border-radius: 8px; }
 .rail-group.link:hover, .rail-group.link.active { color: var(--text); }
 .rail-group.link.active::after { content: ' ·'; color: var(--volt-text); }
-@media (max-width: 1180px) {
-  .rail-group.link { pointer-events: none; }
-}
 
 /* Knox grading your move live in Play */
 .verdict { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border-radius: 6px 16px 16px 16px; padding: 8px 12px 8px 8px; font-weight: 560; }
@@ -709,3 +706,185 @@ input[type='range'] { accent-color: var(--text); }
 .rv-coach.mistake::before, .rv-coach.blunder::before, .rv-coach.missed-win::before, .rv-coach.inaccuracy::before { background-image: var(--knox-disappointed); }
 .rv-coach.start { box-shadow: none; background: color-mix(in srgb, var(--volt) 14%, var(--surface)); }
 .rv-coach p.muted.small:not(.num) { font-style: italic; }
+
+/* ---------------------------------------------------------
+   theme switch: a sun that becomes a moon, and a circular
+   reveal of the new theme from wherever you clicked
+   --------------------------------------------------------- */
+.theme-icon { width: 20px; height: 20px; overflow: visible; }
+.theme-icon .ti-core { transform-box: fill-box; transform-origin: center; transform: scale(0.52); transition: transform 560ms var(--ease-spring); }
+.theme-icon .ti-cut { transform: translate(10px, -10px); transition: transform 520ms var(--ease-out); }
+.theme-icon .ti-rays { transform-box: view-box; transform-origin: 12px 12px; transition: transform 560ms var(--ease-spring), opacity 260ms var(--ease-out); }
+.theme-icon .ti-stars { opacity: 0; transform-box: view-box; transform-origin: 17px 17px; transform: scale(0); transition: transform 380ms var(--ease-spring), opacity 200ms; }
+.theme-icon.is-dark .ti-core { transform: scale(1); }
+.theme-icon.is-dark .ti-cut { transform: none; }
+.theme-icon.is-dark .ti-rays { transform: rotate(120deg) scale(0.2); opacity: 0; }
+.theme-icon.is-dark .ti-stars { opacity: 1; transform: scale(1); transition-delay: 220ms; }
+.theme-toggle:hover .theme-icon { transform: rotate(-14deg); }
+.theme-toggle .theme-icon { transition: transform var(--t-med) var(--ease-spring); }
+.theme-toggle:active .theme-icon { transform: scale(0.86) rotate(-20deg); }
+
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.theme-switching::view-transition-new(root) { animation: theme-reveal 640ms cubic-bezier(0.65, 0, 0.35, 1) both; }
+.theme-switching::view-transition-old(root) { animation: theme-hold 640ms linear both; }
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 50%)); }
+  to { clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 50%)); }
+}
+@keyframes theme-hold { from { filter: none; } to { filter: brightness(0.92); } }
+@media (prefers-reduced-motion: reduce) {
+  .theme-icon *, .theme-toggle .theme-icon { transition: none !important; }
+}
+
+/* ---------------------------------------------------------
+   the board
+   --------------------------------------------------------- */
+:root[data-board='knox'] { --board-light: #e8e7dc; --board-dark: #7d8a67; }
+:root[data-board='concrete'] { --board-light: #e4e3de; --board-dark: #9d9c95; }
+
+/* A whisper of grain so the squares read as a surface, not flat fills. */
+cg-board {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.075 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    conic-gradient(var(--board-dark) 25%, var(--board-light) 0 50%, var(--board-dark) 0 75%, var(--board-light) 0);
+  background-size: 180px 180px, 25% 25%;
+}
+.board-wrap { border-radius: var(--board-radius); box-shadow: 0 0 0 1px rgb(11 11 12 / 0.08), var(--shadow-board); }
+
+/* Highlights in volt: the last move, the piece you picked up, where it can go. */
+cg-board square.last-move { background-color: color-mix(in srgb, var(--volt) 46%, transparent); mix-blend-mode: normal; }
+cg-board square.selected { background-color: color-mix(in srgb, var(--volt) 74%, transparent); mix-blend-mode: normal; }
+cg-board square.move-dest { background: radial-gradient(rgb(11 11 12 / 0.3) 16%, transparent 17.5%); }
+cg-board square.oc.move-dest { background: radial-gradient(transparent 0%, transparent 76%, rgb(11 11 12 / 0.32) 77%, rgb(11 11 12 / 0.32) 88%, transparent 89%); }
+cg-board square.move-dest:hover, cg-board square.oc.move-dest:hover { background: color-mix(in srgb, var(--volt) 40%, transparent); }
+cg-board square.check {
+  background: radial-gradient(circle at center, rgb(255 70 55 / 0.95) 0%, rgb(240 50 40 / 0.65) 34%, rgb(220 30 30 / 0) 72%);
+  animation: check-glow 0.75s ease-in-out 4 alternate;
+}
+@keyframes check-glow { from { opacity: 1; } to { opacity: 0.55; } }
+@media (pointer: fine) {
+  cg-board piece.dragging { filter: drop-shadow(0 12px 10px rgb(0 0 0 / 0.32)); scale: 1.08; }
+}
+.cg-wrap coords { font-family: var(--mono); font-weight: 600; font-size: clamp(8px, 1.35vmin, 11px); letter-spacing: 0; }
+
+/* Effects (src/chess/fx.ts): one square-sized layer each, removed when done. */
+.sq-fx { position: absolute; width: 12.5%; height: 12.5%; z-index: 5; pointer-events: none; }
+.sq-fx::before { content: ''; position: absolute; inset: 14%; border-radius: 50%; }
+.sq-fx i { position: absolute; left: 50%; top: 50%; width: 10%; height: 10%; margin: -5% 0 0 -5%; border-radius: 2px; }
+.sq-fx.capture::before { border: 3px solid var(--volt); animation: fx-ring 460ms var(--ease-out) both; }
+.sq-fx.capture i { background: var(--volt); animation: fx-shard 520ms var(--ease-out) both; }
+.sq-fx.capture i:nth-child(even) { background: #0b0b0c; border-radius: 50%; }
+.sq-fx.check::before { border: 3px solid #ff4a3d; animation: fx-ring-red 700ms var(--ease-out) 2 both; }
+.sq-fx.mate::before { background: radial-gradient(circle, rgb(255 74 61 / 0.55), transparent 70%); border: 4px solid #ff4a3d; animation: fx-shock 900ms var(--ease-out) both; }
+.sq-fx.promote::before { background: radial-gradient(circle, color-mix(in srgb, var(--volt) 80%, transparent), transparent 70%); animation: fx-ring 700ms var(--ease-out) both; }
+.sq-fx.promote i { width: 12%; height: 12%; margin: -6% 0 0 -6%; background: var(--volt); clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: fx-spark 820ms var(--ease-out) both; }
+@keyframes fx-ring { from { transform: scale(0.4); opacity: 1; } to { transform: scale(1.7); opacity: 0; } }
+@keyframes fx-ring-red { from { transform: scale(0.7); opacity: 0.95; } to { transform: scale(1.9); opacity: 0; } }
+@keyframes fx-shock { 0% { transform: scale(0.3); opacity: 1; } 100% { transform: scale(5); opacity: 0; } }
+@keyframes fx-shard {
+  from { transform: rotate(var(--a)) translateX(0) scale(1.2); opacity: 1; }
+  to { transform: rotate(var(--a)) translateX(calc(820% * var(--d, 1))) scale(0.2); opacity: 0; }
+}
+@keyframes fx-spark {
+  from { transform: rotate(var(--a)) translateX(0) scale(0.4); opacity: 1; }
+  60% { opacity: 1; }
+  to { transform: rotate(var(--a)) translateX(calc(900% * var(--d, 1))) scale(1.1) rotate(180deg); opacity: 0; }
+}
+.board-wrap.fx-shake { animation: fx-shake 520ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+@keyframes fx-shake {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(3px); }
+  30%, 50%, 70% { transform: translateX(-6px); }
+  40%, 60% { transform: translateX(6px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sq-fx { display: none; }
+  .board-wrap.fx-shake, cg-board square.check { animation: none; }
+}
+
+/* Board swatches in Settings: a touch bigger, and the picked one in ink */
+.board-theme .swatch { border-radius: 10px; }
+.board-theme.on .swatch, .piece-set.on .swatch { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--text); }
+
+/* ---------------------------------------------------------
+   Knox's moods animate: every feature is always drawn, and
+   the mood class moves it. Eyes blink when you can see them.
+   --------------------------------------------------------- */
+.knox-face { transform-box: view-box; transform-origin: 32px 56px; transition: transform 420ms var(--ease-spring); }
+.knox-shades { transform-box: view-box; transform-origin: 22px 21px; transition: transform 460ms var(--ease-spring), opacity 260ms var(--ease-out); }
+.knox-eye-wrap { transform-box: fill-box; transform-origin: center; transform: scale(0); transition: transform 300ms var(--ease-spring); }
+.knox-lid { opacity: 0; transition: opacity 200ms var(--ease-out); }
+.knox-mouth, .knox-mouth-o { opacity: 0; transition: opacity 180ms var(--ease-out); }
+.mood-smug .m-smug, .mood-impressed .m-impressed, .mood-disappointed .m-disappointed, .mood-shocked .m-shocked { opacity: 1; }
+
+.mood-impressed .knox-shades { transform: translate(0, -7px) rotate(-4deg); }
+.mood-impressed .knox-eye-wrap { transform: scale(1); animation: knox-blink 4.2s 1.2s infinite; }
+.mood-impressed .knox-face { transform: rotate(-3deg); }
+.mood-disappointed .knox-shades { transform: translate(0, 4.5px); }
+.mood-disappointed .knox-lid { opacity: 1; }
+.mood-disappointed .knox-face { transform: rotate(4deg) translateY(1px); }
+.mood-shocked .knox-shades { transform: translate(2px, -9px) rotate(16deg); }
+.mood-shocked .knox-eye-wrap { transform: scale(1.35); }
+.mood-shocked .knox-face { transform: rotate(-6deg) translateY(-1px); }
+@keyframes knox-blink { 0%, 94%, 100% { transform: scale(1); } 97% { transform: scale(1, 0.1); } }
+
+/* He leans in when you hover anything he is part of. */
+.knox-says:hover .knox-avatar .knox-face, .brand:hover .knox-face, .roast-card:hover .knox-face { transform: rotate(-8deg); }
+.knox-avatar.mood-smug .knox-glint { animation: knox-glint 5s 2s infinite; }
+@keyframes knox-glint { 0%, 88%, 100% { opacity: 1; } 92% { opacity: 0.1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .knox-face, .knox-shades, .knox-eye-wrap { transition: none; }
+  .knox-eye-wrap, .knox-glint { animation: none !important; }
+}
+
+/* phone tab bar: one volt pill that slides to the active tab */
+@media (max-width: 760px) {
+  .mtabs { position: fixed; }
+  .mtabs a { position: relative; z-index: 1; background: transparent !important; }
+  .mtabs a:active .mtab-icon { transform: scale(0.88); }
+  .mtab-icon { transition: transform var(--t-fast) var(--ease-spring); }
+  .mtabs a.active .mtab-icon { animation: tab-hop 420ms var(--ease-spring); }
+  .mtab-pill {
+    position: absolute; top: 6px; bottom: 6px; left: 0; width: 0; z-index: 0; border-radius: 16px;
+    background: var(--volt); opacity: 0; pointer-events: none;
+  }
+  .mtab-pill.ready { transition: transform 420ms var(--ease-spring), width 420ms var(--ease-spring), opacity 200ms; }
+}
+@keyframes tab-hop { 30% { transform: translateY(-3px) scale(1.08); } }
+@media (prefers-reduced-motion: reduce) {
+  .mtab-pill.ready { transition: none; }
+  .mtabs a.active .mtab-icon { animation: none; }
+}
+
+.confetti { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 70; }
+
+/* Free Stuff juice */
+.fs-stat { position: relative; }
+.fs-score { display: inline-block; animation: score-bump 360ms var(--ease-spring); }
+@keyframes score-bump { 40% { transform: scale(1.35); color: var(--volt-text); } }
+.fs-plus {
+  position: absolute; left: 100%; top: 14px; margin-left: 4px;
+  font-family: var(--mono); font-weight: 700; font-size: 0.875rem; color: var(--volt-ink);
+  background: var(--volt); border-radius: 999px; padding: 1px 7px;
+  animation: plus-float 700ms var(--ease-out) both; pointer-events: none;
+}
+@keyframes plus-float { from { opacity: 0; transform: translateY(6px) scale(0.7); } 25% { opacity: 1; transform: translateY(-2px) scale(1.05); } to { opacity: 0; transform: translateY(-18px); } }
+.fs-stat strong svg { width: 22px; height: 22px; margin-right: 2px; vertical-align: -2px; color: var(--q-mistake-fill); }
+.fs-stat.hot strong { animation: hot 900ms ease-in-out infinite alternate; }
+@keyframes hot { to { text-shadow: 0 0 18px color-mix(in srgb, var(--q-mistake-fill) 70%, transparent); } }
+.fs-board.shake { animation: fx-shake 420ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+.fs-timer > span { transition: color var(--t-fast); }
+.fs-run:has(.fs-timebar .low) .fs-timer > span { color: var(--q-blunder-fill); animation: hot 500ms ease-in-out infinite alternate; }
+.fs-big { animation: big-in 700ms var(--ease-spring) both; }
+@keyframes big-in { from { transform: scale(0.4) rotate(-8deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .fs-score, .fs-plus, .fs-stat.hot strong, .fs-board.shake, .fs-big { animation: none !important; }
+}
+
+/* Train and You: on the wide rail their group labels are the links; on the icon rail they become icons. */
+.rail-compact { display: none; }
+@media (max-width: 1180px) and (min-width: 761px) {
+  .rail-group.link { display: none; }
+  .rail-compact { display: contents; }
+}

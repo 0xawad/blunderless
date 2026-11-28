@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { copy } from '../copy';
 import { getSetting } from '../srs/db';
+import { readBests, topBest } from '../train/free';
 import { useCoach } from '../coach';
 import { KnoxSays } from '../components/Knox';
 import { ArrowRightIcon, BoltIcon, BookIcon, CrownIcon, DumbbellIcon, MountainIcon, PuzzleIcon } from '../components/icons';
@@ -11,7 +12,7 @@ import { ClimbMeter, useClimb } from '../components/ClimbMeter';
 export function Train() {
   const coach = useCoach();
   const climb = useClimb(coach);
-  const best = useLiveQuery(async () => (await getSetting<number>('freeBest')) ?? 0, [], 0);
+  const best = useLiveQuery(async () => topBest(readBests(await getSetting('freeBest'))), [], 0);
   const { counts } = coach;
 
   // Knox's pick: the habit you are on in the Climb, else today's next step.

@@ -56,3 +56,14 @@ describe('positions from the puzzle packs', () => {
     }
   });
 });
+
+describe('readBests', () => {
+  it('reads per-mode bests and treats an old single number as a mixed run', async () => {
+    const { readBests, topBest } = await import('./free');
+    expect(readBests(12)).toEqual({ mix: 12 });
+    expect(readBests({ loot: 9, guard: 4, junk: 3, mix: 'x' })).toEqual({ loot: 9, guard: 4 });
+    expect(readBests(undefined)).toEqual({});
+    expect(topBest({ loot: 9, guard: 14 })).toBe(14);
+    expect(topBest({})).toBe(0);
+  });
+});

@@ -242,5 +242,5 @@
 }
 /* Phones: top bar + floating tab bar replace the rail. */
 @media (max-width: 760px) {
-  :root { --rail: 0px; --header: 56px; --tabbar: calc(84px + env(safe-area-inset-bottom)); --gutter: 16px; }
+  :root { --rail: 0px; --header: calc(56px + env(safe-area-inset-top)); --tabbar: calc(84px + env(safe-area-inset-bottom)); --gutter: 16px; }
 }

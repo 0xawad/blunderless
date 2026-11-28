@@ -195,7 +195,9 @@ export async function importBackup(text: string): Promise<number> {
       if (s.key === 'onboarded' && typeof s.value !== 'boolean') throw new Error('bad onboarded');
       if (s.key === 'puzzleRating' && !isNum(s.value)) throw new Error('bad puzzleRating');
       if (s.key === 'importMonths' && !isNum(s.value)) throw new Error('bad importMonths');
-      if (s.key === 'freeBest' && !isNum(s.value)) throw new Error('bad freeBest');
+      if (s.key === 'freeBest' && !(isNum(s.value) || (isObj(s.value) && Object.entries(s.value).every(([k, v]) => ['loot', 'guard', 'mix'].includes(k) && isNum(v))))) {
+        throw new Error('bad freeBest');
+      }
       if (s.key === 'lastSpar' && !isStr(s.value, 16)) throw new Error('bad lastSpar');
       if (s.key === 'imported' && !(isObj(s.value) && isStr(s.value.user, 25) && isNum(s.value.months))) throw new Error('bad imported');
       if (s.key === 'endgameWins' && !(isObj(s.value) && Object.keys(s.value).length <= 100 &&
