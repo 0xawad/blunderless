@@ -93,6 +93,12 @@ export function FreeStuff() {
   const advanceTimer = useRef<number | undefined>(undefined);
   const scoreRef = useRef(0);
   const finished = useRef(false);
+  /** The new-best fanfare's timers: cancelled by a new run or by leaving the page. */
+  const celebrate = useRef<number[]>([]);
+  const quiet = () => {
+    celebrate.current.forEach((id) => window.clearTimeout(id));
+    celebrate.current = [];
+  };
   const boardRef = useRef<HTMLDivElement>(null);
   const [pop, setPop] = useState(0);
   scoreRef.current = score;
@@ -118,6 +124,7 @@ export function FreeStuff() {
 
   const start = () => {
     if (!rows?.length) return;
+    quiet();
     const run = buildRun(rows, mode);
     if (run.length === 0) return setFailed(true);
     setTasks(run);
@@ -144,17 +151,19 @@ export function FreeStuff() {
     window.clearTimeout(advanceTimer.current);
     setPhase('over');
     play('buzzer');
-    const stored = readBests(await getSetting('freeBest'));
     const final = scoreRef.current;
+    const stored = readBests(await getSetting('freeBest'));
     const runMode = modeRef.current;
     if (final > (stored[runMode] ?? 0)) {
       setNewBest(true);
       await setSetting('freeBest', { ...stored, [runMode]: final });
-      window.setTimeout(() => {
-        play('best');
-        confetti();
-      }, 450);
-      window.setTimeout(() => play('knox'), 1400);
+      celebrate.current.push(
+        window.setTimeout(() => {
+          play('best');
+          confetti();
+        }, 450),
+        window.setTimeout(() => play('knox'), 1400),
+      );
     }
   }, []);
 
@@ -172,7 +181,13 @@ export function FreeStuff() {
     return () => window.clearInterval(id);
   }, [phase, finish]);
 
-  useEffect(() => () => window.clearTimeout(advanceTimer.current), []);
+  useEffect(
+    () => () => {
+      window.clearTimeout(advanceTimer.current);
+      quiet();
+    },
+    [],
+  );
 
   const next = useCallback(() => {
     const n = index + 1;

@@ -1,14 +1,17 @@
-// The theme switch. The icon is one drawing that morphs: a sun whose rays
-// retract and spin while a shadow slides across the disc to carve a crescent.
+// The theme switch. The icon morphs: the sun shrinks away as its rays spin
+// and retract, and a crescent moon swings in with a couple of stars.
 // Switching spreads the new theme from the button in a circle (View
 // Transitions), with a whoosh: down for dark, up for light.
-import { useId, type MouseEvent } from 'react';
+import type { MouseEvent } from 'react';
 import { flushSync } from 'react-dom';
 import { copy } from '../copy';
 import { setTheme, useTheme, type Theme } from '../theme';
 import { play } from '../sound';
 
 type StartViewTransition = (update: () => void) => { finished: Promise<void> };
+
+/** Bumped per switch, so an older transition finishing never strips the class from a newer one. */
+let generation = 0;
 
 /**
  * Switches the theme, revealing it in a circle from (x, y). Falls back to an
@@ -33,8 +36,11 @@ export function switchTheme(next: Theme, origin?: { x: number; y: number }) {
   root.style.setProperty('--vt-y', `${y}px`);
   root.style.setProperty('--vt-r', `${r}px`);
   root.classList.add('theme-switching');
+  const mine = ++generation;
   const t = start(() => flushSync(() => setTheme(next)));
-  t.finished.finally(() => root.classList.remove('theme-switching'));
+  t.finished.finally(() => {
+    if (mine === generation) root.classList.remove('theme-switching');
+  });
 }
 
 /** Where a click happened, or the centre of the element for a keyboard press. */
@@ -45,19 +51,16 @@ export function originOf(e: MouseEvent<HTMLElement>): { x: number; y: number } {
 }
 
 export function ThemeIcon({ dark }: { dark: boolean }) {
-  const id = useId().replace(/:/g, '');
   return (
     <svg viewBox="0 0 24 24" className={`theme-icon${dark ? ' is-dark' : ''}`} aria-hidden focusable="false">
-      <mask id={`tm-${id}`}>
-        <rect width="24" height="24" fill="white" />
-        <circle className="ti-cut" cx="17" cy="7" r="6.5" fill="black" />
-      </mask>
-      <circle className="ti-core" cx="12" cy="12" r="8" mask={`url(#tm-${id})`} fill="currentColor" />
+      {/* Two shapes that trade places, rather than an animated mask (Safari won't repaint one). */}
+      <circle className="ti-core" cx="12" cy="12" r="4.4" fill="currentColor" />
+      <path className="ti-moon" d="M15.6 3.4a8.6 8.6 0 1 0 5 15.1A7 7 0 0 1 15.6 3.4z" fill="currentColor" />
       <g className="ti-rays" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
         {Array.from({ length: 8 }, (_, i) => {
           const a = (i * Math.PI) / 4;
           const [c, s] = [Math.cos(a), Math.sin(a)];
-          return <line key={i} x1={12 + c * 8.2} y1={12 + s * 8.2} x2={12 + c * 10.4} y2={12 + s * 10.4} />;
+          return <line key={i} x1={12 + c * 7} y1={12 + s * 7} x2={12 + c * 9.4} y2={12 + s * 9.4} />;
         })}
       </g>
       <g className="ti-stars" fill="currentColor">

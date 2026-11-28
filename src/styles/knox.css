@@ -712,12 +712,12 @@ input[type='range'] { accent-color: var(--text); }
    reveal of the new theme from wherever you clicked
    --------------------------------------------------------- */
 .theme-icon { width: 20px; height: 20px; overflow: visible; }
-.theme-icon .ti-core { transform-box: fill-box; transform-origin: center; transform: scale(0.52); transition: transform 560ms var(--ease-spring); }
-.theme-icon .ti-cut { transform: translate(10px, -10px); transition: transform 520ms var(--ease-out); }
+.theme-icon .ti-core { transform-box: view-box; transform-origin: 12px 12px; transition: transform 520ms var(--ease-spring), opacity 260ms; }
+.theme-icon .ti-moon { transform-box: view-box; transform-origin: 12px 12px; transform: rotate(-90deg) scale(0.3); opacity: 0; transition: transform 560ms var(--ease-spring), opacity 260ms; }
 .theme-icon .ti-rays { transform-box: view-box; transform-origin: 12px 12px; transition: transform 560ms var(--ease-spring), opacity 260ms var(--ease-out); }
 .theme-icon .ti-stars { opacity: 0; transform-box: view-box; transform-origin: 17px 17px; transform: scale(0); transition: transform 380ms var(--ease-spring), opacity 200ms; }
-.theme-icon.is-dark .ti-core { transform: scale(1); }
-.theme-icon.is-dark .ti-cut { transform: none; }
+.theme-icon.is-dark .ti-core { transform: scale(0.2); opacity: 0; }
+.theme-icon.is-dark .ti-moon { transform: none; opacity: 1; }
 .theme-icon.is-dark .ti-rays { transform: rotate(120deg) scale(0.2); opacity: 0; }
 .theme-icon.is-dark .ti-stars { opacity: 1; transform: scale(1); transition-delay: 220ms; }
 .theme-toggle:hover .theme-icon { transform: rotate(-14deg); }

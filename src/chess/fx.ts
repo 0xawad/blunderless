@@ -37,8 +37,8 @@ export function boardFx(wrap: HTMLElement | null, square: string | undefined, ki
   }
   wrap.appendChild(el);
   const done = () => el.remove();
-  el.addEventListener('animationend', (e) => e.target === el && done());
-  window.setTimeout(done, 1400);
+  // The ring on ::before ends before the shards and sparkles: let the longest run, then remove.
+  window.setTimeout(done, kind === 'mate' ? 1000 : 900);
   if (kind === 'mate') {
     wrap.classList.remove('fx-shake');
     void wrap.offsetWidth; // restart the animation if it is still on

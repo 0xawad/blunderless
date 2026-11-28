@@ -87,11 +87,16 @@ export function Home() {
     const today = new Date().toDateString();
     try {
       if (localStorage.getItem('confettiDay') === today) return;
-      localStorage.setItem('confettiDay', today);
     } catch {
       return;
     }
     const id = window.setTimeout(() => {
+      // Marked as seen only once it actually plays.
+      try {
+        localStorage.setItem('confettiDay', today);
+      } catch {
+        /* storage blocked: it may show again, which is fine */
+      }
       confetti();
       play('best');
     }, 500);
