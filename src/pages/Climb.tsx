@@ -6,7 +6,11 @@ import { copy } from '../copy';
 import { useCoach } from '../coach';
 import { useClimb } from '../components/ClimbMeter';
 import { KnoxSays, type KnoxMood } from '../components/Knox';
-import { ArrowRightIcon, CheckIcon, MountainIcon } from '../components/icons';
+import { CheckIcon } from '../components/icons';
+import type { RungStatus } from '../coach';
+
+/** Chess annotation marks for where you stand: !, ?!, ?? and an ellipsis for unknown. */
+const GLYPH: Record<RungStatus, string> = { solid: '!', working: '?!', todo: '??', unknown: '…' };
 
 export function Climb() {
   const coach = useCoach();
@@ -29,8 +33,8 @@ export function Climb() {
     <div className="climb">
       <header className="page-header">
         <div className="grow">
-          <p className="kicker"><MountainIcon /> {copy.climb.summary(climb.solid, climb.rungs.length)}</p>
           <h1>{copy.climb.title}</h1>
+          <p className="lead">{copy.climb.summary(climb.solid, climb.rungs.length)}</p>
         </div>
       </header>
       <KnoxSays mood={mood}>
@@ -53,7 +57,10 @@ export function Climb() {
               <div className="climb-body">
                 <div className="climb-head">
                   <h2>{text.title}</h2>
-                  <span className={`climb-status ${r.status}`}>{here ? copy.climb.youAreHere : copy.climb.status[r.status]}</span>
+                  <span className={`climb-status ${r.status}`}>
+                    <span className={`glyph ${r.status}`} aria-hidden>{GLYPH[r.status]}</span>
+                    {here ? copy.climb.youAreHere : copy.climb.status[r.status]}
+                  </span>
                 </div>
                 <p className="climb-why">{text.why}</p>
                 {r.score !== null && (
@@ -66,7 +73,6 @@ export function Climb() {
                 </ul>
                 <Link to={r.to} className={`btn small ${here ? 'primary' : 'ghost'}`}>
                   {copy.climb.go}
-                  <ArrowRightIcon />
                 </Link>
               </div>
             </li>

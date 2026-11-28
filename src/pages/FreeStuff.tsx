@@ -10,7 +10,7 @@ import { getSetting, setSetting } from '../srs/db';
 import { buildRun, FREE_MODES, loadFreeRows, readBests, RUN_SECONDS, type FreeBests, type FreeMode, type FreeTask, type PackRow } from '../train/free';
 import { KnoxSays, type KnoxMood } from '../components/Knox';
 import { Segmented } from '../components/ui';
-import { BoltIcon, FlameIcon } from '../components/icons';
+import { FlameIcon } from '../components/icons';
 import { confetti } from '../components/confetti';
 import { play } from '../sound';
 
@@ -280,7 +280,6 @@ export function FreeStuff() {
       <div className="fs">
         <header className="page-header">
           <div className="grow">
-            <p className="kicker"><BoltIcon /> {copy.nav.train}</p>
             <h1>{copy.free.title}</h1>
             <p className="lead">{copy.free.tagline}</p>
           </div>
@@ -298,7 +297,7 @@ export function FreeStuff() {
           <p className="muted small">{copy.free.rules}</p>
           <div className="fs-setup-foot">
             <div className="fs-best">
-              <span className="kicker">{copy.free.best}</span>
+              <span className="stat-label">{copy.free.best}</span>
               <strong className="num">{best || '—'}</strong>
             </div>
             <button type="button" className="btn primary lg" onClick={start} disabled={!rows?.length}>
@@ -318,7 +317,7 @@ export function FreeStuff() {
     <div className={`fs fs-run${phase === 'over' ? ' over' : ''}`}>
       <div className="fs-hud">
         <div className="fs-stat">
-          <span className="kicker">{copy.free.score}</span>
+          <span className="stat-label">{copy.free.score}</span>
           <strong className="num fs-score" key={pop}>{score}</strong>
           {pop > 0 && phase === 'running' && <span className="fs-plus" key={`p${pop}`} aria-hidden>+1</span>}
         </div>
@@ -327,7 +326,7 @@ export function FreeStuff() {
           <div className="fs-timebar" aria-hidden><span className={left <= 10 ? 'low' : ''} style={{ width: `${pct}%` }} /></div>
         </div>
         <div className={`fs-stat right${streak >= 5 ? ' hot' : ''}`}>
-          <span className="kicker">{copy.free.streak}</span>
+          <span className="stat-label">{copy.free.streak}</span>
           <strong className="num">{streak >= 5 && <FlameIcon aria-hidden />}{streak}</strong>
         </div>
       </div>
@@ -345,7 +344,7 @@ export function FreeStuff() {
         <div className="fs-side">
           {phase === 'over' ? (
             <div className="fs-over">
-              <p className="kicker">{copy.free.over}</p>
+              <p className="stat-label">{copy.free.over}</p>
               <p className="fs-big num">{score}</p>
               {newBest && <span className="chip on">{copy.free.newBest}</span>}
               <KnoxSays mood={score >= 15 ? 'impressed' : score >= 8 ? 'smug' : 'disappointed'}>{copy.free.result(score)}</KnoxSays>

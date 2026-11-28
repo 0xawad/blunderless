@@ -7,7 +7,7 @@ import { copy, pick } from '../copy';
 import { getSetting } from '../srs/db';
 import { repertoires } from '../repertoire';
 import { Callout, LineMeter, lineCounts, useCards } from '../components/ui';
-import { ArrowRightIcon, BoltIcon, BookIcon, CheckIcon, CrownIcon, FlameIcon, GamesIcon, MountainIcon, PlayIcon, PuzzleIcon, SwordsIcon, TargetIcon } from '../components/icons';
+import { BoltIcon, BookIcon, CheckIcon, CrownIcon, FlameIcon, GamesIcon, MountainIcon, PlayIcon, PuzzleIcon, SwordsIcon, TargetIcon } from '../components/icons';
 import { useFocus } from '../focus';
 import { backupDue, download, markBackedUp, snoozeBackup } from '../storage';
 import { exportBackup } from '../srs/backup';
@@ -121,7 +121,7 @@ export function Home() {
       <div className="today-main">
       <header className="today-head">
         <div className="today-hello">
-          <p className="kicker">{copy.today.hello(username)}</p>
+          <p className="today-name">{copy.today.hello(username)}</p>
           <span className={`streak-chip${streak ? ' on' : ''}`}>
             <FlameIcon />
             {copy.today.streak(streak)}
@@ -157,12 +157,10 @@ export function Home() {
           {next ? (
             <Link to={next.to} className="btn primary lg plan-go">
               {plan.doneCount > 0 ? copy.today.continue : copy.today.start}
-              <ArrowRightIcon />
             </Link>
           ) : plan.bonus ? (
             <Link to={plan.bonus.to} className="btn ghost lg plan-go">
               {plan.bonus.title}
-              <ArrowRightIcon />
             </Link>
           ) : null}
         </div>
@@ -193,7 +191,7 @@ export function Home() {
           <h2>{copy.today.quick}</h2>
         </div>
         <div className="quick-grid">
-          <Link to="/free" className="quick-tile volt">
+          <Link to="/free" className="quick-tile key">
             <BoltIcon />
             <strong>{copy.free.title}</strong>
             <span>{copy.train.freeSub}</span>
@@ -236,6 +234,7 @@ export function Home() {
             {weak.map((w) => (
               <li key={w.id} className="leak">
                 <div className="leak-head">
+                  <span className="glyph todo" aria-hidden>??</span>
                   <strong>{w.title}</strong>
                   <span className="leak-value num">{w.valueText}</span>
                 </div>
@@ -261,8 +260,8 @@ export function Home() {
               const c = lineCounts(r, cards);
               return (
                 <Link key={r.id} to={`/openings/${r.id}`} className="open-tile">
-                  <span className="kicker">{r.side === 'white' ? copy.rep.asWhite : copy.rep.asBlack}</span>
                   <strong>{r.title}</strong>
+                  <span className="muted small">{r.side === 'white' ? copy.rep.asWhite : copy.rep.asBlack}</span>
                   <LineMeter known={c.known} inProgress={c.learning + c.due} total={c.total} label={copy.today.focusProgress(c.known, c.total)} />
                   <span className="open-foot">
                     <span className="muted small">{copy.today.focusProgress(c.known, c.total)}</span>

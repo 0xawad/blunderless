@@ -192,7 +192,7 @@ function RailQueue() {
   );
 }
 
-/** The volt pill behind the active phone tab. It slides from tab to tab instead of jumping. */
+/** The pill behind the active phone tab. It slides from tab to tab instead of jumping. */
 function TabPill({ pathname }: { pathname: string }) {
   const ref = useRef<HTMLSpanElement>(null);
   useLayoutEffect(() => {

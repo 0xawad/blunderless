@@ -1,52 +1,63 @@
-# Blunderless design system: Knox
+# Blunderless design system: Felt and red pen
 
-**Elo up. Ego down.** The app is a coach with a personality, so the coach is the brand. Knox is a cocky knight in sunglasses; the interface around him is quiet so he can be loud.
+**Elo up. Ego down.** Knox is a coach marking your game sheet. The pages are a scoresheet: ink on chalky paper by day, chalk on tournament felt at night, ruled rather than boxed. Knox writes in the margin in red pen. Brass is for what you earned. The board is the one loud thing.
 
-Source of truth: `src/styles/tokens.css` (tokens) and `src/styles/knox.css` (the Knox layer, loaded after everything else). Older sheets (`legacy.css`, `base.css`, `shell.css`, `components.css`, `board.css`, `polish.css`, `system.css`) still carry structure for the board screens; `knox.css` restyles them. Components: `src/components/Knox.tsx` (avatar and speech bubble), `RoastPicker.tsx`, `InstallCard.tsx`, `ClimbMeter.tsx`, plus `ui.tsx` and `Stage.tsx`.
+Source of truth: `src/styles/tokens.css` (tokens) and `src/styles/knox.css` (the Felt layer, loaded last; it restyles the older structural sheets `legacy.css`, `base.css`, `shell.css`, `components.css`, `board.css`, `polish.css`, `system.css`). Components: `src/components/Knox.tsx`, `ThemeToggle.tsx`, `RoastPicker.tsx`, `InstallCard.tsx`, `ClimbMeter.tsx`, `confetti.ts`, `src/chess/fx.ts`.
 
-## Principles
+## Why this, and not the first version
 
-1. **Ink, paper, one volt.** Near-black `#0b0b0c` and warm paper `#f4f3ee`, and a single electric lime, volt `#d4ff3a`, for the one thing to press, the active tab, and Knox. If two things on a screen are volt, one of them is wrong. Move quality keeps its own small palette, and the board keeps its colours.
-2. **Flat.** Surfaces are solid with a 1px hairline. No glass, no gradients (the plan ring is the one exception), barely any shadow. Corners are generous: 16px controls and cards, 22-32px for big cards, pills for buttons.
-3. **Big, confident type.** Geist at 700-750 with tight tracking (-0.045em) for titles; the Today greeting is hero-sized. Labels are Geist Mono, uppercase, letter-spaced: they read like the coach's clipboard.
-4. **Knox talks, the UI doesn't.** Instructions, verdicts and jokes come from Knox in a speech bubble (`KnoxSays`). Buttons and headings stay plain and literal.
-5. **Insight first, joke second.** Every Knox line carries a real fact from the player's numbers; the roast is the delivery. The roast level changes the delivery only.
+The first redesign (near-black with an acid-lime accent, uppercase mono eyebrows, a wall of rounded cards) was audited against the frontend-design skill and matched its list of generated-design defaults almost point for point. This version takes every choice from chess itself: baize tables, scoresheets, annotation marks, red and green arrows, brass trophies, the tournament clock.
 
-## Tokens
+## Palette
 
-| Token | Light | Dark | Use |
-|---|---|---|---|
-| `--bg` | `#f4f3ee` | `#0b0b0c` | Page |
-| `--surface` / `-2` / `-3` | white / `#f1f0eb` / `#e6e5df` | `#151517` / `#1c1c1f` / `#27272b` | Cards, wells, tracks |
-| `--text` | `#0e0e10` | `#f5f5f2` | Text; also the inverted "big bubble" and phone tab bar |
-| `--volt` | `#d4ff3a` | same | Primary buttons, active nav, Knox |
-| `--volt-ink` | `#0b0b0c` | same | Anything on volt |
-| `--volt-fill` | `#b9ea12` | volt | Bars, rings, meters (volt deepened to read on paper) |
-| `--volt-text` | `#4d6a00` | volt | Volt as text |
+| Name | Hex | Role |
+|---|---|---|
+| Felt | `#142a20` | Dark ground; the board's tray; slabs that matter (Free Stuff, the Climb card) |
+| Chalk | `#edf0e9` | Light ground: cool scoresheet paper, not warm cream |
+| Ink | `#16201a` | Text and primary actions in light mode (felt, darkened) |
+| Baize | `#5e7f55` / board tiles `#7e9a6f` | The board's dark tiles |
+| Red pen | `#e5432f` | Knox only: his disc, his margin notes, `??`, due counts, focus rings |
+| Brass | `#d2a33a` | Earned: streaks, bests, solid habits, `!`, the last move on the board |
 
-`--tint` and `--brand` alias volt, so older components follow. The page background hexes are repeated in `src/theme.ts`, `public/theme-init.js` and `index.html`; `src/theme.test.ts` keeps them in step. The web manifest uses the dark colour for the installed app's splash.
+Primary actions are ink (chalk at night), never the pen: red means Knox has something to say, not "press me".
+
+## Type
+
+One family, **Archivo** (variable, `wght` and `wdth`), with the width axis as the voice:
+
+- Headlines and big numbers: `font-stretch: 64%`, weight 820-900, tight line height. A scoreboard, not a blog.
+- Labels, buttons, small headings: `80%`, weight 600-750.
+- Reading text: normal width, weight 400-560.
+- Mono (Geist Mono) only for move notation, where columns must line up.
+
+Scale (major third): 12 / 14 / 16 / 20 / 25 / 31 / 39 / 49 / 61 / 76. Labels are sentence case. No uppercase eyebrows, no letter-spaced mono labels, no "A · B · C" meta strings, no arrows appended to buttons.
+
+## Structure
+
+- **Rules over boxes.** Plans, lists, stats and links are ruled rows (a 3px ink rule opens a major section, 1px hairlines between rows). Cards are kept for things you pick (roast level, install) and slabs for the one thing per page that matters.
+- **Annotation marks as labels** (`.glyph`): `!` solid (brass), `?!` getting there, `??` leaking (red pen), `…` unknown. The day's plan is numbered because it is a sequence; a done step becomes `!`.
+- **Radius hierarchy**: 6 / 10 / 14 / 20 / 28px by size and importance, pills for buttons. Not one radius for everything.
+
+## The board
+
+Tiles in a felt tray (`knox.css`, "THE BOARD"):
+
+- Every square is a rounded tile (an SVG mask over the checker), lit from above with a soft gradient; the tray colour shows in the seams and in a 5px frame around the board.
+- Squares are shaped like their tiles, so highlights are too: the last move is a brass tile, a picked-up piece's square gets a chalk ring, legal moves are felt dots, a king in check gets a pulsing red-pen ring.
+- Pieces sit on the tiles with a small shadow and lift when dragged.
+- Effects (`src/chess/fx.ts`) only for a real move forward: red-pen shards on a capture, a ring on check, a shockwave and shake on mate, brass sparkles on promotion.
+- Boards: Felt (default), Chalk, Walnut, Ocean, Rosewood, Club green. Each defines light tile, dark tile and tray (`--board-gap`). Free Stuff's tap board uses the same tiles.
 
 ## Knox
 
-- **Avatar** (`KnoxAvatar`): one knight-head path in a 64×64 box on a volt disc, with shades. Four moods: `smug` (shades on, smirk), `impressed` (shades pushed up, eye showing), `disappointed` (shades down the nose, flat mouth), `shocked` (shades knocked sideways, wide eye). The favicon and app icons are the smug face.
-- **Speech** (`KnoxSays`): `sm` for drill feedback, `md` for page intros and recommendations, `lg` (inverted, hero type) for the daily headline. The bubble's top-left corner is tight, pointing at Knox.
-- **Feedback lines** (`.feedback`, `.verdict`, `.rv-coach`) get Knox's face from CSS: three data-URI images in `knox.css`, picked by tone (good: impressed, bad: disappointed, otherwise smug). Data URIs cannot read CSS variables, so their colours are fixed.
+- Avatar: a red disc, an ink knight, chalk shades. Moods move the features (`smug`, `impressed`, `disappointed`, `shocked`), so mood changes animate.
+- Speech: a margin note with a red-pen rule, not a chat bubble. `sm` for live feedback, `md` for page intros, `lg` for the daily headline.
+- Feedback lines, live move grades and the review narration carry his face as generated data images (colours fixed; regenerate if the palette changes).
+
+## Motion
+
+One orchestrated entrance: Knox arriving on the welcome screen. Everything else answers the player: the theme reveal from the click, the sliding tab pill, board effects, Free Stuff's juice, confetti for a new best, a win or a finished plan. No entrance animations on page sections. Reduced motion turns all of it off.
 
 ## Voice
 
-All copy is in `src/copy.ts`, built per roast level by `build(level)`. `r(gentle, cheeky, savage)` picks a line. `copy` is a live ES binding rebuilt when the level changes, and `App.tsx` keys the shell on the level so every screen re-renders. Modules that alias part of it at the top level use `live(() => copy.x)` so the alias follows too; the coach's memoised profile is reset on a level change.
-
-- **Gentle:** encouraging, never sarcastic.
-- **Cheeky (default):** smug and fond. Takes credit for your good moves.
-- **Savage:** blunt about the moves, never the person; mild words at most.
-- No exclamation marks or em dashes in plan text (a test checks); keep sentences short.
-
-## Shell
-
-- **Desktop:** a 248px rail (84px icon rail under 1180px): Knox, the wordmark and the motto; Today; Train (the group label links to the Train hub): Free Stuff, Puzzles, Openings, Endgames; Play and review: Play, Games; You: Climb, Report, Settings. Active item is a volt pill.
-- **Phones (≤760px):** a translucent top bar with Knox and the sound and theme toggles, and a floating tab bar in inverted ink with five tabs: Today, Train, Play, Games, You. The active tab is volt. Training and review boards hide the tab bar (focus mode).
-- Safe areas are respected for the installed app (`viewport-fit=cover`).
-
-## Accessibility
-
-44px touch targets on phones, visible focus rings in ink, `prefers-reduced-motion` stops Knox's bob and the entrance animations, `prefers-contrast: more` strengthens hairlines. Knox is decorative (`aria-hidden`); what he says is text, and live feedback uses `role="status"`. The Free Stuff board is a grid of labelled buttons, with N as the keyboard shortcut for "nothing is free".
+All copy in `src/copy.ts`, per roast level (`r(gentle, cheeky, savage)`); see the README.

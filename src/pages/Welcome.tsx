@@ -6,7 +6,7 @@ import { setSetting } from '../srs/db';
 import { AccountForm } from '../components/AccountForm';
 import { KnoxAvatar, KnoxSays } from '../components/Knox';
 import { RoastPicker } from '../components/RoastPicker';
-import { ArrowLeftIcon, ArrowRightIcon, CheckIcon } from '../components/icons';
+import { ArrowLeftIcon, CheckIcon } from '../components/icons';
 
 export function Welcome() {
   const navigate = useNavigate();
@@ -31,7 +31,6 @@ export function Welcome() {
         <div className="wl-pane" key="1">
           <div className="wl-hero">
             <KnoxAvatar size={112} className="wl-knox" />
-            <p className="kicker">{copy.welcome.eyebrow}</p>
             <h1>{copy.welcome.title}</h1>
           </div>
           <KnoxSays>{copy.welcome.body}</KnoxSays>
@@ -50,7 +49,6 @@ export function Welcome() {
           </section>
           <button type="button" className="btn primary lg block" onClick={() => setStep(2)}>
             {copy.welcome.next}
-            <ArrowRightIcon />
           </button>
         </div>
       ) : (

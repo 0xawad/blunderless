@@ -46,7 +46,7 @@ The idea: below about 1500, games are not decided by theory. They are lost to ha
 
   Finished games go straight to review.
 - **The report** (`/stats`). Lines known, training streak, puzzle accuracy, blunders per game, accuracy overall and by phase, clock trouble, and the mistake you keep making.
-- **Feel.** Ten piece sets (Staunty default; see `public/pieces/LICENSES.md`), five board colour schemes, a resizable board, light/dark app theme, a promotion picker, premoves, result cards on the board, adjustable piece animation, and synthesized sound effects (move, capture, check, castle, promote, right/wrong, win/lose), all generated with Web Audio so nothing is downloaded.
+- **Feel.** Ten piece sets (Staunty default; see `public/pieces/LICENSES.md`), six tiled boards (rounded tiles set in a felt tray; Felt is the default), a resizable board, light/dark app theme, a promotion picker, premoves, result cards on the board, adjustable piece animation, and two synthesized sound sets (Studio and Wood), all generated with Web Audio so nothing is downloaded.
 - **Offline.** It's an installable PWA with PNG and maskable icons, app shortcuts (Today, Free Stuff, Play) and iOS home-screen support. `src/sw.js` is emitted at build time with a per-build cache name, so each deploy drops the old cache. It caches the shell, assets, engine, puzzle packs, piece sets and the openings table, keeps the previous build's cache so an open tab keeps working through a deploy, and reloads if a chunk from an old build is gone.
 - **Your data.** The app asks the browser for persistent storage so it isn't evicted, and Home reminds you to save a backup file every couple of weeks once you have real progress.
 

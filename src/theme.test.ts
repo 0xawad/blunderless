@@ -46,8 +46,8 @@ function browser({ osDark = false, saved }: { osDark?: boolean; saved?: string }
   };
 }
 
-const LIGHT = '#f4f3ee';
-const DARK = '#0b0b0c';
+const LIGHT = '#edf0e9';
+const DARK = '#142a20';
 
 /** A fresh copy of the module, as a page load would get. */
 async function load() {

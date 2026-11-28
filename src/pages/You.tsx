@@ -28,7 +28,6 @@ export function You() {
       <header className="you-head">
         <div className="you-avatar" aria-hidden>{name ? name.slice(0, 1).toUpperCase() : <UserIcon />}</div>
         <div>
-          <p className="kicker">{copy.nav.you}</p>
           <h1>{name ?? copy.today.hello(null)}</h1>
           <p className="muted">
             {[names?.chesscom && `Chess.com · ${names.chesscom}`, names?.lichess && `Lichess · ${names.lichess}`].filter(Boolean).join('   ') || copy.today.account.none}
@@ -38,26 +37,26 @@ export function You() {
 
       <div className="you-stats">
         <div className="you-stat">
-          <span className="kicker">{copy.progress.streak}</span>
+          <span className="stat-label">{copy.progress.streak}</span>
           <strong className="num">{streak}</strong>
         </div>
         <div className="you-stat">
-          <span className="kicker">{copy.puzzles.title}</span>
+          <span className="stat-label">{copy.puzzles.title}</span>
           <strong className="num">{counts.puzzleRating}</strong>
         </div>
         <div className="you-stat">
-          <span className="kicker">{copy.progress.lines}</span>
+          <span className="stat-label">{copy.progress.lines}</span>
           <strong className="num">{counts.linesKnown}<small>/{counts.linesTotal}</small></strong>
         </div>
         <div className="you-stat">
-          <span className="kicker">{copy.free.title}</span>
+          <span className="stat-label">{copy.free.title}</span>
           <strong className="num">{names?.freeBest ?? 0}</strong>
         </div>
       </div>
 
       <Link to="/climb" className="you-climb">
         <div className="you-climb-text">
-          <span className="kicker">{copy.climb.title}</span>
+          <span className="stat-label">{copy.climb.title}</span>
           <strong>{current ? `${copy.climb.youAreHere}: ${copy.climb.rungs[current.id].title}` : climb ? copy.climb.summary(climb.solid, climb.rungs.length) : copy.train.climbSub}</strong>
         </div>
         {climb && <ClimbMeter climb={climb} />}
@@ -95,7 +94,7 @@ export function You() {
           <GearIcon />
           <span>
             <strong>{copy.you.settings}</strong>
-            <span className="muted small">{copy.settings.accounts} · {copy.settings.boardTitle} · {copy.settings.data}</span>
+            <span className="muted small">{copy.you.settingsSub}</span>
           </span>
           <ArrowRightIcon className="chev" />
         </Link>

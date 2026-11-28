@@ -6,7 +6,7 @@ import { getSetting } from '../srs/db';
 import { readBests, topBest } from '../train/free';
 import { useCoach } from '../coach';
 import { KnoxSays } from '../components/Knox';
-import { ArrowRightIcon, BoltIcon, BookIcon, CrownIcon, DumbbellIcon, MountainIcon, PuzzleIcon } from '../components/icons';
+import { BoltIcon, BookIcon, CrownIcon, MountainIcon, PuzzleIcon } from '../components/icons';
 import { ClimbMeter, useClimb } from '../components/ClimbMeter';
 
 export function Train() {
@@ -25,7 +25,6 @@ export function Train() {
     <div className="train">
       <header className="page-header">
         <div className="grow">
-          <p className="kicker"><DumbbellIcon /> {copy.nav.train}</p>
           <h1>{copy.train.title}</h1>
           <p className="lead">{copy.train.lead}</p>
         </div>
@@ -35,7 +34,6 @@ export function Train() {
         action={
           <Link to={pickTo} className="btn primary">
             {pickTitle}
-            <ArrowRightIcon />
           </Link>
         }
       >
@@ -51,7 +49,7 @@ export function Train() {
           </span>
           {best > 0 && (
             <span className="train-stat">
-              <span className="kicker">{copy.free.best}</span>
+              <span className="stat-label">{copy.free.best}</span>
               <b className="num">{best}</b>
             </span>
           )}

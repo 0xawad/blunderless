@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 
-export type BoardTheme = 'knox' | 'concrete' | 'slate' | 'walnut' | 'forest' | 'ocean' | 'rose';
+export type BoardTheme = 'felt' | 'chalk' | 'walnut' | 'ocean' | 'rose' | 'forest';
 /** Studio: Knox's own soft, punchy set. Wood: the classic knock of a piece on a board. */
 export type SoundSet = 'studio' | 'wood';
 export const SOUND_SETS: readonly SoundSet[] = ['studio', 'wood'];
@@ -33,14 +33,14 @@ export interface Prefs {
   soundSet: SoundSet;
 }
 
-export const BOARD_THEMES: { id: BoardTheme; label: string; light: string; dark: string }[] = [
-  { id: 'knox', label: 'Knox', light: '#e8e7dc', dark: '#7d8a67' },
-  { id: 'concrete', label: 'Concrete', light: '#e4e3de', dark: '#9d9c95' },
-  { id: 'forest', label: 'Green', light: '#ebecd0', dark: '#739552' },
-  { id: 'walnut', label: 'Brown', light: '#f0d9b5', dark: '#b58863' },
-  { id: 'slate', label: 'Stone', light: '#ebe6db', dark: '#a0978a' },
-  { id: 'ocean', label: 'Ocean', light: '#dee3e6', dark: '#8ca2ad' },
-  { id: 'rose', label: 'Rosewood', light: '#f3e5e0', dark: '#b07a74' },
+/** Every board is tiles in a tray: `gap` is the tray showing between them. Colours repeat tokens.css. */
+export const BOARD_THEMES: { id: BoardTheme; label: string; light: string; dark: string; gap: string }[] = [
+  { id: 'felt', label: 'Felt', light: '#e4e8dc', dark: '#7e9a6f', gap: '#1a3326' },
+  { id: 'chalk', label: 'Chalk', light: '#ebece7', dark: '#a6aaa1', gap: '#2c302b' },
+  { id: 'walnut', label: 'Walnut', light: '#ecd7b4', dark: '#b3875e', gap: '#3a2618' },
+  { id: 'ocean', label: 'Ocean', light: '#dfe6ea', dark: '#829fb2', gap: '#1d2d39' },
+  { id: 'rose', label: 'Rosewood', light: '#f1e2dc', dark: '#b27f78', gap: '#3a2321' },
+  { id: 'forest', label: 'Club green', light: '#ebecd0', dark: '#739552', gap: '#2e3d22' },
 ];
 
 export const PIECE_SETS: { id: PieceSet; label: string }[] = [
@@ -60,7 +60,7 @@ const KEY = 'prefs';
 // public/theme-init.js repeats the board, piece-set and scale rules to apply
 // them before first paint: change them together (src/prefs.test.ts checks).
 const DEFAULTS: Prefs = {
-  boardTheme: 'knox',
+  boardTheme: 'felt',
   pieces: 'staunty',
   sound: true,
   volume: 0.7,

@@ -1,8 +1,8 @@
 // Confetti for the big moments: a new best, a won game, the day's plan done.
-// One fixed canvas for the burst, removed when the last piece lands. Volt, ink
-// and paper, with the odd tiny knight. Nothing happens under reduced motion.
+// One fixed canvas for the burst, removed when the last piece lands. Red pen,
+// brass, chalk and felt, with the odd tiny knight. Nothing happens under reduced motion.
 
-const COLORS = ['#d4ff3a', '#0b0b0c', '#f4f3ee', '#b9ea12', '#ffffff'];
+const COLORS = ['#e5432f', '#d2a33a', '#edf0e9', '#142a20', '#7e9a6f'];
 
 interface Bit {
   x: number;
