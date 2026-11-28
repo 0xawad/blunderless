@@ -278,7 +278,7 @@ function PlayGame({
   const [asking, setAsking] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [log, setLog] = useState<Logged[]>((resume?.log as Logged[] | undefined) ?? []);
-  const [verdict, setVerdict] = useState<{ v: Verdict; san: string; better?: string } | null>(null);
+  const [verdict, setVerdict] = useState<{ v: Verdict; san: string; better?: string; quip?: string } | null>(null);
   const [view, setView] = useState<number | null>(null); // ply being looked at; null = live
   const [flipped, setFlipped] = useState(false);
   const [confirmResign, setConfirmResign] = useState(false);
@@ -556,7 +556,8 @@ function PlayGame({
         const v: Verdict =
           uci === before.best ? 'best' : drop < 5 ? 'good' : drop < 12 ? 'inaccuracy' : drop < 25 ? 'mistake' : 'blunder';
         const better = v === 'best' || v === 'good' ? undefined : uciToSan(before.fen, before.best);
-        setVerdict({ v, san: m.san, better });
+        const quips = copy.review.knoxOn[v];
+        setVerdict({ v, san: m.san, better, quip: quips ? pick(quips) : undefined });
         setLog((l) => l.map((x) => (x === entry ? { ...x, verdict: v, better } : x)));
         if (v === 'blunder') sfx('wrong');
       } catch {
@@ -910,8 +911,11 @@ function PlayGame({
         {drawReply && !result && <p className="muted small" role="status">{drawReply}</p>}
         {verdict && !result && !w && !viewing && (
           <div className={`verdict ${verdict.v}`} role="status">
-            <strong>{verdict.san}{VERDICT_MARK[verdict.v]}</strong> {copy.play.verdicts[verdict.v]}
-            {verdict.better ? ` · ${copy.play.betterWas(verdict.better)}` : ''}
+            <span className="verdict-main">
+              <strong>{verdict.san}{VERDICT_MARK[verdict.v]}</strong> {copy.play.verdicts[verdict.v]}
+              {verdict.better ? ` · ${copy.play.betterWas(verdict.better)}` : ''}
+            </span>
+            {verdict.quip && <span className="verdict-quip">{verdict.quip}</span>}
           </div>
         )}
 

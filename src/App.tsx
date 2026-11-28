@@ -279,7 +279,7 @@ function Shell() {
                 <p className="rail-group">{copy.nav.groupPlay}</p>
                 <Item entry={playE} pathname={pathname} />
                 <Item entry={games} pathname={pathname} />
-                <p className="rail-group">{copy.nav.you}</p>
+                <NavLink to="/you" end className={({ isActive }) => `rail-group link${isActive ? ' active' : ''}`}>{copy.nav.you}</NavLink>
                 <Item entry={climb} pathname={pathname} />
                 <Item entry={report} pathname={pathname} />
                 <Item entry={settings} pathname={pathname} />

@@ -1,12 +1,23 @@
 # ♞ blunderless
 
-Fewer blunders. Better openings. Some light roasting.
+**Elo up. Ego down.**
 
-A local-first chess trainer for improving club players. It runs entirely in the browser: no accounts, no backend.
+A local-first chess trainer for players on the way to 1500, coached by **Knox**: a cocky, unserious knight in sunglasses who is, unfortunately, usually right. It runs entirely in the browser: no accounts, no backend.
+
+The idea: below about 1500, games are not decided by theory. They are lost to hanging pieces, missed forks and the clock. Knox reads your games, finds those leaks, and drills them out of you in about fifteen minutes a day.
+
+## Knox
+
+- **One voice, three roast levels.** Gentle, Cheeky (default) or Savage, picked on the welcome screen and changeable on You or Settings. The advice is identical at every level; only the delivery changes. Every word lives in `src/copy.ts`, built per level with `r(gentle, cheeky, savage)`, and the app re-renders in the new voice the moment you switch.
+- **Everywhere it matters.** Knox delivers the daily headline on Today, recommends what to train next, grades your moves live in Play, narrates the game review, and reacts to every drill and puzzle answer (`src/components/Knox.tsx`; his face on feedback lines comes from `src/styles/knox.css`).
 
 ## What it does
 
-- **Today's plan.** Five small daily targets on the home page (due lines, one spar of a focus opening, puzzles, review your last game, one endgame) with a streak. Consistency is what moves rating.
+- **Today.** Knox's take on your day, an ordered plan of up to five small targets (due lines, one spar of a focus opening, puzzles, review your last game, one endgame), quick hits, what your games say, and a streak. Consistency is what moves rating.
+- **Free Stuff** (`/free`). The blunder-check drill: sixty seconds of real positions where you tap every piece that can be won for free, theirs (Loot) or yours (Blunder check), or say nothing is. A piece counts when it can be legally captured and is undefended or attacked by something cheaper (`src/train/free.ts`). Positions come from the bundled Lichess puzzle packs, about a third of them with nothing free.
+- **The Climb** (`/climb`). Seven habits between you and 1500, in the order they win games: stop hanging pieces, take free stuff, forks/pins/skewers, mate patterns, two openings known cold, finishing won games, using your clock. Each is scored from what the app already measures (your weakness profile, puzzle solve rates by theme, Free Stuff, repertoire, endgames) and the first one that is not solid is where you are (`src/coach/climb.ts`).
+- **Train** (`/train`). Every drill in one place, with Knox's pick on top.
+- **You** (`/you`). Your numbers, your climb, the roast level, and **Install the app**: the browser's own install prompt where there is one, Share → Add to Home Screen instructions on iPhone and iPad.
 - **Openings.** A small repertoire with the plans explained (130 lines, arrows and highlights on the key moves, a "what now" plan at the end of every chapter). Pick **focus** openings (Italian and Caro-Kann by default); they lead the Openings page, Home and the daily plan.
   - **Explore:** the whole repertoire as one move tree. Every position shows your move, the replies you need to know, and why. Play moves on the board or click through.
   - **Spar:** play the opening from memory like a game. The app picks the opponent's replies, leaning toward lines that are due, new or weak; finishing a line updates its drill schedule.
@@ -34,12 +45,12 @@ A local-first chess trainer for improving club players. It runs entirely in the 
   - **Checks/Captures/Threats** makes you tick all three before every move.
 
   Finished games go straight to review.
-- **Stats.** Lines known, training streak, puzzle accuracy, blunders per game, accuracy overall and by phase, clock trouble, and the mistake you keep making.
+- **The report** (`/stats`). Lines known, training streak, puzzle accuracy, blunders per game, accuracy overall and by phase, clock trouble, and the mistake you keep making.
 - **Feel.** Ten piece sets (Staunty default; see `public/pieces/LICENSES.md`), five board colour schemes, a resizable board, light/dark app theme, a promotion picker, premoves, result cards on the board, adjustable piece animation, and synthesized sound effects (move, capture, check, castle, promote, right/wrong, win/lose), all generated with Web Audio so nothing is downloaded.
-- **Offline.** It's an installable PWA. `src/sw.js` is emitted at build time with a per-build cache name, so each deploy drops the old cache. It caches the shell, assets, engine, puzzle packs, piece sets and the openings table, keeps the previous build's cache so an open tab keeps working through a deploy, and reloads if a chunk from an old build is gone.
+- **Offline.** It's an installable PWA with PNG and maskable icons, app shortcuts (Today, Free Stuff, Play) and iOS home-screen support. `src/sw.js` is emitted at build time with a per-build cache name, so each deploy drops the old cache. It caches the shell, assets, engine, puzzle packs, piece sets and the openings table, keeps the previous build's cache so an open tab keeps working through a deploy, and reloads if a chunk from an old build is gone.
 - **Your data.** The app asks the browser for persistent storage so it isn't evicted, and Home reminds you to save a backup file every couple of weeks once you have real progress.
 
-All jokes live in `src/copy.ts`.
+Everything Knox says lives in `src/copy.ts`.
 
 ## Repertoire
 

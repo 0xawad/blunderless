@@ -693,3 +693,19 @@ input[type='range'] { accent-color: var(--text); }
 @media (max-width: 1180px) {
   .rail-group.link { pointer-events: none; }
 }
+
+/* Knox grading your move live in Play */
+.verdict { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; border-radius: 6px 16px 16px 16px; padding: 8px 12px 8px 8px; font-weight: 560; }
+.verdict::before { content: ''; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--knox-smug) center / contain no-repeat; }
+.verdict.best::before, .verdict.good::before { background-image: var(--knox-impressed); }
+.verdict.mistake::before, .verdict.blunder::before { background-image: var(--knox-disappointed); }
+.verdict-main { flex: 1 1 auto; }
+.verdict-quip { flex-basis: 100%; padding-left: 36px; margin-top: -4px; font-size: var(--fs-xs); font-style: italic; color: var(--text-2); }
+
+/* Knox narrating the game review: the coach panel is his speech bubble */
+.rv-coach { position: relative; padding: 14px 16px 14px 60px; border-radius: 6px 20px 20px 20px; background: var(--surface-2); box-shadow: none; }
+.rv-coach::before { content: ''; position: absolute; left: 14px; top: 12px; width: 34px; height: 34px; border-radius: 50%; background: var(--knox-smug) center / contain no-repeat; }
+.rv-coach.best::before, .rv-coach.great::before, .rv-coach.brilliant::before, .rv-coach.good::before { background-image: var(--knox-impressed); }
+.rv-coach.mistake::before, .rv-coach.blunder::before, .rv-coach.missed-win::before, .rv-coach.inaccuracy::before { background-image: var(--knox-disappointed); }
+.rv-coach.start { box-shadow: none; background: color-mix(in srgb, var(--volt) 14%, var(--surface)); }
+.rv-coach p.muted.small:not(.num) { font-style: italic; }

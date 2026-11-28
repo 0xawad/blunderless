@@ -83,16 +83,6 @@ export const BoltIcon = (p: SVGProps<SVGSVGElement>) => (
 export const ClockIcon = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base(p)}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
 );
-/** The brand mark: a 2x2 corner of a board with one square lit. */
-export const BrandMark = (p: SVGProps<SVGSVGElement>) => (
-  <svg viewBox="0 0 32 32" aria-hidden {...p}>
-    <rect width="32" height="32" rx="8" fill="var(--text)" />
-    <rect x="7" y="7" width="8.5" height="8.5" rx="1.5" fill="var(--bg)" opacity="0.92" />
-    <rect x="16.5" y="16.5" width="8.5" height="8.5" rx="1.5" fill="var(--bg)" opacity="0.92" />
-    <rect x="16.5" y="7" width="8.5" height="8.5" rx="1.5" fill="var(--tint)" />
-    <rect x="7" y="16.5" width="8.5" height="8.5" rx="1.5" fill="var(--bg)" opacity="0.28" />
-  </svg>
-);
 export const StepFirstIcon = (p: SVGProps<SVGSVGElement>) => (
   <svg {...base(p)}><path d="M6 5v14" /><path d="m18 6-8 6 8 6z" /></svg>
 );

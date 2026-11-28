@@ -15,7 +15,7 @@ import { QueueStatus } from '../components/QueueStatus';
 import { useSavedGame } from '../play/saved';
 import { exampleUrl, useCoach, type PlanKind } from '../coach';
 import { KnoxSays, type KnoxMood } from '../components/Knox';
-import { ClimbMeter, useClimb } from './Climb';
+import { ClimbMeter, useClimb } from '../components/ClimbMeter';
 
 const STEP_ICON: Record<PlanKind, ReactNode> = {
   drill: <BookIcon />,

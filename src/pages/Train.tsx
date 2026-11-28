@@ -6,7 +6,7 @@ import { getSetting } from '../srs/db';
 import { useCoach } from '../coach';
 import { KnoxSays } from '../components/Knox';
 import { ArrowRightIcon, BoltIcon, BookIcon, CrownIcon, DumbbellIcon, MountainIcon, PuzzleIcon } from '../components/icons';
-import { ClimbMeter, useClimb } from './Climb';
+import { ClimbMeter, useClimb } from '../components/ClimbMeter';
 
 export function Train() {
   const coach = useCoach();

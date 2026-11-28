@@ -8,7 +8,7 @@ import { KnoxAvatar, KnoxSays } from '../components/Knox';
 import { RoastPicker } from '../components/RoastPicker';
 import { InstallCard } from '../components/InstallCard';
 import { ArrowRightIcon, GearIcon, TrendIcon, UserIcon } from '../components/icons';
-import { ClimbMeter, useClimb } from './Climb';
+import { ClimbMeter, useClimb } from '../components/ClimbMeter';
 
 export function You() {
   const coach = useCoach();

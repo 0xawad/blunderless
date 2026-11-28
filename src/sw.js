@@ -10,7 +10,7 @@
 //                   build's chunks by hash, and the host only serves the
 //                   newest deployment. (main.tsx reloads the page if a chunk
 //                   import still fails.)
-//   Unhashed files  The openings table, puzzle packs, piece sets, the engine
+//   Unhashed files  The openings table, puzzle packs, piece sets, app icons, the engine
 //                   and the first-paint script keep their names across
 //                   deploys. Stale-while-revalidate against this build's
 //                   cache: answer from it, refresh it in the background. A
@@ -24,7 +24,7 @@
 const CACHE = 'blunderless-__BUILD__';
 const SHELL = ['/', '/theme-init.js', '/favicon.svg', '/manifest.webmanifest', '/openings.json'];
 const HASHED = /^\/assets\//;
-const UNHASHED = /^\/(?:engine|puzzles|pieces)\/|^\/(?:openings\.json|theme-init\.js|favicon\.svg|manifest\.webmanifest)$/;
+const UNHASHED = /^\/(?:engine|puzzles|pieces|icons)\/|^\/(?:openings\.json|theme-init\.js|favicon\.svg|manifest\.webmanifest)$/;
 
 /** Only complete same-origin responses are worth keeping (not errors, not partial content). */
 const cacheable = (res) => res.status === 200 && res.type === 'basic';
