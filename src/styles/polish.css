@@ -1,7 +1,8 @@
 /* =========================================================
-   Screens that still use older markup, brought in line with
-   the design system: flat sections under hairlines instead of
-   boxed cards. Delete a block here when its page is rebuilt.
+   Layout fixes for screens built on older markup (endgames
+   list, opening rows, play setup, review on phones): flat
+   sections under hairlines instead of boxed cards. Loaded
+   after board.css; knox.css still has the last word.
    ========================================================= */
 
 /* ---- endgames list ---- */

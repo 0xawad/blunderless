@@ -1,9 +1,8 @@
 /* =========================================================
-   System layer, loaded last. Applies the review in
-   DESIGN_SYSTEM.md ("Review against Apple's guidelines"):
-   one type family, the board's colour as the tint for actions
-   and selection, platform-sized touch targets, and answers for
-   increased contrast and reduced transparency.
+   Platform layer: type hierarchy, the action tint, 44px touch
+   targets on phones, and answers for increased contrast,
+   reduced transparency and touch dragging. Loaded just before
+   knox.css, which restyles most of it in the current look.
    ========================================================= */
 
 /* ---- type: one family; weight and size carry the hierarchy ---- */

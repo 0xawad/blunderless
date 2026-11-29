@@ -87,7 +87,6 @@ function write(v: SavedGame | null) {
   listeners.forEach((l) => l());
 }
 
-export const getSavedGame = read;
 export const saveGame = (g: SavedGame) => write(g);
 export const clearSavedGame = () => write(null);
 

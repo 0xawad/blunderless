@@ -35,18 +35,6 @@ export function StagePanel({ head, foot, children, label }: { head?: ReactNode; 
   );
 }
 
-/** Formats a white-POV centipawn score the way players read it: +1.3, -0.4, M3. */
-export function formatEval(cp: number | undefined): string {
-  if (cp === undefined) return '';
-  // Mates are folded in as 10000 - 10 * moves (see scoreToCp in engine.ts).
-  if (Math.abs(cp) >= 9000) {
-    const n = Math.max(1, Math.round((10000 - Math.abs(cp)) / 10));
-    return `${cp < 0 ? '-' : ''}M${n}`;
-  }
-  const v = cp / 100;
-  return `${v > 0 ? '+' : ''}${v.toFixed(Math.abs(v) >= 10 ? 0 : 1)}`;
-}
-
 /**
  * Vertical evaluation bar. `whitePct` is White's winning chances (0-100);
  * `orientation` is the side at the bottom of the board.

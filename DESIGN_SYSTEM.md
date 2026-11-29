@@ -2,7 +2,21 @@
 
 **Elo up. Ego down.** The app is a coach with a personality, so the coach is the brand. Knox is a cocky knight in sunglasses; the interface around him is quiet so he can be loud.
 
-Source of truth: `src/styles/tokens.css` (tokens) and `src/styles/knox.css` (the Knox layer, loaded after everything else). Older sheets (`legacy.css`, `base.css`, `shell.css`, `components.css`, `board.css`, `polish.css`, `system.css`) still carry structure for the board screens; `knox.css` restyles them. Components: `src/components/Knox.tsx` (avatar and speech bubble), `RoastPicker.tsx`, `InstallCard.tsx`, `ClimbMeter.tsx`, plus `ui.tsx` and `Stage.tsx`.
+Source of truth: `src/styles/tokens.css` (tokens) and `src/styles/knox.css` (the Knox layer). Components: `src/components/Knox.tsx` (avatar and speech), `ThemeToggle.tsx`, `RoastPicker.tsx`, `InstallCard.tsx`, `ClimbMeter.tsx`, `confetti.ts`, plus the shared `ui.tsx` (PageHeader, Section, EmptyState, Callout, Segmented, Switch) and `Stage.tsx` (the board layout).
+
+## Stylesheets
+
+Loaded in this order by `src/main.tsx`; later sheets win at equal specificity:
+
+1. `tokens.css`: colours, type, spacing, radii, motion, board colours.
+2. `legacy.css`: structural styles from the first version (resets, forms, lists, move lists, setup screens).
+3. `base.css`, `shell.css`, `components.css`: element defaults, the rail and phone bars, shared components.
+4. `board.css`: the board stage used by every screen with a board.
+5. `polish.css`, `system.css`: layout fixes for older markup, touch targets, contrast and transparency answers.
+6. `knox.css`: the current look. New styles go here.
+7. `pieces.css`: generated piece-set backgrounds.
+
+Page sheets in `src/styles/pages/` load with their (often lazy) page, so they come after `knox.css`: keep them to layout, and leave the look to the design layer.
 
 ## Principles
 
@@ -35,7 +49,7 @@ Source of truth: `src/styles/tokens.css` (tokens) and `src/styles/knox.css` (the
 
 ## Voice
 
-All copy is in `src/copy.ts`, built per roast level by `build(level)`. `r(gentle, cheeky, savage)` picks a line. `copy` is a live ES binding rebuilt when the level changes, and `App.tsx` keys the shell on the level so every screen re-renders. Modules that alias part of it at the top level use `live(() => copy.x)` so the alias follows too; the coach's memoised profile is reset on a level change.
+All copy is in `src/copy.ts`, built per roast level by `build(level)`. `r(gentle, cheeky, savage)` picks a line. `copy` is a live ES binding rebuilt when the level changes, and `App.tsx` re-renders the shell (without remounting it) so every screen reads the new voice. Modules that alias part of it at the top level use `live(() => copy.x)` so the alias follows too; the coach's memoised profile is reset on a level change.
 
 - **Gentle:** encouraging, never sarcastic.
 - **Cheeky (default):** smug and fond. Takes credit for your good moves.
@@ -61,4 +75,4 @@ Flat, crisp and conventional on purpose (knox.css, "the board: flat, crisp, pro"
 
 ## Accessibility
 
-44px touch targets on phones, visible focus rings in ink, `prefers-reduced-motion` stops Knox's bob and the entrance animations, `prefers-contrast: more` strengthens hairlines. Knox is decorative (`aria-hidden`); what he says is text, and live feedback uses `role="status"`. The Free Stuff board is a grid of labelled buttons, with N as the keyboard shortcut for "nothing is free".
+44px touch targets on phones, visible focus rings in ink, `prefers-reduced-motion` stops Knox's bob and the entrance animations, `prefers-contrast: more` strengthens hairlines. Knox is decorative (`aria-hidden`); what he says is text, and live feedback uses `role="status"`. The Free Stuff board is a group of labelled buttons, with N as the keyboard shortcut for "nothing is free".

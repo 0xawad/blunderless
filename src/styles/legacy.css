@@ -1,4 +1,10 @@
-/* Legacy page styles, kept while pages move to the new system. Tokens live in tokens.css, the shell in shell.css. */
+/* =========================================================
+   Structural styles inherited from the first version of the
+   app: resets, forms, lists, the move list, setup screens and
+   chapter folds. Loaded first after the tokens; every later
+   sheet may override it. Look and feel live in knox.css.
+   Load order and roles: see DESIGN_SYSTEM.md.
+   ========================================================= */
 /* =========================================================
    base
    ========================================================= */
