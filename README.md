@@ -56,7 +56,7 @@ Edit them in any chess GUI or by hand. Editing a line changes its id, so its dri
 
 ## Develop
 
-Node 22 or later.
+Node 24 or later.
 
 ```bash
 npm install
@@ -77,7 +77,7 @@ Cloudflare Pages, building from `main`:
 
 - Build command: `npm run build`
 - Build output: `dist`
-- Environment variable: `NODE_VERSION=22`
+- Environment variable: `NODE_VERSION=24`
 
 `public/_headers` sets a strict CSP with no inline scripts or styles (`connect-src` allows only the app, `api.chess.com`, `lichess.org` and Cloudflare Web Analytics), COOP/COEP for threaded Stockfish, HSTS, `nosniff`, `no-referrer` and a locked-down Permissions-Policy. With no `404.html`, Pages falls back to the app's `index.html`.
 
